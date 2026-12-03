@@ -18,6 +18,7 @@
 \newcommand{\Gmin}{G_{\mathrm{min}}}
 \newcommand{\Gmax}{G_{\mathrm{max}}}
 \setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
 
 \title{\textbf{Supporting Information}\\[4pt]
 \large Reliableformer: A Device-to-System Simulation Framework for Reliable Memristor-Crossbar Transformer Accelerators}
@@ -45,7 +46,8 @@ wrapper is \texttt{NeuroSIM\_changes\_vs\_18289cb.diff} in the code archive.
 \caption{DNN$+$NeuroSim settings (\texttt{Param.cpp}). Changed: value differs from commit
 \texttt{18289cb}. Per run: set by the driver for each sweep point.}
 \label{tab:S_settings}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lllp{0.42\textwidth}@{}}
 \toprule
 Parameter & Repository & This work & Note\\
@@ -90,11 +92,11 @@ C++ changes: \texttt{WeightGradientUnit.cpp} guards against a zero count of weig
 sub-arrays (\texttt{floor(numMemCol/numCol)} is 0 for the patch-embedding layer and produced NaN
 energies in training mode); \texttt{Chip.cpp} and \texttt{Tile.cpp} differ only in whitespace.
 Python wrapper changes: ViT model and attention crossbars (\texttt{models/}), attention hooks
-(\texttt{utee/hook\_transformer.py}), token-aware layer writer (\texttt{neurosim\_token\_aware.py}),
+(\path{utee/hook_transformer.py}), token-aware layer writer (\path{neurosim_token_aware.py}),
 scale-matched weight quantizer and per-row stochastic error quantizer
-(\texttt{utee/wage\_quantizer.py}), initialization override (\texttt{utee/wage\_initializer.py}),
-CIFAR-10 loader with strong augmentation (\texttt{cifar/dataset.py}), and the crossbar emulation of the
-quantized layers in inference mode (\texttt{modules/quantization\_cpu\_np\_infer.py}). The
+(\path{utee/wage_quantizer.py}), initialization override (\path{utee/wage_initializer.py}),
+CIFAR-10 loader with strong augmentation (\path{cifar/dataset.py}), and the crossbar emulation of the
+quantized layers in inference mode (\path{modules/quantization_cpu_np_infer.py}). The
 original emulation assumed weights and activations already within $[-1,1]$, as in the ReLU CNN of
 the repository; with LayerNorm and residual connections the ViT operands exceed that range and
 wrapped around silently. The crossbar is now driven with operands normalized per tensor (DAC full
@@ -124,9 +126,8 @@ converts eight columns sequentially at $1.25$~GHz.}
 
 %=====================================================================
 \section{Validation of the array-physics engine}
-The GPU engine (\texttt{rf\_engine.py}) was checked against the NumPy implementation of the
-array-physics simulator (\texttt{fast\_simulator.py}, \texttt{mitigated\_simulator.py},
-\texttt{inference\_fast.py}) with \texttt{revision\_AISY-26-01629/scripts/test\_engine.py}:
+The GPU engine (\texttt{rf\_engine.py}) was checked against the NumPy array-physics
+implementation with the released \texttt{test\_engine.py} script:
 \begin{itemize}
 \item A $100\times70$ weight matrix tiled into $64\times64$ arrays with IR-drop at
 $R_{\mathrm{line}}=1$ and $5\,\Omega$: maximum relative output error $5.1\times10^{-16}$ and

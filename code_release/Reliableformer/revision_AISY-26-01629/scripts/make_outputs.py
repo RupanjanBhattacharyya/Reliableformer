@@ -628,7 +628,7 @@ def main():
     for k in ("ref/ideal_NB8_w8", "ref/ideal_NB0_w0"):
         if c(k):
             put("acc." + k, f"{c(k)['mean']:.1f}")
-    put("repo.url", "\\url{https://github.com/REPLACE-WITH-ACCOUNT/Reliableformer}")
+    put("repo.url", "\\url{https://github.com/RupanjanBhattacharyya/Reliableformer}")
     if "--figs" in sys.argv:
         sys.path.insert(0, HERE)
         import make_figures

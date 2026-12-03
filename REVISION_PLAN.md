@@ -1,5 +1,7 @@
 # AISY-26-01629 major revision — working plan
 
+Historical plan and run-state notes. See [REVISION_STATUS.md](REVISION_STATUS.md) for the verified current status.
+
 Decision letter: 26 Nov 2026, Dr. Wei Feng. Revision due 17 Dec 2026.
 Source manuscript: `../Manuscript in AIS format/Memristor_Transformer_Preprint_AIS.tex` (built by `build_ais.py`).
 All revision outputs live in this folder.

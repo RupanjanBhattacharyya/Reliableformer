@@ -40,8 +40,8 @@
 % This "chicago" style is based on newapa.bst (American Psych. Assoc.)
 % found at ymir.claremont.edu.
 %
-%   Citation format: (author-last-name)
-%             (author-last-name and author-last-name )
+%   Citation format: (author-last-name year)
+%             (author-last-name and author-last-name year)
 %             (author-last-name, author-last-name, and author-last-name year)
 %             (author-last-name et al. year)
 %             (author-last-name)
@@ -171,7 +171,7 @@ ENTRY
     type
     volume
     year
-	date
+    doi
   }
   {}
   { label.year extra.label sort.year sort.label }
@@ -267,9 +267,9 @@ FUNCTION {output.year.check}
 { year empty$
      { "empty year in " cite$ * warning$ }
      { write$
-        " " year * extra.label *
+        " (" year * extra.label *
        month empty$
-          { "" * }
+          { ")" * }
           { ", " * month * ")" * }
        if$
        mid.sentence 'output.state :=
@@ -279,7 +279,11 @@ FUNCTION {output.year.check}
 
 
 FUNCTION {fin.entry}
-{ add.period$
+{ doi empty$
+    'skip$
+    { "\url{https://doi.org/" doi * "}" * output }
+  if$
+  add.period$
   write$
   newline$
 }
@@ -290,8 +294,6 @@ FUNCTION {new.block}
     { after.block 'output.state := }
   if$
 }
-
-	 
 
 FUNCTION {new.sentence}
 { output.state after.block =
@@ -367,7 +369,7 @@ FUNCTION {field.or.null}
 FUNCTION {emphasize}
 { duplicate$ empty$
     { pop$ "" }
-    { "{\it " swap$ * "}" * }
+    { "{\em " swap$ * "}" * }
   if$
 }
 
@@ -377,7 +379,7 @@ FUNCTION {emphasize}
 FUNCTION {emphasize.space}
 { duplicate$ empty$
     { pop$ "" }
-    { "{\it " swap$ * "\/}" * }
+    { "{\em " swap$ * "\/}" * }
   if$
 }
 
@@ -389,29 +391,33 @@ INTEGERS { nameptr namesleft numnames }
 %
 FUNCTION {format.names}
 { 's :=
-  #1 'nameptr :=
-  s num.names$ 'numnames :=
+  #1 'nameptr :=               % nameptr = 1;
+  s num.names$ 'numnames :=    % numnames = num.name$(s);
   numnames 'namesleft :=
     { namesleft #0 > }
-    { s nameptr "{ff~}{vv~}{ll}{, jj}" format.name$ 't :=
+
+    { nameptr #1 =
+        {s nameptr "{vv~}{ll}{, jj}{, f.}" format.name$ 't := }
+        {s nameptr "{f.~}{vv~}{ll}{, jj}" format.name$ 't := }
+      if$
       nameptr #1 >
         { namesleft #1 >
-            { ", " * t * }
-            { numnames #2 >
-                { "," * }
-                'skip$
-              if$
-              t "others" =
-                { " et~al." * }
-                 { " and " * t * "."} % from Chicago Manual of Style (doubled comma removed)
-              if$
-            }
-          if$
-        }
-        't
-      if$
-      nameptr #1 + 'nameptr :=
-      namesleft #1 - 'namesleft :=
+              { ", " * t * }
+              { numnames #2 >
+                  { "," * }
+                  'skip$
+                if$
+                t "others" =
+                    { " et~al." * }
+                    { " and " * t * } % from Chicago Manual of Style
+                  if$
+               }
+               if$
+             }
+            't
+        if$
+        nameptr #1 + 'nameptr :=          % nameptr += 1;
+        namesleft #1 - 'namesleft :=      % namesleft =- 1;
     }
   while$
 }
@@ -433,7 +439,7 @@ FUNCTION {my.full.label}
                 if$
                 t "others" =
                     { " et~al." * }
-                    { " and " * t *  } % from Chicago Manual of Style
+                    { " and " * t * } % from Chicago Manual of Style
                   if$
                }
                if$
@@ -458,7 +464,7 @@ FUNCTION {format.names.fml}
   numnames 'namesleft :=
     { namesleft #0 > }
 
-    { s nameptr "{ff~}{vv~}{ll}{, jj}" format.name$ 't := %f.
+    { s nameptr "{f.~}{vv~}{ll}{, jj}" format.name$ 't :=
 
       nameptr #1 >
         { namesleft #1 >
@@ -503,38 +509,13 @@ FUNCTION {format.key}
 % LABEL for an entry, then format.editor is used which lists editors
 % by last name first.
 %
-
-%%FUNCTION {format.editors.fml}
-%%{ editor empty$
-%%    { "" }
-%%    { editor format.names.fml
-%%      editor num.names$ #1 >
-%%    { " (Eds.)" * }
-%%    { " (Ed.)" * }
-%%      if$
-%%    }
-%%  if$
-%%}
-
 FUNCTION {format.editors.fml}
 { editor empty$
     { "" }
-    { "ed. " editor format.names.fml
+    { editor format.names.fml
       editor num.names$ #1 >
-    { * }
-    { * }
-      if$
-    }
-  if$
-}
-
-FUNCTION {format.editors.byfml}
-{ editor empty$
-    { "" }
-    { "edited by " editor format.names.fml
-      editor num.names$ #1 >
-    { * }
-    { * }
+    { " (Eds.)" * }
+    { " (Ed.)" * }
       if$
     }
   if$
@@ -555,20 +536,10 @@ FUNCTION {format.editors}
   if$
 }
 
-
-
 FUNCTION {format.title}
 { title empty$
     { "" }
-%    { title "t" change.case$ }
-     { "``" title * ".''  "  * } 	
-  if$
-}
-
-FUNCTION {format.title.article}
-{ title empty$
-    { "" }
-    { "``" title * ".''  "  * } 
+    { title "t" change.case$ }
   if$
 }
 
@@ -615,8 +586,8 @@ FUNCTION {format.btitle}
   { title empty$
     { title emphasize }
     { volume empty$     % gnp - check for volume, then don't need period
-       { "{\it " title * "\/} (" * edition * " ed.)" * "." * }
-       { "{\it " title * "\/} (" * edition * " ed.)" * }
+       { "{\em " title * "\/} (" * edition * " ed.)" * "." * }
+       { "{\em " title * "\/} (" * edition * " ed.)" * }
       if$
     }
     if$
@@ -630,8 +601,8 @@ FUNCTION {format.emphasize.booktitle}
   { booktitle empty$
     { booktitle emphasize }
     { volume empty$    % gnp - extra period an error if book has a volume
-        { "{\it " booktitle * "\/} (" * edition * " ed.)" * "." *}
-        { "{\it " booktitle * "\/} (" * edition * " ed.)" * }
+        { "{\em " booktitle * "\/} (" * edition * " ed.)" * "." *}
+        { "{\em " booktitle * "\/} (" * edition * " ed.)" * }
       if$
       }
     if$
@@ -658,7 +629,7 @@ FUNCTION {either.or.check}
 FUNCTION {format.bvolume}
 { volume empty$
     { "" }
-    { "Vol" volume tie.or.space.connect % gnp - changed to mixed case
+    { "Volume" volume tie.or.space.connect % gnp - changed to mixed case
       series empty$
         'skip$
         { " of " * series emphasize * }
@@ -667,13 +638,6 @@ FUNCTION {format.bvolume}
     }
   if$
 }
-
-
-
-FUNCTION {bbl.number}
-{ "no." }
-
-
 
 FUNCTION {format.number.series}
 { volume empty$
@@ -728,17 +692,6 @@ FUNCTION {format.pages}
   if$
 }
 
-FUNCTION {format.nopppages}
-{ pages empty$
-  { "" }
-  { pages multi.page.check
-	{ " " pages n.dashify tie.or.space.connect } % gnp - removed ()
-	{ " " pages tie.or.space.connect }
-    if$
-  }
-  if$
-}
-
 % By Young (and Spencer)
 % GNP - fixed bugs with missing volume, number, and/or pages
 %
@@ -754,56 +707,24 @@ FUNCTION {format.jour.vol}
     { volume empty$
        { "no number and no volume in " cite$ * warning$
          "" * }
-       { "~{" * Volume * "}" * }
+       { "~{\em " * Volume * "}" * }
       if$
     }
     { volume empty$
       {"no volume for " cite$ * warning$
-       ", no. " * number * "" * }
+       "~(" * number * ")" * }
       { "~" *
-%        volume.space 
-        ", no. " * number * "" * * }
+        volume emphasize.space
+        "(" * number * ")" * * }
       if$
-    } %emphasize
+    }
   if$
   pages empty$
     {"page numbers missing in " cite$ * warning$
      "" * } % gnp - place a null string on the stack for output
     { duplicate$ empty$
       { pop$ format.pages }
-      { ": " *  pages n.dashify * } % gnp - removed pp. for articles
-      if$
-    }
-  if$
-}
-
-FUNCTION {format.jour.vol.num}
-{ journal empty$
-    { "no journal in " cite$ * warning$
-      "" }
-    { journal emphasize.space }
-    if$
-  number empty$
-    { volume empty$
-       { "no number and no volume in " cite$ * warning$
-         "" * }
-      {  *  Volume   * }
-      if$
-    }
-    {  volume empty$
-      {"no volume for " cite$ * warning$
-       ", no. " * number * "" * }
-      { "~" *
-		volume * ", no. " * number * "" * * }
-      if$
-    } %emphasize
-  if$
-  pages empty$
-    {"page numbers missing in " cite$ * warning$
-     "" * } % gnp - place a null string on the stack for output
-    { duplicate$ empty$
-      { pop$ format.pages }
-      { " (" * year * "): " *  pages n.dashify * } % gnp - removed pp. for articles
+      { ", " *  pages n.dashify * } % gnp - removed pp. for articles
       if$
     }
   if$
@@ -825,53 +746,16 @@ FUNCTION {format.chapter.pages}
   if$
 }
 
-%FUNCTION {putnodot}
-%{post.title 'output.state :=}
-
-FUNCTION {add.comma}
-{  ", " * before.all 'output.state :=
-}
-
-FUNCTION {del.comma}
-{  " " * before.all 'output.state :=
-}
-
-
-
-%%FUNCTION {format.in.ed.booktitle}
-%%{ booktitle empty$
-%%  { "" }
-%%  { editor empty$
-%%    { "In " format.emphasize.booktitle * }
-%%    { "In " format.editors.fml * ", " * format.emphasize.booktitle * }
-%%    if$
-%%  }
-%%  if$
-%%}
-
 FUNCTION {format.in.ed.booktitle}
 { booktitle empty$
   { "" }
   { editor empty$
     { "In " format.emphasize.booktitle * }
-    { "In " format.emphasize.booktitle * ", "  * format.editors.byfml * }
+    { "In " format.editors.fml * ", " * format.emphasize.booktitle * }
     if$
   }
   if$
 }
-
-FUNCTION {format.in.ed.volbooktitle}
-{ booktitle empty$
-  { "" }
-  { editor empty$
-    { "In " format.emphasize.booktitle * }
-    { "In " format.emphasize.booktitle * ", " * format.bvolume * ", " * format.editors.byfml * }
-    if$
-  }
-  if$
-}
-
-
 
 FUNCTION {format.thesis.type}
 { type empty$
@@ -884,7 +768,7 @@ FUNCTION {format.thesis.type}
 
 FUNCTION {format.tr.number}
 { type empty$
-    { "" } %Technical Report
+    { "Technical Report" }
     'type
   if$
   number empty$
@@ -1129,78 +1013,27 @@ FUNCTION {output.bibitem}
   before.all 'output.state :=
 }
 
-
-
 FUNCTION {article}
 { output.bibitem
   format.authors
   "author" output.check
   author format.key output          % added
+  output.year.check                 % added
   new.block
-  format.title.article
+  format.title
   "title" output.check
-   new.block
-    crossref missing$
-    { format.jour.vol.num output
-    }
-    { format.article.crossref output.nonnull
-      format.pages output
-	  "year"
-    }
-  if$
   new.block
-  note output
-  fin.entry
-}
-
-
-
-FUNCTION {magazine}
-{ output.bibitem
-  format.authors
-  "author" output.check
-  author format.key output          % added
-%  output.year.check                 % added
-  new.block
-  format.title.article
-  "title" output.check
-  del.comma
-    crossref missing$
+  crossref missing$
     { format.jour.vol output
     }
     { format.article.crossref output.nonnull
       format.pages output
     }
   if$
-  date output
-  add.comma
-  year output
   new.block
   note output
   fin.entry
 }
-
-FUNCTION {paper}
-{ output.bibitem
-  format.authors output
-  author format.key output          % added
-  output.year.check                 % added
-  new.block
-  format.title
-  "title" output.check
-  del.comma
-  howpublished output
-  number output
-  new.block
-  address output
-  new.block
-  date output 
-  new.block  
-  note output
-  fin.entry
-}
-
-
 
 FUNCTION {book}
 { output.bibitem
@@ -1217,12 +1050,10 @@ FUNCTION {book}
   if$
   output.year.check       % added
   new.block
-  title emphasize output  
-%  "title" output.check
+  format.btitle
+  "title" output.check
   crossref missing$
-    { title output
-	format.editors.byfml
-	format.bvolume output
+    { format.bvolume output
       new.block
       format.number.series output
       new.sentence
@@ -1237,7 +1068,6 @@ FUNCTION {book}
   note output
   fin.entry
 }
-
 
 FUNCTION {booklet}
 { output.bibitem
@@ -1293,76 +1123,36 @@ FUNCTION {inbook}
   fin.entry
 }
 
-FUNCTION {booked}
-{ output.bibitem
-  author empty$
-    { 
-	format.editors.fml output.check
-    }
-    {  format.authors output.nonnull
-	format.editors.fml output.check
-      crossref missing$
-    { "author and editor" editor either.or.check }
-    'skip$
-      if$
-    }
-  if$
-  output.year.check                 % added
-  new.block
-  format.btitle
-  "title" output.check
-  crossref missing$
-    { format.bvolume output
-      format.chapter.pages
-      "chapter and pages" output.check
-      new.block
-      format.number.series output
-      new.sentence
-      address output
-      publisher
-      "publisher" output.check.colon
-    }
-    { format.chapter.pages "chapter and pages" output.check
-      new.block
-      format.book.crossref output.nonnull
-    }
-  if$
-  new.block
-  note output
-  fin.entry
-}
-
 FUNCTION {incollection}
 { output.bibitem
   format.authors
   "author" output.check
-  author format.key output            % added
-  output.year.check                   % added
+  author format.key output       % added
+  output.year.check              % added
   new.block
   format.title
   "title" output.check
-  del.comma
+  new.block
   crossref missing$
-    { 
-	  format.in.ed.volbooktitle
-	  "booktitle" output.check
-       format.number.series output
-	  add.comma
-      format.nopppages output
-	  new.block
-	  address output
-	  organization output
-      publisher output.colon
-      }
-    { format.incoll.inproc.crossref output.nonnull
-      format.pages output
-    }
+  { format.in.ed.booktitle
+    "booktitle" output.check
+    format.bvolume output
+    format.number.series output
+    format.chapter.pages output % gnp - was special.output.nonnull
+%                                 left out comma before page numbers
+    new.sentence
+    address output
+    publisher "publisher" output.check.colon
+  }
+  { format.incoll.inproc.crossref
+	output.nonnull
+    format.chapter.pages output
+  }
   if$
   new.block
   note output
   fin.entry
 }
-
 
 FUNCTION {inproceedings}
 { output.bibitem
@@ -1373,18 +1163,16 @@ FUNCTION {inproceedings}
   new.block
   format.title
   "title" output.check
-  del.comma
+  new.block
   crossref missing$
-    { 
-	  format.in.ed.booktitle
+    { format.in.ed.booktitle
 	  "booktitle" output.check
-	   format.bvolume output
-       format.number.series output
-	  add.comma
-      format.nopppages output
-	  new.block
-	  address output
-	  organization output
+      format.bvolume output
+      format.number.series output
+      address output
+      format.pages output
+      new.sentence
+      organization output
       publisher output.colon
       }
     { format.incoll.inproc.crossref output.nonnull
@@ -1434,10 +1222,8 @@ FUNCTION {mastersthesis}
   new.block
   format.title
   "title" output.check
-  del.comma
-  "MS thesis" format.thesis.type output.nonnull
-  add.comma
-  publisher output
+  new.block
+  "Master's thesis" format.thesis.type output.nonnull
   school "school" output.check
   address output
   new.block
@@ -1452,10 +1238,8 @@ FUNCTION {misc}
   output.year.check                   % added
   title howpublished new.block.checkb
   format.title output
-  del.comma
+  new.block
   howpublished output
-  add.comma
-  date output
   new.block
   note output
   fin.entry
@@ -1468,13 +1252,12 @@ FUNCTION {phdthesis}
   author format.key output            % added
   output.year.check                   % added
   new.block
-  format.title
+  format.btitle
   "title" output.check
-  del.comma
- % "PhD" format.thesis.type output.nonnull
-  series output 
-  add.comma
-  publisher output
+  new.block
+  "Ph.\ D. thesis" format.thesis.type output.nonnull
+  school "school" output.check
+  address output
   new.block
   note output
   fin.entry
@@ -1513,7 +1296,7 @@ FUNCTION {techreport}
   new.block
   format.title
   "title" output.check
-  del.comma
+  new.block
   format.tr.number output.nonnull
   institution
   "institution" output.check
@@ -1624,215 +1407,241 @@ FUNCTION {chop.word}
   if$
 }
 
-FUNCTION {format.lab.names}
+
+
+FUNCTION {sort.format.names}
 { 's :=
-  s #1 "{vv~}{ll}" format.name$
-  s num.names$ duplicate$
-  #2 >
-    { pop$ " et~al." * }
-    { #2 <
-        'skip$
-        { s #2 "{ff }{vv }{ll}{ jj}" format.name$ "others" =
-            { " et~al." * }
-            { " and " * s #2 "{vv~}{ll}" format.name$ * }
-          if$
-        }
+  #1 'nameptr :=
+  ""
+  s num.names$ 'numnames :=
+  numnames 'namesleft :=
+    { namesleft #0 > }
+    { nameptr #1 >
+          { "   " * }
+         'skip$
       if$
+      s nameptr "{vv{ } }{ll{ }}{  f{ }}{  jj{ }}" format.name$ 't :=
+      nameptr numnames = t "others" = and
+          { " et~al" * }
+          { t sortify * }
+      if$
+      nameptr #1 + 'nameptr :=
+      namesleft #1 - 'namesleft :=
     }
-  if$
+  while$
 }
 
-FUNCTION {author.key.label}
+FUNCTION {sort.format.title}
+{ 't :=
+  "A " #2
+    "An " #3
+      "The " #4 t chop.word
+    chop.word
+  chop.word
+  sortify
+  #1 global.max$ substring$
+}
+
+FUNCTION {author.sort}
 { author empty$
     { key empty$
-        { cite$ #1 #3 substring$ }
-        'key
+         { "to sort, need author or key in " cite$ * warning$
+           "" }
+         { key sortify }
       if$
     }
-    { author format.lab.names }
+    { author sort.format.names }
   if$
 }
 
-FUNCTION {author.editor.key.label}
-{ author empty$
-    { editor empty$
-        { key empty$
-            { cite$ #1 #3 substring$ }
-            'key
-          if$
-        }
-        { editor format.lab.names }
-      if$
-    }
-    { author format.lab.names }
-  if$
-}
-
-FUNCTION {author.key.organization.label}
-{ author empty$
-    { key empty$
-        { organization empty$
-            { cite$ #1 #3 substring$ }
-            { "The " #4 organization chop.word #3 text.prefix$ }
-          if$
-        }
-        'key
-      if$
-    }
-    { author format.lab.names }
-  if$
-}
-
-FUNCTION {editor.key.organization.label}
+FUNCTION {editor.sort}
 { editor empty$
     { key empty$
-        { organization empty$
-            { cite$ #1 #3 substring$ }
-            { "The " #4 organization chop.word #3 text.prefix$ }
-          if$
-        }
-        'key
+         { "to sort, need editor or key in " cite$ * warning$
+           ""
+         }
+         { key sortify }
       if$
     }
-    { editor format.lab.names }
+    { editor sort.format.names }
   if$
 }
 
-FUNCTION {calc.short.authors}
-{ type$ "book" =
-  type$ "inbook" =
-  or
-    'author.editor.key.label
-    { type$ "proceedings" =
-        'editor.key.organization.label
-        { type$ "manual" =
-            'author.key.organization.label
-            'author.key.label
-          if$
-        }
+FUNCTION {author.editor.sort}
+{ author empty$
+    { "missing author in " cite$ * warning$
+      editor empty$
+         { key empty$
+             { "to sort, need author, editor, or key in " cite$ * warning$
+               ""
+             }
+             { key sortify }
+           if$
+         }
+         { editor sort.format.names }
       if$
     }
+    { author sort.format.names }
   if$
-  'short.list :=
 }
 
-FUNCTION {calc.label}
-{ calc.short.authors
-  short.list
-  "("
-  *
-  year duplicate$ empty$
-  short.list key field.or.null = or
-     { pop$ "" }
-     'skip$
+FUNCTION {author.organization.sort}
+%
+% added - GNP. Stack author or organization for sorting (from alpha.bst).
+% Unlike alpha.bst, we need entire names, not abbreviations
+%
+{ author empty$
+    { organization empty$
+	{ key empty$
+	    { "to sort, need author, organization, or key in " cite$ * warning$
+	      ""
+	    }
+	    { key sortify }
+	  if$
+	}
+	{ organization sortify }
+      if$
+    }
+    { author sort.format.names }
   if$
-  *
-  'label :=
 }
 
-INTEGERS { seq.num }
-
-FUNCTION {init.seq}
-{ #0 'seq.num :=}
-
-EXECUTE {init.seq}
-
-FUNCTION {int.to.fix}
-{ "000000000" swap$ int.to.str$ *
-  #-1 #10 substring$
+FUNCTION {editor.organization.sort}
+%
+% added - GNP. Stack editor or organization for sorting (from alpha.bst).
+% Unlike alpha.bst, we need entire names, not abbreviations
+%
+{ editor empty$
+    { organization empty$
+	{ key empty$
+	    { "to sort, need editor, organization, or key in " cite$ * warning$
+	      ""
+	    }
+	    { key sortify }
+	  if$
+	}
+	{ organization sortify }
+      if$
+    }
+    { editor sort.format.names }
+  if$
 }
-
 
 FUNCTION {presort}
-{ calc.label
-  label sortify
+%
+% Presort creates the bibentry's label via a call to calc.label, and then
+% sorts the entries based on entry type. Chicago.bst adds support for
+% including organizations as the sort key; the following is stolen from
+% alpha.bst.
+%
+{ calc.label sortify % recalculate bibitem label
+  year field.or.null purify$ #-1 #4 substring$ * % add year
   "    "
   *
-  seq.num #1 + 'seq.num :=
-  seq.num  int.to.fix
-  'sort.label :=
-  sort.label *
+  type$ "book" =
+  type$ "inbook" =
+  or
+    'author.editor.sort
+    { type$ "proceedings" =
+	'editor.organization.sort
+	{ type$ "manual" =
+	    'author.organization.sort
+	    'author.sort
+	  if$
+	}
+      if$
+    }
+  if$
+  #1 entry.max$ substring$        % added for newapa
+  'sort.label :=                  % added for newapa
+  sort.label                      % added for newapa
+  *
+  "    "
+  *
+  title field.or.null
+  sort.format.title
+  *
   #1 entry.max$ substring$
   'sort.key$ :=
 }
 
 ITERATE {presort}
 
-SORT
+SORT             % by label, year, author/editor, title
 
-STRINGS { longest.label last.label next.extra }
+STRINGS { last.label next.extra }
 
-INTEGERS { longest.label.width last.extra.num number.label }
+INTEGERS { last.extra.num }
 
-FUNCTION {initialize.longest.label}
-{ "" 'longest.label :=
-  #0 int.to.chr$ 'last.label :=
+FUNCTION {initialize.extra.label.stuff}
+{ #0 int.to.chr$ 'last.label :=
   "" 'next.extra :=
-  #0 'longest.label.width :=
   #0 'last.extra.num :=
-  #0 'number.label :=
 }
 
 FUNCTION {forward.pass}
-{ last.label label =
-    { last.extra.num #1 + 'last.extra.num :=
-      last.extra.num int.to.chr$ 'extra.label :=
-    }
-    { "a" chr.to.int$ 'last.extra.num :=
-      "" 'extra.label :=
-      label 'last.label :=
-    }
+%
+% Pass through all entries, comparing current entry to last one.
+% Need to concatenate year to the stack (done by calc.label) to determine
+% if two entries are the same (see presort)
+%
+{ last.label
+  calc.label year field.or.null purify$ #-1 #4 substring$ * % add year
+  #1 entry.max$ substring$ =     % are they equal?
+     { last.extra.num #1 + 'last.extra.num :=
+       last.extra.num int.to.chr$ 'extra.label :=
+     }
+     { "a" chr.to.int$ 'last.extra.num :=
+       "" 'extra.label :=
+       calc.label year field.or.null purify$ #-1 #4 substring$ * % add year
+       #1 entry.max$ substring$ 'last.label := % assign to last.label
+     }
   if$
-  number.label #1 + 'number.label :=
 }
 
 FUNCTION {reverse.pass}
 { next.extra "b" =
     { "a" 'extra.label := }
-    'skip$
+     'skip$
   if$
+  label.year extra.label * 'sort.year :=
   extra.label 'next.extra :=
-  extra.label
-  duplicate$ empty$
-    'skip$
-    { "{\natexlab{" swap$ * "}}" * }
-  if$
-  'extra.label :=
-  label extra.label * 'label :=
 }
 
-EXECUTE {initialize.longest.label}
+EXECUTE {initialize.extra.label.stuff}
 
 ITERATE {forward.pass}
 
 REVERSE {reverse.pass}
 
 FUNCTION {bib.sort.order}
-{ sort.label  'sort.key$ :=
+{ sort.label
+  "    "
+  *
+  year field.or.null sortify
+  *
+  "    "
+  *
+  title field.or.null
+  sort.format.title
+  *
+  #1 entry.max$ substring$
+  'sort.key$ :=
 }
 
 ITERATE {bib.sort.order}
 
-SORT
+SORT             % by sort.label, year, title --- giving final bib. order.
 
 FUNCTION {begin.bib}
-{   preamble$ empty$
+
+{ preamble$ empty$
     'skip$
     { preamble$ write$ newline$ }
   if$
-  "\begin{thebibliography}{" number.label int.to.str$ * "}" *
-  write$ newline$
-  "\providecommand{\natexlab}[1]{#1}"
-  write$ newline$
-  "\providecommand{\url}[1]{\texttt{#1}}"
-  write$ newline$
-  "\expandafter\ifx\csname urlstyle\endcsname\relax"
-  write$ newline$
-  "  \providecommand{\doi}[1]{doi: #1}\else"
-  write$ newline$
-  "  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi"
-  write$ newline$
+  "\begin{thebibliography}{}" write$ newline$
 }
+
 
 EXECUTE {begin.bib}
 

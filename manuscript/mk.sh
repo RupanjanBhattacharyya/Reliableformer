@@ -1,4 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
 J=Reliableformer_AIS_revised
-pdflatex -interaction=nonstopmode $J >/dev/null 2>&1; bibtex $J >/dev/null 2>&1; pdflatex -interaction=nonstopmode $J >/dev/null 2>&1; pdflatex -interaction=nonstopmode $J >/dev/null 2>&1
-grep -a -E "^! |Output written|Warning: (Reference|Citation)|Overfull \\\\hbox \([0-9]{2,}" $J.log | sort | uniq -c | head -30
-echo "pages: $(pdfinfo $J.pdf | awk '/Pages/{print $2}') | bib items: $(grep -c bibitem $J.bbl)"
+pdflatex -interaction=nonstopmode -halt-on-error "$J" >/dev/null
+bibtex "$J" >/dev/null
+pdflatex -interaction=nonstopmode -halt-on-error "$J" >/dev/null
+pdflatex -interaction=nonstopmode -halt-on-error "$J" >/dev/null
+for doc in Reliableformer_SI Response_to_Reviewers; do
+  pdflatex -interaction=nonstopmode -halt-on-error "$doc" >/dev/null
+  pdflatex -interaction=nonstopmode -halt-on-error "$doc" >/dev/null
+done
+echo "manuscript pages: $(pdfinfo "$J.pdf" | awk '/Pages/{print $2}')"
+echo "bibliography items: $(grep -c '^\\bibitem' "$J.bbl")"
+echo "supporting information pages: $(pdfinfo Reliableformer_SI.pdf | awk '/Pages/{print $2}')"
+echo "response pages: $(pdfinfo Response_to_Reviewers.pdf | awk '/Pages/{print $2}')"
