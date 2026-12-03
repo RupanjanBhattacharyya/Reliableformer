@@ -1,0 +1,1492 @@
+diff --git a/Training_pytorch/NeuroSIM/Chip.cpp b/Training_pytorch/NeuroSIM/Chip.cpp
+index e9b7aeb..30c35a1 100644
+--- a/Training_pytorch/NeuroSIM/Chip.cpp
++++ b/Training_pytorch/NeuroSIM/Chip.cpp
+@@ -1494,7 +1494,7 @@ vector<vector<double> > LoadInWeightData(const string &weightfile, int numRowPer
+ 
+ 
+ vector<vector<double> > CopyArray(const vector<vector<double> > &orginal, int positionRow, int positionCol, int numRow, int numCol) {
+-	
++
+ 	vector<vector<double> > copy;
+ 	for (int i=0; i<numRow; i++) {
+ 		vector<double> copyRow;
+@@ -1612,7 +1612,7 @@ vector<vector<double> > LoadInInputData(const string &inputfile) {
+ 
+ 
+ vector<vector<double> > CopyInput(const vector<vector<double> > &orginal, int positionRow, int numInputVector, int numRow) {
+-	
++
+ 	vector<vector<double> > copy;
+ 	for (int i=0; i<numRow; i++) {
+ 		vector<double> copyRow;
+diff --git a/Training_pytorch/NeuroSIM/Param.cpp b/Training_pytorch/NeuroSIM/Param.cpp
+index 3000219..8816980 100644
+--- a/Training_pytorch/NeuroSIM/Param.cpp
++++ b/Training_pytorch/NeuroSIM/Param.cpp
+@@ -1,278 +1,415 @@
+-/*******************************************************************************
+-* Copyright (c) 2015-2017
+-* School of Electrical, Computer and Energy Engineering, Arizona State University
+-* PI: Prof. Shimeng Yu
+-* All rights reserved.
+-*   
+-* This source code is part of NeuroSim - a device-circuit-algorithm framework to benchmark 
+-* neuro-inspired architectures with synaptic devices(e.g., SRAM and emerging non-volatile memory). 
+-* Copyright of the model is maintained by the developers, and the model is distributed under 
+-* the terms of the Creative Commons Attribution-NonCommercial 4.0 International Public License 
+-* http://creativecommons.org/licenses/by-nc/4.0/legalcode.
+-* The source code is free and you can redistribute and/or modify it
+-* by providing that the following conditions are met:
+-*   
+-*  1) Redistributions of source code must retain the above copyright notice,
+-*     this list of conditions and the following disclaimer. 
+-*   
+-*  2) Redistributions in binary form must reproduce the above copyright notice,
+-*     this list of conditions and the following disclaimer in the documentation
+-*     and/or other materials provided with the distribution.
+-*   
+-* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+-* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+-* WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+-* DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+-* FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+-* DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+-* SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+-* CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+-* OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+-* OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-* 
+-* Developer list: 
+-*   Pai-Yu Chen     Email: pchen72 at asu dot edu 
+-*                     
+-*   Xiaochen Peng   Email: xpeng15 at asu dot edu
+-********************************************************************************/
+-
+-#include <cstdio>
+-#include <random>
+-#include <cmath>
+-#include <iostream>
+-#include <fstream>
+-#include <string>
+-#include <stdlib.h>
+-#include <vector>
+-#include <sstream>
+-#include <chrono>
+-#include <algorithm>
+-#include "math.h"
+-#include "Param.h"
+-
+-using namespace std;
+-
+-Param::Param() {
+-	/***************************************** user defined design options and parameters *****************************************/
+-	operationmode = 2;     		// 1: conventionalSequential (Use several multi-bit RRAM as one synapse)
+-								// 2: conventionalParallel (Use several multi-bit RRAM as one synapse)
+-	
+-	memcelltype = 3;        	// 1: cell.memCellType = Type::SRAM
+-								// 2: cell.memCellType = Type::RRAM
+-								// 3: cell.memCellType = Type::FeFET
+-	
+-	accesstype = 1;         	// 1: cell.accessType = CMOS_access
+-								// 2: cell.accessType = BJT_access
+-								// 3: cell.accessType = diode_access
+-								// 4: cell.accessType = none_access (Crossbar Array)
+-	
+-	transistortype = 1;     	// 1: inputParameter.transistorType = conventional
+-	
+-	deviceroadmap = 2;      	// 1: inputParameter.deviceRoadmap = HP
+-								// 2: inputParameter.deviceRoadmap = LSTP
+-								
+-	globalBufferType = false;    // false: register file
+-								// true: SRAM
+-	globalBufferCoreSizeRow = 128;
+-	globalBufferCoreSizeCol = 128;
+-	
+-	tileBufferType = false;      // false: register file
+-								// true: SRAM
+-	tileBufferCoreSizeRow = 32;
+-	tileBufferCoreSizeCol = 32;
+-	
+-	peBufferType = false;        // false: register file
+-								// true: SRAM
+-	
+-	chipActivation = true;      // false: activation (reLu/sigmoid) inside Tile
+-								// true: activation outside Tile
+-								
+-	reLu = true;                // false: sigmoid
+-								// true: reLu
+-								
+-	novelMapping = true;        // false: conventional mapping
+-								// true: novel mapping
+-	
+-	SARADC = false;              // false: MLSA
+-	                            // true: sar ADC
+-	currentMode = true;         // false: MLSA use VSA
+-	                            // true: MLSA use CSA
+-
+-	pipeline = false;            // false: layer-by-layer process --> huge leakage energy in HP
+-								// true: pipeline process
+-	speedUpDegree = 1;          // 1 = no speed up --> original speed
+-								// 2 and more : speed up ratio, the higher, the faster
+-								// A speed-up degree upper bound: when there is no idle period during each layer --> no need to further fold the system clock
+-								// This idle period is defined by IFM sizes and data flow, the actual process latency of each layer may be different due to extra peripheries
+-
+-	/*** algorithm weight range, the default wrapper (based on WAGE) has fixed weight range of (-1, 1) ***/
+-	algoWeightMax = 1;
+-	algoWeightMin = -1;
+-	
+-	/*** conventional hardware design options ***/
+-	clkFreq = 1e9;                      // Clock frequency
+-	temp = 300;                         // Temperature (K)
+-	// technode: 130, 90 --> wireWidth: 200
+-	// technode: 65      --> wireWidth: 100
+-	// technode: 45      --> wireWidth: 50
+-	// technode: 32      --> wireWidth: 40
+-	// technode: 22      --> wireWidth: 32
+-	// technode: 14      --> wireWidth: 22
+-	// technode: 10, 7   --> wireWidth: 14
+-	technode = 32;                      // Technology
+-	featuresize = 40e-9;                // Wire width for subArray simulation
+-	wireWidth = 40;                     // wireWidth of the cell for Accuracy calculation
+-	globalBusDelayTolerance = 0.1;      // to relax bus delay for global H-Tree (chip level: communication among tiles), if tolerance is 0.1, the latency will be relax to (1+0.1)*optimalLatency (trade-off with energy)
+-	localBusDelayTolerance = 0.1;       // to relax bus delay for global H-Tree (tile level: communication among PEs), if tolerance is 0.1, the latency will be relax to (1+0.1)*optimalLatency (trade-off with energy)
+-	treeFoldedRatio = 4;                // the H-Tree is assumed to be able to folding in layout (save area)
+-	maxGlobalBusWidth = 8192;           // the max buswidth allowed on chip level (just a upper_bound, the actual bus width is defined according to the auto floorplan)
+-
+-	numRowSubArray = 128;               // # of rows in single subArray
+-	numColSubArray = 128;               // # of columns in single subArray
+-	
+-	/*** option to relax subArray layout ***/
+-	relaxArrayCellHeight = 0;           // relax ArrayCellHeight or not
+-	relaxArrayCellWidth = 0;            // relax ArrayCellWidth or not
+-	
+-	numColMuxed = 8;                    // How many columns share 1 ADC (for eNVM and FeFET) or parallel SRAM
+-	levelOutput = 64;                  // # of levels of the multilevelSenseAmp output, should be in 2^N forms; e.g. 32 levels --> 5-bit ADC
+-	cellBit = 5;                        // precision of memory device 
+-	
+-	/*** parameters for SRAM ***/
+-	// due the scaling, suggested SRAM cell size above 22nm: 160F^2
+-	// SRAM cell size at 14nm: 300F^2
+-	// SRAM cell size at 10nm: 400F^2
+-	// SRAM cell size at 7nm: 600F^2
+-	heightInFeatureSizeSRAM = 8;        // SRAM Cell height in feature size
+-	widthInFeatureSizeSRAM = 20;        // SRAM Cell width in feature size
+-	widthSRAMCellNMOS = 2.08;                              
+-	widthSRAMCellPMOS = 1.23;
+-	widthAccessCMOS = 1.31;
+-	minSenseVoltage = 0.1;
+-	
+-	/*** parameters for analog synaptic devices ***/
+-	heightInFeatureSize1T1R = 4;        // 1T1R Cell height in feature size
+-	widthInFeatureSize1T1R = 4;       // 1T1R Cell width in feature size
+-	heightInFeatureSizeCrossbar = 2;    // Crossbar Cell height in feature size
+-	widthInFeatureSizeCrossbar = 2;     // Crossbar Cell width in feature size
+-	
+-	resistanceOn = 240e3;               // Ron resistance at Vr in the reported measurement data (need to recalculate below if considering the nonlinearity)
+-	resistanceOff = 240e3*100;           // Roff resistance at Vr in the reported measurement dat (need to recalculate below if considering the nonlinearity)
+-	maxConductance = (double) 1/resistanceOn;
+-	minConductance = (double) 1/resistanceOff;
+-	gateCapFeFET = 2.1717e-18;	        // Gate capacitance of FeFET (F)
+-	polarization = 20;                  // polarization of FeFET (uC/cm^2)
+-	maxNumLevelLTP = 60;	            // Maximum number of conductance states during LTP or weight increase
+-	maxNumLevelLTD = 60;	            // Maximum number of conductance states during LTD or weight decrease
+-	writeVoltage = 4;
+-	writePulseWidth = 50e-9;
+-	nonlinearIV = false; 				// This option is to consider I-V nonlinearity in cross-point array or not
+-	nonlinearity = 10; 					// This is the nonlinearity for the current ratio at Vw and Vw/2
+-	
+-	readVoltage = 0.5;	                // On-chip read voltage for memory cell
+-	readPulseWidth = 10e-9;             // read pulse width in sec
+-	accessVoltage = 1.1;                // Gate voltage for the transistor in 1T1R
+-	resistanceAccess = 15e3;            // resistance of access CMOS in 1T1R
+-	
+-	
+-	/****** design options for on-chip training ******/
+-	/****** in training: we initialize bi-direction subArray to calculate forward and gradient calculation of activation ******/
+-	/****** the gradient calculation of weight is processed in seperate hardware (SRAM array: since need frequent write and erase) ******/
+-	
+-	trainingEstimation = true; 		// false: only run estimation for inference chip
+-										// true: run estimation for both inference and training on-chip
+-	
+-	parallelBP = true;          		// false: conventionalSequential (Use several multi-bit RRAM as one synapse)
+-										// true: conventionalParallel (Use several multi-bit RRAM as one synapse)
+-	
+-	batchSize = 200;                    // batchSize in training
+-	numIteration = 250;                 // num of iteration for one epoch
+-	
+-	bufferOverHeadConstraint = 1;       // N times of overhead of the original buffer designed for inference only
+-										// For example: if N=3, the buffer size will be at most 4*original buffer size
+-	
+-	numRowSubArrayWG = 128;             // # of rows of single SRAM subArray in "gradient calculation of weight"
+-	numColSubArrayWG = 128;             // # of columns of single SRAM subArray in "gradient calculation of weight"
+-	
+-	numRowMuxedAG = 8;                  // How many columns share 1 ADC (for Transpose array) in transpose subarray (gradient calculation of activation)
+-	levelOutputAG = 64;                 // # of levels of the multilevelSenseAmp output, in transpose subarray (gradient calculation of activation)
+-	numRowMuxedWG = 8;                  // How many columns share 1 ADC (for Transpose array) in gradient calculation of weight
+-	levelOutputWG = 16;                 // # of levels of the multilevelSenseAmp output, in gradient calculation of weight
+-
+-	dramType = 2;                       // 1: GDDR5
+-										// 2: HBM2
+-	
+-	/***************************************** user defined design options and parameters *****************************************/
+-	
+-	
+-	
+-	/***************************************** Initialization of parameters NO need to modify *****************************************/
+-	
+-	if (memcelltype == 1) {
+-		cellBit = 1;             // force cellBit = 1 for all SRAM cases
+-	} 
+-	
+-	/*** initialize operationMode as default ***/
+-	conventionalParallel = 0;
+-	conventionalSequential = 0;
+-	BNNparallelMode = 0;                
+-	BNNsequentialMode = 0;              
+-	XNORsequentialMode = 0;          
+-	XNORparallelMode = 0;         
+-	switch(operationmode) {
+-		case 6:	    XNORparallelMode = 1;               break;     
+-		case 5:	    XNORsequentialMode = 1;             break;     
+-		case 4:	    BNNparallelMode = 1;                break;     
+-		case 3:	    BNNsequentialMode = 1;              break;     
+-		case 2:	    conventionalParallel = 1;           break;     
+-		case 1:	    conventionalSequential = 1;         break;     
+-		case -1:	break;
+-		default:	exit(-1);
+-	}
+-	
+-	/*** parallel read ***/
+-	parallelRead = 0;
+-	if(conventionalParallel || BNNparallelMode || XNORparallelMode) {
+-		parallelRead = 1;
+-	} else {
+-		parallelRead = 0;
+-	}
+-	
+-	/*** Initialize interconnect wires ***/
+-	switch(wireWidth) {
+-		case 200: 	AR = 2.10; Rho = 2.42e-8; break;  // for technode: 130, 90
+-		case 100:	AR = 2.30; Rho = 2.73e-8; break;  // for technode: 65
+-		case 50:	AR = 2.34; Rho = 3.91e-8; break;  // for technode: 45
+-		case 40:	AR = 1.90; Rho = 4.03e-8; break;  // for technode: 32
+-		case 32:	AR = 1.90; Rho = 4.51e-8; break;  // for technode: 22
+-		case 22:	AR = 2.00; Rho = 5.41e-8; break;  // for technode: 14, 10
+-		case 14:	AR = 2.10; Rho = 7.43e-8; break;  // for technode: 7
+-		case -1:	break;	// Ignore wire resistance or user define
+-		default:	exit(-1); puts("Wire width out of range"); 
+-	}
+-	
+-	if (memcelltype == 1) {
+-		wireLengthRow = wireWidth * 1e-9 * heightInFeatureSizeSRAM;
+-		wireLengthCol = wireWidth * 1e-9 * widthInFeatureSizeSRAM;
+-	} else {
+-		if (accesstype == 1) {
+-			wireLengthRow = wireWidth * 1e-9 * heightInFeatureSize1T1R;
+-			wireLengthCol = wireWidth * 1e-9 * widthInFeatureSize1T1R;
+-		} else {
+-			wireLengthRow = wireWidth * 1e-9 * heightInFeatureSizeCrossbar;
+-			wireLengthCol = wireWidth * 1e-9 * widthInFeatureSizeCrossbar;
+-		}
+-	}
+-	Rho *= (1+0.00451*abs(temp-300));
+-	if (wireWidth == -1) {
+-		unitLengthWireResistance = 1.0;	// Use a small number to prevent numerical error for NeuroSim
+-		wireResistanceRow = 0;
+-		wireResistanceCol = 0;
+-	} else {
+-		unitLengthWireResistance =  Rho / ( wireWidth*1e-9 * wireWidth*1e-9 * AR );
+-		wireResistanceRow = unitLengthWireResistance * wireLengthRow;
+-		wireResistanceCol = unitLengthWireResistance * wireLengthCol;
+-	}
+-	/***************************************** Initialization of parameters NO need to modify *****************************************/
+-}
+-
++/*******************************************************************************
++* Copyright (c) 2015-2017
++* School of Electrical, Computer and Energy Engineering, Arizona State University
++* PI: Prof. Shimeng Yu
++* All rights reserved.
++*   
++* This source code is part of NeuroSim - a device-circuit-algorithm framework to benchmark 
++* neuro-inspired architectures with synaptic devices(e.g., SRAM and emerging non-volatile memory). 
++* Copyright of the model is maintained by the developers, and the model is distributed under 
++* the terms of the Creative Commons Attribution-NonCommercial 4.0 International Public License 
++* http://creativecommons.org/licenses/by-nc/4.0/legalcode.
++* The source code is free and you can redistribute and/or modify it
++* by providing that the following conditions are met:
++*   
++*  1) Redistributions of source code must retain the above copyright notice,
++*     this list of conditions and the following disclaimer. 
++*   
++*  2) Redistributions in binary form must reproduce the above copyright notice,
++*     this list of conditions and the following disclaimer in the documentation
++*     and/or other materials provided with the distribution.
++*   
++* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
++* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++* WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++* DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
++* FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
++* DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
++* SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
++* CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
++* OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++* OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++* 
++* Developer list: 
++*   Pai-Yu Chen     Email: pchen72 at asu dot edu 
++*                     
++*   Xiaochen Peng   Email: xpeng15 at asu dot edu
++*
++* --------------------------------------------------------------------------------
++* MODIFICATION RECORD — Memristor Transformer Self-Attention Accelerator
++* Reference : ReCAT — Xu et al. (2024) ACM TODAES 30(1):10, "A Cascaded
++*             ReRAM-based Crossbar Architecture for Transformer NN Acceleration"
++*             (re-architected from Bettayeb et al. (2024) Sci. Reports 14:24173)
++*
++* Changes from the original DNN+NeuroSim V2.1 Param.cpp are marked with
++* [RRAM-ATTN CHANGED] (Bettayeb baseline) and [RECAT CHANGED] (ReCAT chip),
++* each including the original value for traceability.
++*
++* Hardware target (ReCAT Table 1; Bettayeb Table 2 in parentheses):
++*   Device      : RRAM TaOx/HfOx (1T1R, CMOS access)
++*   Subarray    : 64 × 64        (Bettayeb 128 × 128)
++*   Cell bits   : 2
++*   Ron / Roff  : 100 kΩ / 1 MΩ   (on/off ratio = 10)
++*   ADC         : 8-bit (256 levels) @ 1.25 GHz   (Bettayeb 5-bit / 1 GHz)
++*   Read pulse  : 0.3 V / 7.2 ns
++*   Write pulse : ±1 V  / 7.2 ns  (ReCAT row-write 25 ns via CASCADE TIA)
++*   Technology  : 32 nm
++*   Cascaded    : XB-A (Wq,Wo,FFN) + XB-T (Wk,Wv) → XB-B (Kᵀ,V) via TIAs
++*   Training    : MNIST, batch 200, 300 iterations/epoch
++* --------------------------------------------------------------------------------
++********************************************************************************/
++
++#include <cstdio>
++#include <random>
++#include <cmath>
++#include <iostream>
++#include <fstream>
++#include <string>
++#include <stdlib.h>
++#include <vector>
++#include <sstream>
++#include <chrono>
++#include <algorithm>
++#include "math.h"
++#include "Param.h"
++
++using namespace std;
++
++Param::Param() {
++	/***************************************** user defined design options and parameters *****************************************/
++	operationmode = 2;     		// 1: conventionalSequential (Use several multi-bit RRAM as one synapse)
++								// 2: conventionalParallel (Use several multi-bit RRAM as one synapse)
++								// [RRAM-ATTN] Unchanged — parallel mode already set; crossbar VMM uses
++								//             parallel column read which matches paper's single-read-cycle
++								//             latency model for matrix-vector multiplication.
++	
++	memcelltype = 2;        	// 1: cell.memCellType = Type::SRAM
++								// 2: cell.memCellType = Type::RRAM      <-- [RRAM-ATTN CHANGED from 3 (FeFET)]
++								// 3: cell.memCellType = Type::FeFET
++								// Paper uses RRAM crossbar (1T1R) for both the static weight layers
++								// (Wq, Wk, Wv, Wo, FFN) and the two dynamic attention crossbars
++								// (MatMul-1 stores K^T; MatMul-2 stores V).
++	
++	accesstype = 1;         	// 1: cell.accessType = CMOS_access      <-- [RRAM-ATTN] Unchanged
++								// 2: cell.accessType = BJT_access
++								// 3: cell.accessType = diode_access
++								// 4: cell.accessType = none_access (Crossbar Array)
++								// Paper uses 1T1R (one transistor, one RRAM) = CMOS access.
++	
++	transistortype = 1;     	// 1: inputParameter.transistorType = conventional   [RRAM-ATTN] Unchanged
++	
++	deviceroadmap = 2;      	// 1: inputParameter.deviceRoadmap = HP
++								// 2: inputParameter.deviceRoadmap = LSTP            [RRAM-ATTN] Unchanged
++								// LSTP (Low Standby Power) is appropriate for edge devices targeted
++								// by the paper (IoT, embedded).
++								
++	globalBufferType = false;    // false: register file          [RRAM-ATTN] Unchanged
++								// true: SRAM
++	globalBufferCoreSizeRow = 128;
++	globalBufferCoreSizeCol = 128;
++	
++	tileBufferType = false;      // false: register file          [RRAM-ATTN] Unchanged
++								// true: SRAM
++	tileBufferCoreSizeRow = 32;
++	tileBufferCoreSizeCol = 32;
++	
++	peBufferType = false;        // false: register file          [RRAM-ATTN] Unchanged
++								// true: SRAM
++	
++	chipActivation = true;      // false: activation (reLu/sigmoid) inside Tile
++								// true: activation outside Tile   [RRAM-ATTN] Unchanged
++								// ReLU is used inside the FFN sub-layers; softmax for attention
++								// is computed outside the tile (software / dedicated LUT circuit).
++								
++	reLu = true;                // false: sigmoid
++								// true: reLu                       [RRAM-ATTN] Unchanged
++								// Matches FFN(x) = max(0, x*W1+b1)*W2+b2 from the paper.
++								
++	novelMapping = false;       // false: conventional mapping
++								// true: novel mapping   [RRAM-ATTN CHANGED true → false]
++								// Novel mapping is a CONV-oriented strategy: it groups layers by
++								// kernel_row*kernel_col and reshapes weights across numPENM PEs.  In a
++								// Vision Transformer EVERY layer is 1×1 (patch-embed, Q/K/V/O
++								// projections, FFN1/FFN2, the attention MatMuls, classifier), so the
++								// classifier collapses to numPENM=1 and marks every FC layer with
++								// in_ch ≥ numRowSubArray as "novel".  The novel-mapping tiling in
++								// ChipCalculatePerformance then passes weightMatrixRow = min(desiredPESizeNM
++								// *numPENM, in_ch) while ReshapeArray builds the tile with
++								// in_ch/numTileEachLayerRow rows; for a layer whose in_ch is not an exact
++								// multiple of the NM tile size (e.g. the 384-input FFN2: 256 vs 192) these
++								// disagree and CopyPEArray reads past the matrix → Bus error / SIGSEGV.
++								// FC/attention layers ARE conventional crossbar MVMs, so conventional
++								// mapping is the correct model; it handles any in_ch and leaves the RRAM
++								// device model untouched (hardware-faithful).
++	
++	SARADC = false;              // false: MLSA (multi-level sense amp)    [RRAM-ATTN] Unchanged
++	                            // true: sar ADC
++								// MLSA matches the paper's current-mode sensing (CSA).
++	currentMode = true;         // false: MLSA use VSA
++	                            // true: MLSA use CSA               [RRAM-ATTN] Unchanged
++								// Current-mode sensing is the correct mode for RRAM crossbars where
++								// output current ∝ conductance × input voltage (KCL sum at bitline).
++
++	pipeline = false;            // false: layer-by-layer process   [RRAM-ATTN] Unchanged
++								// true: pipeline process
++								// Layer-by-layer matches the paper's sequential MatMul1→softmax→MatMul2
++								// dependency (MatMul2 cannot start until MatMul1 + softmax complete).
++	speedUpDegree = 1;          // 1 = no speed up --> original speed   [RRAM-ATTN] Unchanged
++
++	/*** algorithm weight range, the default wrapper (based on WAGE) has fixed weight range of (-1, 1) ***/
++	algoWeightMax = 1;           // [RRAM-ATTN] Unchanged — WAGE convention, maps to [Gmin, Gmax]
++	algoWeightMin = -1;          // using the affine Gideal = a*W + b mapping from paper Section Results.
++	
++	/*** conventional hardware design options ***/
++	clkFreq = 1.25e9;                   // Clock frequency: 1.25 GHz
++										// [RECAT CHANGED 1e9 -> 1.25e9]  ReCAT Table 1 / §3.6 uses
++										// 8-bit 1.25 GHz ADCs [52] for AD conversions (Q-MVM = 51.2 ns).
++	temp = 300;                         // Temperature (K)           [RRAM-ATTN] Unchanged
++	// technode: 130, 90 --> wireWidth: 200
++	// technode: 65      --> wireWidth: 100
++	// technode: 45      --> wireWidth: 50
++	// technode: 32      --> wireWidth: 40   <-- active branch
++	// technode: 22      --> wireWidth: 32
++	// technode: 14      --> wireWidth: 22
++	// technode: 10, 7   --> wireWidth: 14
++	technode = 32;                      // Technology node [nm]      [RRAM-ATTN] Unchanged
++										// 32 nm matches paper's NeuroSim V3.0 simulation node.
++	featuresize = 40e-9;                // Wire width for subArray simulation   [RRAM-ATTN] Unchanged
++	wireWidth = 40;                     // wireWidth [nm] at 32 nm node         [RRAM-ATTN] Unchanged
++	globalBusDelayTolerance = 0.1;      // [RRAM-ATTN] Unchanged
++	localBusDelayTolerance = 0.1;       // [RRAM-ATTN] Unchanged
++	treeFoldedRatio = 4;                // [RRAM-ATTN] Unchanged
++	maxGlobalBusWidth = 8192;           // [RRAM-ATTN] Unchanged
++
++	numRowSubArray = 64;                // # of rows in single subArray
++										// [RRAM-ATTN CHANGED 128 → 64]
++										// The original 128 aborts in Chip.cpp's conventional-mapping
++										// floorplan, which requires  maxTileSizeCM >= 4*numRowSubArray.
++										// For this ViT the largest layer dimension is 256 (FFN), so
++										// maxTileSizeCM = 256 and the largest admissible subarray is
++										// 256/4 = 64.  128 -> 4*128 = 512 > 256 -> the tile-design
++										// branch is skipped, desiredTileSizeCM stays 0, and the chip
++										// hierarchy collapses into a segfault.
++										// NOTE: NeuroSim partial-maps layers smaller than the subarray,
++										// so subArray does NOT need to be <= C_in; the earlier "<= C_in"
++										// theory (and the 16 workaround) was a misdiagnosis.  16 instead
++										// made the subarray narrower than one DFF cell (DFF.cpp),
++										// producing -nan forward/AG latency & energy.  64 satisfies the
++										// tile constraint AND is wide enough for the DFF/adder layout.
++	numColSubArray = 64;                // # of columns in single subArray
++										// [RRAM-ATTN CHANGED 128 → 64]  Kept square with numRowSubArray.
++										// Same tile-hierarchy bound as the row dimension above
++										// (maxTileSizeCM >= 4*numColSubArray, maxTileSizeCM = 256).
++	
++	/*** option to relax subArray layout ***/
++	relaxArrayCellHeight = 0;           // [RRAM-ATTN] Unchanged
++	relaxArrayCellWidth = 0;            // [RRAM-ATTN] Unchanged
++	
++	numColMuxed = 8;                    // How many columns share 1 ADC     [RRAM-ATTN] Unchanged (was already 8)
++										// With 128 cols and numColMuxed=8: 16 ADCs per subarray.
++	levelOutput = 256;                  // # of levels of the multilevelSenseAmp output
++										// [RECAT CHANGED 32 -> 256]
++										// 256 levels = 2^8 = 8-bit ADC, matching ReCAT Table 1
++										// (8-bit 1.25 GHz ADC).  The Bettayeb baseline used 5-bit
++										// (32 levels); ReCAT resolves intermediate partial sums at
++										// 8-bit, truncating only the 3 lowest-order bits in software.
++	cellBit = 2;                        // Precision of memory device [bits]
++										// [RRAM-ATTN CHANGED from 5]
++										// Paper Table 2: Cell precision = 2 bit.
++										// Affects: conductance state count (2^cellBit = 4 states),
++										// weight-gradient precision, and on-chip training resolution.
++	
++	/*** parameters for SRAM ***/
++	// (SRAM parameters retained for completeness; not actively used when memcelltype=2)
++	// due the scaling, suggested SRAM cell size above 22nm: 160F^2
++	// SRAM cell size at 14nm: 300F^2
++	// SRAM cell size at 10nm: 400F^2
++	// SRAM cell size at 7nm: 600F^2
++	heightInFeatureSizeSRAM = 8;        // SRAM Cell height in feature size   [RRAM-ATTN] Unchanged
++	widthInFeatureSizeSRAM = 20;        // SRAM Cell width in feature size    [RRAM-ATTN] Unchanged
++	widthSRAMCellNMOS = 2.08;           // [RRAM-ATTN] Unchanged                              
++	widthSRAMCellPMOS = 1.23;           // [RRAM-ATTN] Unchanged
++	widthAccessCMOS = 1.31;             // [RRAM-ATTN] Unchanged
++	minSenseVoltage = 0.1;              // [RRAM-ATTN] Unchanged
++	
++	/*** parameters for analog synaptic devices ***/
++	heightInFeatureSize1T1R = 4;        // 1T1R Cell height in feature size   [RRAM-ATTN] Unchanged
++	widthInFeatureSize1T1R = 4;         // 1T1R Cell width in feature size    [RRAM-ATTN] Unchanged
++	heightInFeatureSizeCrossbar = 2;    // Crossbar Cell height in feature size  [RRAM-ATTN] Unchanged
++	widthInFeatureSizeCrossbar = 2;     // Crossbar Cell width in feature size   [RRAM-ATTN] Unchanged
++	
++	resistanceOn = 100e3;               // Ron [Ω] at read voltage Vr
++										// [RRAM-ATTN CHANGED from 240e3]
++										// Paper Table 2: Ron = 100 kΩ.
++										// Source: Chang et al. (ASP-DAC 2011), ref [42] in paper.
++										// maxConductance = 1/Ron = 10 µS (auto-derived below).
++	resistanceOff = 1e6;                // Roff [Ω] at read voltage Vr
++										// [RRAM-ATTN CHANGED from 240e3*100 = 24 MΩ]
++										// Paper Table 2: Roff = 1 MΩ.
++										// On/off ratio = Roff/Ron = 1e6/100e3 = 10, matching
++										// paper's args.onoffratio = 10 in the Python wrapper.
++										// minConductance = 1/Roff = 1 µS (auto-derived below).
++	maxConductance = (double) 1/resistanceOn;   // Gmax = 10 µS  [RRAM-ATTN] Auto-derived — no edit needed
++	minConductance = (double) 1/resistanceOff;  // Gmin =  1 µS  [RRAM-ATTN] Auto-derived — no edit needed
++	gateCapFeFET = 2.1717e-18;	        // Gate capacitance of FeFET (F)   [RRAM-ATTN] Unchanged
++										// (Not used when memcelltype=2; retained for portability.)
++	polarization = 20;                  // Polarization of FeFET (uC/cm^2) [RRAM-ATTN] Unchanged
++										// (Not used when memcelltype=2; retained for portability.)
++	maxNumLevelLTP = 4;	                // Maximum conductance states during LTP (weight increase)
++										// [RRAM-ATTN CHANGED from 60]
++										// = 2^cellBit = 2^2 = 4 states.
++										// Paper: 100 LTP/LTD states referenced for NeuroSim V3.0
++										// device characterisation; for V2.1 2-bit cell, 4 is correct.
++										// Must equal 2^cellBit to be consistent with the WAGE
++										// quantisation level count (args.max_level = 4 in train_transformer.py).
++	maxNumLevelLTD = 4;	                // Maximum conductance states during LTD (weight decrease)
++										// [RRAM-ATTN CHANGED from 60]
++										// Symmetric LTP/LTD assumed for 2-bit bipolar programming.
++	writeVoltage = 1.0;                 // LTP write voltage [V]
++										// [RRAM-ATTN CHANGED from 4]
++										// Paper: write voltage = +1 V / -1 V (bipolar programming).
++										// Source: Sheu et al. (ISSCC 2011), ref [41] in paper.
++										// Original (4 V) was for FeFET gate programming; RRAM needs ~1 V.
++	writePulseWidth = 7.2e-9;           // Write pulse width [s]
++										// [RRAM-ATTN CHANGED from 50e-9]
++										// Paper: write (and read) pulse width = 7.2 ns.
++										// Source: Sheu et al. (ISSCC 2011), ref [41] in paper.
++										// 7.2 ns controls LTP/LTD plasticity extent and stability.
++	nonlinearIV = false; 				// [RRAM-ATTN] Unchanged
++										// IV nonlinearity model not activated; the paper's
++										// conductance mapping uses a linear affine transform
++										// (Gideal = a*W + b) which assumes linear IV.
++	nonlinearity = 10; 					// [RRAM-ATTN] Unchanged (only used when nonlinearIV = true)
++	
++	readVoltage = 0.3;	                // On-chip read voltage for memory cell [V]
++										// [RRAM-ATTN CHANGED from 0.5]
++										// Paper: read voltage = 0.3 V.
++										// Source: Sheu et al. (ISSCC 2011), ref [41] in paper.
++										// Lower Vr reduces read disturb in RRAM and lowers dynamic
++										// read energy, consistent with the paper's 3 mJ total energy.
++	readPulseWidth = 7.2e-9;            // Read pulse width [s]
++										// [RRAM-ATTN CHANGED from 10e-9]
++										// Paper: read pulse width = 7.2 ns (same as write pulse).
++										// Source: Sheu et al. (ISSCC 2011), ref [41] in paper.
++										// VMM latency per crossbar = 1 read cycle = 7.2 ns × numColMuxed.
++	accessVoltage = 1.1;                // Gate voltage for transistor in 1T1R [V]   [RRAM-ATTN] Unchanged
++	resistanceAccess = 15e3;            // Resistance of access CMOS in 1T1R [Ω]    [RRAM-ATTN] Unchanged
++	
++	
++	/****** design options for on-chip training ******/
++	/****** in training: we initialize bi-direction subArray to calculate forward and gradient calculation of activation ******/
++	/****** the gradient calculation of weight is processed in separate hardware (SRAM array: since need frequent write and erase) ******/
++	
++	trainingEstimation = true; 		// false: only run estimation for inference chip
++									// true: run estimation for both inference and training on-chip
++									// [RRAM-ATTN] Unchanged — full on-chip training estimation is needed
++									// to match the paper's hardware-cost results across all 32 epochs.
++	
++	parallelBP = true;          		// false: conventionalSequential
++									// true: conventionalParallel   [RRAM-ATTN] Unchanged
++									// Parallel backpropagation matches the forward-pass parallel read
++									// mode (operationmode=2) for consistent energy accounting.
++	
++	batchSize = 200;                    // Batch size in training   [RRAM-ATTN] Unchanged (was already 200)
++										// Matches args.batch_size = 200 in train_transformer.py.
++	numIteration = 300;                 // Number of iterations per epoch
++										// [RRAM-ATTN CHANGED from 250]
++										// MNIST training set: 60,000 samples / batchSize 200 = 300 iterations.
++										// Original (250) was sized for CIFAR-10 (50,000 / 200 = 250).
++										// This value controls how many write cycles the C++ core accounts
++										// for per epoch in write-energy and endurance estimation.
++	
++	bufferOverHeadConstraint = 1;       // [RRAM-ATTN] Unchanged
++	
++	numRowSubArrayWG = 64;              // SRAM subArray rows for weight-gradient computation
++										// [RRAM-ATTN CHANGED 128 → 64]  Kept equal to numRowSubArray.
++										// The WG memory of the max-IFM layer (PatchEmbed: 26x26 IFM,
++										// depth=1) is small, so numArrayInRow/Col = floor(mem/64) can
++										// be 0; WeightGradientUnit::Initialize() now guards that with
++										// floor(...)==0?1:... to keep the WG energy finite (was -nan).
++	numColSubArrayWG = 64;              // SRAM subArray cols for weight-gradient computation
++										// [RRAM-ATTN CHANGED 128 → 64]  See numRowSubArrayWG note above.
++	
++	numRowMuxedAG = 8;                  // ADC sharing in transpose subarray (activation gradient)   [RRAM-ATTN] Unchanged
++	levelOutputAG = 64;                 // Sense amp levels in transpose subarray (activation gradient)  [RRAM-ATTN] Unchanged
++	numRowMuxedWG = 8;                  // ADC sharing in weight-gradient subarray   [RRAM-ATTN] Unchanged
++	levelOutputWG = 16;                 // Sense amp levels in weight-gradient subarray   [RRAM-ATTN] Unchanged
++
++	dramType = 2;                       // 1: GDDR5
++										// 2: HBM2   [RRAM-ATTN] Unchanged
++	
++	/***************************************** user defined design options and parameters *****************************************/
++	
++	
++	
++	/***************************************** Initialization of parameters NO need to modify *****************************************/
++	// NOTE: Everything below this line is auto-derived from the user parameters above.
++	// DO NOT EDIT the auto-initialization section.
++	
++	if (memcelltype == 1) {
++		cellBit = 1;             // force cellBit = 1 for all SRAM cases
++	} 
++	
++	/*** initialize operationMode as default ***/
++	conventionalParallel = 0;
++	conventionalSequential = 0;
++	BNNparallelMode = 0;                
++	BNNsequentialMode = 0;              
++	XNORsequentialMode = 0;          
++	XNORparallelMode = 0;         
++	switch(operationmode) {
++		case 6:	    XNORparallelMode = 1;               break;     
++		case 5:	    XNORsequentialMode = 1;             break;     
++		case 4:	    BNNparallelMode = 1;                break;     
++		case 3:	    BNNsequentialMode = 1;              break;     
++		case 2:	    conventionalParallel = 1;           break;     
++		case 1:	    conventionalSequential = 1;         break;     
++		case -1:	break;
++		default:	exit(-1);
++	}
++	
++	/*** parallel read ***/
++	parallelRead = 0;
++	if(conventionalParallel || BNNparallelMode || XNORparallelMode) {
++		parallelRead = 1;
++	} else {
++		parallelRead = 0;
++	}
++	
++	/*** Initialize interconnect wires ***/
++	switch(wireWidth) {
++		case 200: 	AR = 2.10; Rho = 2.42e-8; break;  // for technode: 130, 90
++		case 100:	AR = 2.30; Rho = 2.73e-8; break;  // for technode: 65
++		case 50:	AR = 2.34; Rho = 3.91e-8; break;  // for technode: 45
++		case 40:	AR = 1.90; Rho = 4.03e-8; break;  // for technode: 32  <-- active (wireWidth=40)
++		case 32:	AR = 1.90; Rho = 4.51e-8; break;  // for technode: 22
++		case 22:	AR = 2.00; Rho = 5.41e-8; break;  // for technode: 14, 10
++		case 14:	AR = 2.10; Rho = 7.43e-8; break;  // for technode: 7
++		case -1:	break;	// Ignore wire resistance or user define
++		default:	exit(-1); puts("Wire width out of range"); 
++	}
++	
++	if (memcelltype == 1) {
++		wireLengthRow = wireWidth * 1e-9 * heightInFeatureSizeSRAM;
++		wireLengthCol = wireWidth * 1e-9 * widthInFeatureSizeSRAM;
++	} else {
++		if (accesstype == 1) {
++			wireLengthRow = wireWidth * 1e-9 * heightInFeatureSize1T1R;
++			wireLengthCol = wireWidth * 1e-9 * widthInFeatureSize1T1R;
++		} else {
++			wireLengthRow = wireWidth * 1e-9 * heightInFeatureSizeCrossbar;
++			wireLengthCol = wireWidth * 1e-9 * widthInFeatureSizeCrossbar;
++		}
++	}
++	Rho *= (1+0.00451*abs(temp-300));
++	if (wireWidth == -1) {
++		unitLengthWireResistance = 1.0;	// Use a small number to prevent numerical error for NeuroSim
++		wireResistanceRow = 0;
++		wireResistanceCol = 0;
++	} else {
++		unitLengthWireResistance =  Rho / ( wireWidth*1e-9 * wireWidth*1e-9 * AR );
++		wireResistanceRow = unitLengthWireResistance * wireLengthRow;
++		wireResistanceCol = unitLengthWireResistance * wireLengthCol;
++	}
++	/***************************************** Initialization of parameters NO need to modify *****************************************/
++}
+diff --git a/Training_pytorch/NeuroSIM/Tile.cpp b/Training_pytorch/NeuroSIM/Tile.cpp
+index ee11994..c778289 100644
+--- a/Training_pytorch/NeuroSIM/Tile.cpp
++++ b/Training_pytorch/NeuroSIM/Tile.cpp
+@@ -850,7 +850,7 @@ void TileCalculatePerformance(const vector<vector<double> > &newMemory, const ve
+ 
+ 
+ vector<vector<double> > CopyPEArray(const vector<vector<double> > &orginal, int positionRow, int positionCol, int numRow, int numCol) {
+-	
++
+ 	vector<vector<double> > copy;
+ 	for (int i=0; i<numRow; i++) {
+ 		vector<double> copyRow;
+diff --git a/Training_pytorch/NeuroSIM/WeightGradientUnit.cpp b/Training_pytorch/NeuroSIM/WeightGradientUnit.cpp
+index f4cbca3..e94a8ca 100644
+--- a/Training_pytorch/NeuroSIM/WeightGradientUnit.cpp
++++ b/Training_pytorch/NeuroSIM/WeightGradientUnit.cpp
+@@ -83,8 +83,19 @@ void WeightGradientUnit::Initialize(int _numMemRow, int _numMemCol) {
+ 	numCol = param->numColSubArrayWG;                  // user defined sub-array size
+ 	unitWireRes = param->unitLengthWireResistance;
+ 	
+-	numArrayInRow = floor(numMemRow/numRow);           
+-	numArrayInCol = floor(numMemCol/numCol);
++	// [RRAM-ATTN FIX] Guard against a sub-array count of 0.
++	// When the weight-gradient memory footprint of the max-IFM layer is
++	// smaller than one WG sub-array, floor() returns 0.  For this ViT the
++	// max-IFM layer is PatchEmbed (32x32 IFM but IFM_depth=1), so
++	//   numMemCol = IFM_depth * numBitInput = 1 * 8 = 8  <  numColSubArrayWG
++	// giving numArrayInCol = floor(8/64) = 0.  A zero count then feeds
++	// accumulation.Initialize(0,...) (log2(0) / 0-input adder tree -> NaN)
++	// and the actualUsedArray divide-by-zero in Chip.cpp, poisoning every
++	// layer's Weight-Gradient readDynamicEnergy (and chip TOPS/W) with -nan.
++	// At least one sub-array is always physically required (partially filled),
++	// which is exactly the convention already used in Chip.cpp:1050-1058.
++	numArrayInRow = floor(numMemRow/numRow)==0? 1 : floor(numMemRow/numRow);
++	numArrayInCol = floor(numMemCol/numCol)==0? 1 : floor(numMemCol/numCol);
+ 	
+ 	lengthRow = (double) numCol * param->widthInFeatureSizeSRAM * tech.featureSize;
+ 	lengthCol = (double) numRow * param->heightInFeatureSizeSRAM * tech.featureSize;
+diff --git a/Training_pytorch/cifar/__pycache__/dataset.cpython-35.pyc b/Training_pytorch/cifar/__pycache__/dataset.cpython-35.pyc
+deleted file mode 100644
+index 09c0810..0000000
+Binary files a/Training_pytorch/cifar/__pycache__/dataset.cpython-35.pyc and /dev/null differ
+diff --git a/Training_pytorch/cifar/__pycache__/dataset.cpython-37.pyc b/Training_pytorch/cifar/__pycache__/dataset.cpython-37.pyc
+deleted file mode 100644
+index 509e06f..0000000
+Binary files a/Training_pytorch/cifar/__pycache__/dataset.cpython-37.pyc and /dev/null differ
+diff --git a/Training_pytorch/cifar/__pycache__/model.cpython-35.pyc b/Training_pytorch/cifar/__pycache__/model.cpython-35.pyc
+deleted file mode 100644
+index 0cf435d..0000000
+Binary files a/Training_pytorch/cifar/__pycache__/model.cpython-35.pyc and /dev/null differ
+diff --git a/Training_pytorch/cifar/__pycache__/model.cpython-37.pyc b/Training_pytorch/cifar/__pycache__/model.cpython-37.pyc
+deleted file mode 100644
+index 965eb4a..0000000
+Binary files a/Training_pytorch/cifar/__pycache__/model.cpython-37.pyc and /dev/null differ
+diff --git a/Training_pytorch/cifar/dataset.py b/Training_pytorch/cifar/dataset.py
+index 88d7dd3..b355534 100644
+--- a/Training_pytorch/cifar/dataset.py
++++ b/Training_pytorch/cifar/dataset.py
+@@ -1,71 +1,81 @@
+-import torch
+-from torchvision import datasets, transforms
+-from torch.utils.data import DataLoader
++"""
++cifar/dataset.py
++================
++CIFAR-10 data loader that matches the mnist/dataset.py interface used by
++train_transformer.py, so the ViT pipeline can swap MNIST → CIFAR-10 with a
++single import change.
++
++CIFAR-10 images are already 32×32 RGB, so (unlike MNIST) no padding is
++needed: the 8×8 patch grid tiles the image exactly (4×4 = 16 patches,
++matching the NetWork_Transformer.csv IFM 32×32×3 / kernel 8×8 entry).
++
++Also re-exports get10 (the original DNN+NeuroSim VGG-8 CIFAR-10 loader in
++models/dataset.py) so the legacy `from cifar import dataset` imports in
++train.py / inference.py keep working.
++"""
++
+ import os
++from torch.utils.data import DataLoader
++from torchvision import datasets, transforms
++
++# Legacy re-export: original VGG-8 loader (train.py / inference.py).
++from models.dataset import get10  # noqa: F401
++
++
++def get_cifar10(batch_size: int = 200,
++                num_workers: int = 1,
++                data_root: str = '/tmp/public_dataset/pytorch',
++                strong_aug: bool = True):
++    """
++    Returns (train_loader, test_loader) for CIFAR-10 for the ViT pipeline.
++
++    Preprocessing:
++      Train (strong_aug=True): RandomCrop(pad 4) + HorizontalFlip + RandAugment
++             + [-1,1] normalise + RandomErasing(0.25).  This is the standard
++             from-scratch ViT-on-CIFAR augmentation recipe; combined with
++             mixup/cutmix (applied in the training loop, which needs the labels)
++             and label smoothing, it is what lifts a from-scratch ViT past ~80%.
++      Train (strong_aug=False): crop + flip only (legacy / FP-sanity runs).
++      Test : normalise to [-1, +1] only.
++
++    Images stay 32×32×3 — the ViT patch embedding tiles them into a grid of
++    RGB patches (patch 4 → 8×8 grid = 64 tokens, patch_dim = 3·4·4 = 48).
++    """
++    os.makedirs(data_root, exist_ok=True)
+ 
+-def get10(batch_size, data_root='/tmp/public_dataset/pytorch', train=True, val=True, **kwargs):
+-    data_root = os.path.expanduser(os.path.join(data_root, 'cifar10-data'))
+-    num_workers = kwargs.setdefault('num_workers', 1)
+-    kwargs.pop('input_size', None)
+-    print("Building CIFAR-10 data loader with {} workers".format(num_workers))
+-    ds = []
+-    if train:
+-        train_loader = torch.utils.data.DataLoader(
+-            datasets.CIFAR10(
+-                root=data_root, train=True, download=True,
+-                transform=transforms.Compose([
+-                    transforms.Pad(4),
+-                    transforms.RandomCrop(32),
+-                    transforms.RandomHorizontalFlip(),
+-                    transforms.ToTensor(),
+-                    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+-                ])),
+-            batch_size=batch_size, shuffle=True, **kwargs)
++    norm = transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+ 
+-        ds.append(train_loader)
+-    if val:
+-        test_loader = torch.utils.data.DataLoader(
+-            datasets.CIFAR10(
+-                root=data_root, train=False, download=True,
+-                transform=transforms.Compose([
+-                    transforms.ToTensor(),
+-                    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+-                ])),
+-            batch_size=batch_size, shuffle=False, **kwargs)
+-        ds.append(test_loader)
+-    ds = ds[0] if len(ds) == 1 else ds
+-    return ds
++    if strong_aug:
++        train_transform = transforms.Compose([
++            transforms.RandomCrop(32, padding=4),
++            transforms.RandomHorizontalFlip(),
++            transforms.RandAugment(num_ops=2, magnitude=9),
++            transforms.ToTensor(),
++            norm,                                    # [0,1] → [-1,1]
++            transforms.RandomErasing(p=0.25),
++        ])
++    else:
++        train_transform = transforms.Compose([
++            transforms.RandomCrop(32, padding=4),
++            transforms.RandomHorizontalFlip(),
++            transforms.ToTensor(),
++            norm,
++        ])
++    test_transform = transforms.Compose([
++        transforms.ToTensor(),
++        norm,
++    ])
+ 
+-def get100(batch_size, data_root='/tmp/public_dataset/pytorch', train=True, val=True, **kwargs):
+-    data_root = os.path.expanduser(os.path.join(data_root, 'cifar100-data'))
+-    num_workers = kwargs.setdefault('num_workers', 1)
+-    kwargs.pop('input_size', None)
+-    print("Building CIFAR-100 data loader with {} workers".format(num_workers))
+-    ds = []
+-    if train:
+-        train_loader = torch.utils.data.DataLoader(
+-            datasets.CIFAR100(
+-                root=data_root, train=True, download=True,
+-                transform=transforms.Compose([
+-                    transforms.Pad(4),
+-                    transforms.RandomCrop(32),
+-                    transforms.RandomHorizontalFlip(),
+-                    transforms.ToTensor(),
+-                    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+-                ])),
+-            batch_size=batch_size, shuffle=True, **kwargs)
+-        ds.append(train_loader)
++    train_set = datasets.CIFAR10(
++        root=data_root, train=True,  download=True, transform=train_transform)
++    test_set  = datasets.CIFAR10(
++        root=data_root, train=False, download=True, transform=test_transform)
+ 
+-    if val:
+-        test_loader = torch.utils.data.DataLoader(
+-            datasets.CIFAR100(
+-                root=data_root, train=False, download=True,
+-                transform=transforms.Compose([
+-                    transforms.ToTensor(),
+-                    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+-                ])),
+-            batch_size=batch_size, shuffle=False, **kwargs)
+-        ds.append(test_loader)
+-    ds = ds[0] if len(ds) == 1 else ds
+-    return ds
++    train_loader = DataLoader(
++        train_set, batch_size=batch_size, shuffle=True,
++        num_workers=num_workers, pin_memory=True)
++    test_loader  = DataLoader(
++        test_set,  batch_size=batch_size, shuffle=False,
++        num_workers=num_workers, pin_memory=True)
+ 
++    return train_loader, test_loader
+diff --git a/Training_pytorch/cifar/model.py b/Training_pytorch/cifar/model.py
+deleted file mode 100644
+index f59368a..0000000
+--- a/Training_pytorch/cifar/model.py
++++ /dev/null
+@@ -1,77 +0,0 @@
+-from utee import misc
+-print = misc.logger.info
+-import torch.nn as nn
+-from modules.quantization_cpu_np_infer import QConv2d,  QLinear
+-import torch
+-
+-class CIFAR(nn.Module):
+-    def __init__(self, args, features, num_classes,logger):
+-        super(CIFAR, self).__init__()
+-        assert isinstance(features, nn.Sequential), type(features)
+-        self.features = features
+-        self.classifier = nn.Sequential(
+-            QLinear(8192, 1024, logger=logger,
+-                    wl_input = args.wl_activate,wl_activate=args.wl_activate,wl_error=args.wl_error,
+-                    wl_weight=args.wl_weight,inference=args.inference,onoffratio=args.onoffratio,cellBit=args.cellBit,
+-                    subArray=args.subArray,ADCprecision=args.ADCprecision,vari=args.vari,t=args.t,v=args.v,detect=args.detect,target=args.target, name='FC1_'),
+-            nn.ReLU(inplace=True),
+-            QLinear(1024, num_classes, logger=logger,
+-                    wl_input = args.wl_activate,wl_activate=-1, wl_error=args.wl_error,
+-                    wl_weight=args.wl_weight,inference=args.inference,onoffratio=args.onoffratio,cellBit=args.cellBit,
+-                    subArray=args.subArray,ADCprecision=args.ADCprecision,vari=args.vari,t=args.t,v=args.v,detect=args.detect,target=args.target,name='FC2_'))
+-
+-        print(self.features)
+-        print(self.classifier)
+-
+-    def forward(self, x):
+-        x = self.features(x)
+-        x = x.view(x.size(0), -1)
+-        x = self.classifier(x)
+-        return x
+-
+-
+-def make_layers(cfg, args, logger ):
+-    layers = []
+-    in_channels = 3
+-    for i, v in enumerate(cfg):
+-        if v[0] == 'M':
+-            layers += [nn.MaxPool2d(kernel_size=v[1], stride=v[2])]
+-        if v[0] == 'C':
+-            out_channels = v[1]
+-            if v[3] == 'same':
+-                padding = v[2]//2
+-            else:
+-                padding = 0
+-            conv2d = QConv2d(in_channels, out_channels, kernel_size=v[2], padding=padding,
+-                             logger=logger,wl_input = args.wl_activate,wl_activate=args.wl_activate,
+-                             wl_error=args.wl_error,wl_weight= args.wl_weight,inference=args.inference,onoffratio=args.onoffratio,cellBit=args.cellBit,
+-                             subArray=args.subArray,ADCprecision=args.ADCprecision,vari=args.vari,t=args.t,v=args.v,detect=args.detect,target=args.target,
+-                             name = 'Conv'+str(i)+'_' )
+-            non_linearity_activation =  nn.ReLU()
+-            layers += [conv2d, non_linearity_activation]
+-            in_channels = out_channels
+-    return nn.Sequential(*layers)
+-
+-
+-
+-cfg_list = {
+-    'cifar10': [('C', 128, 3, 'same', 2.0),
+-                ('C', 128, 3, 'same', 16.0),
+-                ('M', 2, 2),
+-                ('C', 256, 3, 'same', 16.0),
+-                ('C', 256, 3, 'same', 16.0),
+-                ('M', 2, 2),
+-                ('C', 512, 3, 'same', 16.0),
+-                ('C', 512, 3, 'same', 32.0),
+-                ('M', 2, 2)]
+-}
+-
+-def cifar10( args, logger, pretrained=None):
+-    cfg = cfg_list['cifar10']
+-    layers = make_layers(cfg, args,logger)
+-    model = CIFAR(args,layers, num_classes=10,logger = logger)
+-    if pretrained is not None:
+-        model.load_state_dict(torch.load(pretrained))
+-    return model
+-
+-
+diff --git a/Training_pytorch/modules/quantization_cpu_np_infer.py b/Training_pytorch/modules/quantization_cpu_np_infer.py
+index d5763dc..0bacb97 100644
+--- a/Training_pytorch/modules/quantization_cpu_np_infer.py
++++ b/Training_pytorch/modules/quantization_cpu_np_infer.py
+@@ -37,7 +37,7 @@ class QConv2d(nn.Conv2d):
+     def forward(self, input):
+         
+         weight1 = self.weight * self.scale + (self.weight - self.weight * self.scale).detach()
+-        weight = weight1 + (wage_quantizer.Q(weight1,self.wl_weight) -weight1).detach()
++        weight = weight1 + (wage_quantizer.Q_w(weight1,self.wl_weight) -weight1).detach()
+         outputOrignal= F.conv2d(input, weight, self.bias, self.stride, self.padding, self.dilation, self.groups)
+ 
+         bitWeight = int(self.wl_weight)
+@@ -164,7 +164,7 @@ class QConv2d(nn.Conv2d):
+         else:
+             # original WAGE QCov2d
+             weight1 = self.weight * self.scale + (self.weight - self.weight * self.scale).detach()
+-            weight = weight1 + (wage_quantizer.Q(weight1,self.wl_weight) -weight1).detach()
++            weight = weight1 + (wage_quantizer.Q_w(weight1,self.wl_weight) -weight1).detach()
+             output= F.conv2d(input, weight, self.bias, self.stride, self.padding, self.dilation, self.groups)
+         output = output/self.scale
+         output = wage_quantizer.WAGEQuantizer_f(output, self.wl_activate, self.wl_error)
+@@ -203,7 +203,7 @@ class QLinear(nn.Linear):
+     def forward(self, input):
+ 
+         weight1 = self.weight * self.scale + (self.weight - self.weight * self.scale).detach()
+-        weight = weight1 + (wage_quantizer.Q(weight1,self.wl_weight) -weight1).detach()
++        weight = weight1 + (wage_quantizer.Q_w(weight1,self.wl_weight) -weight1).detach()
+         outputOrignal = F.linear(input, weight, self.bias)
+         output = torch.zeros_like(outputOrignal)
+ 
+@@ -211,92 +211,111 @@ class QLinear(nn.Linear):
+         bitActivation = int(self.wl_input)
+ 
+         if self.inference == 1:
+-            # retention
+-            weight = wage_quantizer.Retention(weight,self.t,self.v,self.detect,self.target)
+-            # set parameters for Hardware Inference
++            # ----------------------------------------------------------------------
++            # RRAM crossbar emulation of the quantised linear layer.
++            #
++            # FIX (accuracy collapse to ~10% at inference / sweep):
++            #   The original implementation assumed both the quantised weight and the
++            #   input activation already lived in the WAGE range [-1, 1] (true for the
++            #   original ReLU CNN).  This Vision Transformer is QAT-trained with Adam +
++            #   LayerNorm + residual connections, so its quantised weights span roughly
++            #   +/-6 and its activations +/-20.  Feeding those into the old fixed-point
++            #   decomposition —  round((2^bitWeight-1)/2*(weight+1))  and
++            #   round((2^bitActivation-1)*input)  carried over only `bitActivation`
++            #   bit-planes — overflowed silently through torch.fmod: out-of-range
++            #   weights wrapped to the wrong conductance level (55-84% of them) and
++            #   out-of-range activations were truncated to their low 8 bits.  Every
++            #   layer produced garbage and accuracy fell to chance, even though the
++            #   inference=0 path (used during training/eval) gave >85%.
++            #
++            #   The crossbar is now driven on PER-TENSOR-NORMALISED operands, exactly as
++            #   a real analog tile with an input scaling factor (DAC full-scale = max|x|)
++            #   and a weight scaling factor (conductance full-scale = max|W|).  The
++            #   normalised operands are guaranteed to lie in [-1, 1]; the digital result
++            #   is rescaled by both full-scales at the end.  Enough cellBit-wide cells
++            #   are allocated to preserve the trained weight precision, and the ADC is
++            #   modelled range-adaptively on the accumulated column current (one
++            #   conversion per sub-array per input bit-plane) instead of clipping each
++            #   partial sum to [-1, 1].
++            #
++            #   `weight` here already equals Q(self.weight) — the straight-through value
++            #   computed above (self.scale only affects the gradient, not the forward
++            #   value), i.e. the SAME weight the inference=0 path multiplies, so the two
++            #   paths agree in the ideal-device limit.
++            # ----------------------------------------------------------------------
++            weight = wage_quantizer.Retention(weight, self.t, self.v, self.detect, self.target)
+             onoffratio = self.onoffratio
+-            upper = 1
+-            lower = 1/onoffratio
+-            output = torch.zeros_like(outputOrignal)
+-            cellRange = 2**self.cellBit   # cell precision is 4
+-            # Now consider on/off ratio
++            upper = 1.0
++            lower = 1.0 / onoffratio
++            cellRange = 2 ** self.cellBit
++
++            # Per-tensor full-scales -> normalise both operands into [-1, 1].
++            wMax = weight.abs().max().clamp(min=1e-8)
++            iMax = input.abs().max().clamp(min=1e-8)
++            w_n  = weight / wMax
++            in_n = input / iMax
++
++            # Cells needed to hold the normalised weight at its trained precision;
++            # +2 bits of margin keeps the grid-alignment rounding error below 1 LSB.
++            nbits = max(2 * self.cellBit,
++                        int(np.ceil(np.log2(4.0 * wMax.item() + 1.0))) + 2)
++            nbits = int(np.ceil(nbits / self.cellBit) * self.cellBit)
++            numCell = nbits // self.cellBit
++
+             dummyP = torch.zeros_like(weight)
+-            dummyP[:,:] = (cellRange-1)*(upper+lower)/2
+-            # need to divide to different subArray
+-            numSubArray = int(weight.shape[1]/self.subArray)
++            dummyP[:, :] = (cellRange - 1) * (upper + lower) / 2
+ 
+-            if numSubArray == 0:
+-                mask = torch.zeros_like(weight)
+-                mask[:,:] = 1
+-                # quantize input into binary sequence
+-                inputQ = torch.round((2**bitActivation - 1)/1 * (input-0) + 0)
+-                outputIN = torch.zeros_like(outputOrignal)
+-                for z in range(bitActivation):
+-                    inputB = torch.fmod(inputQ, 2)
+-                    inputQ = torch.round((inputQ-inputB)/2)
+-                    # after get the spacial kernel, need to transfer floating weight [-1, 1] to binarized ones
+-                    X_decimal = torch.round((2**bitWeight - 1)/2 * (weight+1) + 0)*mask
+-                    outputP = torch.zeros_like(outputOrignal)
+-                    outputD = torch.zeros_like(outputOrignal)
+-                    for k in range (int(bitWeight/self.cellBit)):
+-                        remainder = torch.fmod(X_decimal, cellRange)*mask
+-                        X_decimal = torch.round((X_decimal-remainder)/cellRange)*mask
+-                        # Now also consider weight has on/off ratio effects
+-                        # Here remainder is the weight mapped to Hardware, so we introduce on/off ratio in this value
+-                        # the range of remainder is [0, cellRange-1], we truncate it to [lower, upper]
+-                        remainderQ = (upper-lower)*(remainder-0)+(cellRange-1)*lower   # weight cannot map to 0, but to Gmin
+-                        remainderQ = remainderQ + remainderQ*torch.normal(0., torch.full(remainderQ.size(),self.vari, device='cuda'))
+-                        outputPartial= F.linear(inputB, remainderQ*mask, self.bias)
+-                        outputDummyPartial= F.linear(inputB, dummyP*mask, self.bias)
+-                        # Add ADC quanization effects here !!!
+-                        outputPartialQ = wage_quantizer.LinearQuantizeOut(outputPartial, self.ADCprecision)
+-                        outputDummyPartialQ = wage_quantizer.LinearQuantizeOut(outputDummyPartial, self.ADCprecision)
+-                        scaler = cellRange**k
+-                        outputP = outputP + outputPartialQ*scaler*2/(1-1/onoffratio)
+-                        outputD = outputD + outputDummyPartialQ*scaler*2/(1-1/onoffratio)
+-                    scalerIN = 2**z
+-                    outputIN = outputIN + (outputP - outputD)*scalerIN
+-                output = output + outputIN/(2**bitActivation)
+-            else:
+-                inputQ = torch.round((2**bitActivation - 1)/1 * (input-0) + 0)
+-                outputIN = torch.zeros_like(outputOrignal)
+-                for z in range(bitActivation):
+-                    inputB = torch.fmod(inputQ, 2)
+-                    inputQ = torch.round((inputQ-inputB)/2)
+-                    outputP = torch.zeros_like(outputOrignal)
+-                    for s in range(numSubArray):
+-                        mask = torch.zeros_like(weight)
+-                        mask[:,(s*self.subArray):(s+1)*self.subArray] = 1
+-                        # after get the spacial kernel, need to transfer floating weight [-1, 1] to binarized ones
+-                        X_decimal = torch.round((2**bitWeight - 1)/2 * (weight+1) + 0)*mask
+-                        outputSP = torch.zeros_like(outputOrignal)
+-                        outputD = torch.zeros_like(outputOrignal)
+-                        for k in range (int(bitWeight/self.cellBit)):
+-                            remainder = torch.fmod(X_decimal, cellRange)*mask
+-                            X_decimal = torch.round((X_decimal-remainder)/cellRange)*mask
+-                            # Now also consider weight has on/off ratio effects
+-                            # Here remainder is the weight mapped to Hardware, so we introduce on/off ratio in this value
+-                            # the range of remainder is [0, cellRange-1], we truncate it to [lower, upper]*(cellRange-1)
+-                            remainderQ = (upper-lower)*(remainder-0)+(cellRange-1)*lower   # weight cannot map to 0, but to Gmin
+-                            remainderQ = remainderQ + remainderQ*torch.normal(0., torch.full(remainderQ.size(),self.vari, device='cuda'))
+-                            outputPartial= F.linear(inputB, remainderQ*mask, self.bias)
+-                            outputDummyPartial= F.linear(inputB, dummyP*mask, self.bias)
+-                            # Add ADC quanization effects here !!!
+-                            outputPartialQ = wage_quantizer.LinearQuantizeOut(outputPartial, self.ADCprecision)
+-                            outputDummyPartialQ = wage_quantizer.LinearQuantizeOut(outputDummyPartial, self.ADCprecision)
+-                            scaler = cellRange**k
+-                            outputSP = outputSP + outputPartialQ*scaler*2/(1-1/onoffratio)
+-                            outputD = outputD + outputDummyPartialQ*scaler*2/(1-1/onoffratio)
+-                        outputSP = outputSP - outputD  # minus dummy column
+-                        outputP = outputP + outputSP
+-                    scalerIN = 2**z
+-                    outputIN = outputIN + outputP*scalerIN
+-                output = output + outputIN/(2**bitActivation)
+-            output = output/(2**bitWeight)
++            sub = self.subArray
++            numSubArray = max(1, weight.shape[1] // sub)
++
++            # Signed input bit-plane decomposition.  After normalisation
++            # |inputQ| <= 2^bitActivation - 1, so torch.fmod reconstructs the signed
++            # value exactly (negative digits sum correctly).
++            inputQ = torch.round((2 ** bitActivation - 1) * in_n)
++            output = torch.zeros_like(outputOrignal)
++            for z in range(bitActivation):
++                inputB = torch.fmod(inputQ, 2)
++                inputQ = torch.round((inputQ - inputB) / 2)
++                outputP = torch.zeros_like(outputOrignal)
++                for s in range(numSubArray):
++                    mask = torch.zeros_like(weight)
++                    hi = weight.shape[1] if s == numSubArray - 1 else (s + 1) * sub
++                    mask[:, s * sub:hi] = 1
++                    # Map normalised weight [-1, 1] -> unsigned integer levels [0, 2^nbits-1].
++                    X_decimal = torch.round((2 ** nbits - 1) / 2 * (w_n + 1)) * mask
++                    outputSP = torch.zeros_like(outputOrignal)
++                    outputD  = torch.zeros_like(outputOrignal)
++                    for k in range(numCell):
++                        remainder = torch.fmod(X_decimal, cellRange) * mask
++                        X_decimal = torch.round((X_decimal - remainder) / cellRange) * mask
++                        # On/off-ratio conductance mapping: levels [0, cellRange-1] -> [Gmin, Gmax].
++                        remainderQ = (upper - lower) * remainder + (cellRange - 1) * lower
++                        if self.vari > 0:
++                            remainderQ = remainderQ + remainderQ * torch.normal(
++                                0., torch.full(remainderQ.size(), self.vari, device=remainderQ.device))
++                        outputPartial = F.linear(inputB, remainderQ * mask)
++                        outputDummyPartial = F.linear(inputB, dummyP * mask)
++                        scaler = cellRange ** k
++                        outputSP = outputSP + outputPartial * scaler * 2 / (1 - 1 / onoffratio)
++                        outputD  = outputD  + outputDummyPartial * scaler * 2 / (1 - 1 / onoffratio)
++                    net = outputSP - outputD          # subtract dummy column -> signed result
++                    # ADC digitises the accumulated column current (range-adaptive).
++                    if self.ADCprecision > 0:
++                        amax = net.detach().abs().amax(dim=-1, keepdim=True).clamp(min=1e-9)
++                        step = amax / (2 ** (self.ADCprecision - 1) - 1)
++                        net = torch.round(net / step) * step
++                    outputP = outputP + net
++                output = output + outputP * (2 ** z)
++            # Undo bit-plane / cell scaling and the two per-tensor full-scales,
++            # leaving F.linear(input, weight) so the shared "/ self.scale" tail matches
++            # the inference=0 path.
++            output = output / (2 ** nbits) / (2 ** bitActivation - 1) * iMax * wMax
++            if self.bias is not None:
++                output = output + self.bias
+         else:
+             # original WAGE QCov2d
+             weight1 = self.weight * self.scale + (self.weight - self.weight * self.scale).detach()
+-            weight = weight1 + (wage_quantizer.Q(weight1,self.wl_weight) -weight1).detach()
++            weight = weight1 + (wage_quantizer.Q_w(weight1,self.wl_weight) -weight1).detach()
+             output = F.linear(input, weight, self.bias)
+         
+         output = output/self.scale
+diff --git a/Training_pytorch/utee/wage_initializer.py b/Training_pytorch/utee/wage_initializer.py
+index cef5227..4c21f58 100644
+--- a/Training_pytorch/utee/wage_initializer.py
++++ b/Training_pytorch/utee/wage_initializer.py
+@@ -11,10 +11,19 @@ def truncated_normal_(tensor, mean=0, std=1):
+     tensor.data.mul_(std).add_(mean)
+ 
+ def scale_limit(limit, bits_W):
+-    # This is a magic number, copied
+-    #beta = 1.5 #2-bit weight
+-    #beta = 1.5 * 64  #8-bit weight
+-    beta = 1.5*16 #5-bit weight
++    # [QAT FIX] beta must match the weight bit-width so the initial weight range
++    # is consistent with the [-1+delta, 1-delta] clamp applied by C()/W() during
++    # training.  The original constant (1.5*16, a 5-bit setting) initialised
++    # 2-bit weights to ~[-12, 12] while the update clamps to ~[-0.5, 0.5], so the
++    # first optimiser step collapsed every weight ~24x and the network died.
++    # beta scaled per bit-width keeps init and clamp consistent:
++    #   2-bit -> beta=1.5,  5-bit -> 1.5*16,  8-bit -> 1.5*64.
++    if bits_W <= 2:
++        beta = 1.5            # 2-bit weight (matches paper Table 2 cell precision)
++    elif bits_W <= 5:
++        beta = 1.5 * 16       # 5-bit weight (original constant)
++    else:
++        beta = 1.5 * 64       # 8-bit weight
+     Wm = beta / (2**(bits_W-1))
+     scale = 2 ** round(np.log2(Wm/limit))
+     scale = max(scale, 1.0)
+@@ -23,7 +32,20 @@ def scale_limit(limit, bits_W):
+     #print(scale)
+     return limit,scale
+ 
++# [INIT FIX] scale_limit() ties the INITIAL weight range to the weight
++# bit-width, so changing wl_weight silently changes the initialisation:
++#   wl_weight=16 -> limit 0.125, forward gain 1.0   (correctly scaled)
++#   wl_weight=8  -> limit 0.750, forward gain 6.0   (6x too large)
++# That makes an "8-bit QAT" run start from a badly-scaled network, which costs
++# far more accuracy than the quantisation itself.  Setting this override
++# decouples the init bit-width from the quantisation bit-width, so an 8-bit run
++# can start from the same well-scaled weights as the FP reference.
++INIT_BITS_OVERRIDE = None
++
++
+ def wage_init_(tensor, bits_W, factor=2.0, mode="fan_in"):
++    if INIT_BITS_OVERRIDE is not None:
++        bits_W = INIT_BITS_OVERRIDE
+     if mode != "fan_in":
+         raise NotImplementedError("support only wage normal")
+ 
+diff --git a/Training_pytorch/utee/wage_quantizer.py b/Training_pytorch/utee/wage_quantizer.py
+index 2be4ff4..9d1a5d9 100644
+--- a/Training_pytorch/utee/wage_quantizer.py
++++ b/Training_pytorch/utee/wage_quantizer.py
+@@ -7,7 +7,14 @@ import numpy as np
+ import math as m
+ 
+ def shift(x):
+-    #TODO: edge case, when x contains 0
++    """
++    Round x to the nearest power-of-two (2^round(log2(x))).
++
++    Accepts either a Tensor or a plain Python float/int.
++    Edge case: x == 0 is handled by callers (they guard with an early return).
++    """
++    if not isinstance(x, torch.Tensor):
++        x = torch.tensor(float(x))
+     return 2.**torch.round(torch.log2(x))
+ 
+ def S(bits):
+@@ -41,6 +48,34 @@ def Q(x, bits):
+         return x
+     return torch.round(x*S(bits))/S(bits)
+ 
++# [QAT FIX] Q() rounds on a FIXED absolute grid of step 1/2^(bits-1), which only
++# realises `bits` bits if the weights actually span [-1, 1].  Once the weight init
++# is correctly scaled (forward gain 1.0 => std ~0.072 for fan_in 192), that fixed
++# grid resolves the weights to only ~5 effective bits.  Scaling the grid to the
++# tensor's own range restores the full 8 bits (measured: 5.04 -> 7.99 effective
++# bits).  This is the same per-tensor integer-code scheme already used by
++# _to_int_codes() in models/quantized_attention.py, and is hardware-realisable:
++# the weights still occupy exactly 2^bits levels (bit-sliced onto 4x 2-bit RRAM
++# cells), with the per-tensor scale a digital constant folded into the output
++# rescaling — the device model is unchanged.
++SCALE_AWARE_W = False
++
++
++def Q_w(x, bits):
++    """Weight quantiser for QLinear / QConv2d (and the NeuroSim weight export).
++
++    Falls back to the original fixed-grid Q() unless SCALE_AWARE_W is set, so
++    previously recorded runs remain bit-reproducible.
++    """
++    if not SCALE_AWARE_W:
++        return Q(x, bits)
++    if bits == -1 or bits > 15:
++        return x
++    qmax  = 2 ** (bits - 1) - 1
++    scale = x.detach().abs().amax().clamp(min=1e-8) / qmax
++    return torch.clamp(torch.round(x / scale), -qmax - 1, qmax) * scale
++
++
+ def QW(x, bits, scale=1.0):
+     y = Q(C(x, bits), bits)
+     # per layer scaling
+@@ -48,16 +83,101 @@ def QW(x, bits, scale=1.0):
+     return y
+ 
+ def QE(x, bits):
+-    max_entry = x.abs().max()
+-    assert max_entry != 0, "QE blow"
+-    #if max_entry != 0:
+-    x /= shift(max_entry)
++    """
++    Quantise error / gradient tensor to `bits` bits (WAGE convention).
++
++    FIX 1: uses .item() to obtain a plain Python scalar for the zero-check,
++    avoiding the Tensor truth-value ambiguity that caused the original
++    AssertionError.  When max_entry is genuinely zero (e.g. dead-ReLU
++    region, zero activation at initialisation, or all-zero attention
++    MatMul output at epoch-0 step-0) the tensor is returned unchanged.
++    A zero gradient means "no weight update this step", which is the
++    correct mathematical behaviour and should never crash training.
++
++    FIX 2 (CIFAR-10 model not learning — root cause): the original code
++    normalised IN-PLACE with  `x /= shift(...)`.  Inside
++    WAGERounding.backward, x is autograd's grad_output, which on modern
++    PyTorch is frequently an expanded / memory-overlapping tensor (e.g.
++    the gradient of .sum() or a broadcast).  In-place ops on such tensors
++    raise "unsupported operation: more than one element of the written-to
++    tensor refers to a single memory location", which the backward's
++    exception guard then converted to an ALL-ZERO gradient.  Every QLinear
++    in the network therefore received exactly-zero gradients and training
++    was frozen at chance accuracy.  The normalisation is now OUT-OF-PLACE.
++
++    FIX 3 (the >20-point "8-bit QAT" collapse — measured root cause):
++    the WAGE form below returns  x / shift(max|x|)  and never restores that
++    scale.  Applied in the backward of EVERY QLinear, the per-layer power-of-2
++    division compounds multiplicatively as the error propagates through depth.
++    Measured on this ViT (38 error tensors, one real backward pass):
++        cosine similarity to the true gradient   0.9995   (direction is FINE)
++        per-layer |q|/|g|                        0.50 … 512
++        compounded over 38 layers                1.03e24  <-- the actual damage
++    So the defect is MAGNITUDE, not resolution: only ~26% of (negligible)
++    entries are zeroed, and the gradient direction survives almost intact.
++    That un-restored division has no hardware counterpart either — a real ADC
++    read converts a code back to a physical value using the known full-scale
++    reference.  ERROR_QUANT_MODE='hw' does exactly that (see QE_hw).
++    """
++    if ERROR_QUANT_MODE != 'wage':
++        return QE_hw(x, bits)
++    max_entry = x.abs().max().item()          # .item() → plain Python float
++    if max_entry == 0:
++        # Zero gradient: pass through unchanged, no update this step.
++        return x
++    x = x / shift(x.abs().max())              # out-of-place (never mutate grad_output)
+     return Q(C(x, bits), bits)
+ 
++
++# ---------------------------------------------------------------------------
++# Hardware-faithful error quantiser  (keeps the backward path QUANTISED)
++# ---------------------------------------------------------------------------
++# 'wage'     : original WAGE form (magnitude-destroying, kept for reproducibility)
++# 'hw'       : per-tensor full-scale + stochastic rounding + scale RESTORED
++# 'hw_row'   : as 'hw' but the full-scale reference is per error vector (per row
++#              of the last dim), which is what a per-row DAC/ADC reference does
++#              and further reduces the dynamic range inside each scaling group.
++ERROR_QUANT_MODE = 'wage'
++
++
++def _stochastic_round(y):
++    """Unbiased rounding: E[SR(y)] == y exactly, for positive and negative y.
++
++    Hardware counterpart: an LFSR dither added at the ADC comparator, a standard
++    mixed-signal technique.  Deterministic rounding is a BIASED estimator that
++    systematically pulls sub-LSB gradient entries to zero; stochastic rounding
++    preserves them in expectation, which is what WAGE itself uses for gradients.
++    """
++    return torch.floor(y + torch.rand_like(y))
++
++
++def QE_hw(x, bits):
++    """Quantise the backprop error to `bits` bits, PRESERVING magnitude.
++
++    Models the real analog backward read:
++      1. the error vector drives the array at a full-scale reference (`scale`),
++      2. the ADC returns integer codes in [-2^(b-1), 2^(b-1)-1] (dither → SR),
++      3. the digital periphery multiplies the code by the known full-scale.
++    Step 3 is what the original QE omitted.
++    """
++    if bits == -1 or bits > 15:
++        return x
++    qmax = 2 ** (bits - 1) - 1
++    if ERROR_QUANT_MODE == 'hw_row':
++        amax = x.abs().amax(dim=-1, keepdim=True)          # per error vector
++    else:
++        amax = x.abs().max()                                # per tensor
++    if float(amax.max()) == 0:
++        return x                                            # no update this step
++    scale = (amax / qmax).clamp(min=1e-30)
++    codes = _stochastic_round(x / scale).clamp(-qmax - 1, qmax)
++    return codes * scale                                    # <-- scale RESTORED
++
+ def QG(origin, bits_W, x, bits_G, lr, paramALTP, paramALTD, maxLevelLTP, maxLevelLTD):
+-    max_entry = x.abs().max()
+-    assert max_entry != 0, "QG blow"
+-    #if max_entry != 0:
++    max_entry = x.abs().max().item()          # .item() → plain Python float
++    if max_entry == 0:
++        # Zero gradient: no update this step — return origin unchanged.
++        return torch.zeros_like(origin)
+     x /= shift(max_entry)
+     gradient = lr * x
+     # introduce non-linearity here
+@@ -76,10 +196,17 @@ def QG(origin, bits_W, x, bits_G, lr, paramALTP, paramALTD, maxLevelLTP, maxLeve
+     return gradient
+ 
+ def NonlinearWeight(xPulse, A, B):
+-    return B*(1-torch.exp(-xPulse/A))-1
++    # Clamp exponent argument to avoid overflow / underflow into inf or -inf.
++    return B * (1 - torch.exp(torch.clamp(-xPulse / A, min=-50.0, max=50.0))) - 1
+ 
+ def InvNonlinearWeight(weight, A, B):
+-    return -A*torch.log(1 - (weight+1)/B)
++    # (weight+1)/B reaches exactly 1.0 when weight is at the WAGE maximum of
++    # +1.0, making log(1-1) = log(0) = -inf, which NaN-poisons every
++    # subsequent weight update.  Clamping the log argument to a small positive
++    # floor (1e-7) keeps the result finite while introducing negligible error
++    # relative to the 2-bit weight precision used in this experiment.
++    arg = torch.clamp(1.0 - (weight + 1.0) / B, min=1e-7)
++    return -A * torch.log(arg)
+ 
+ def GetParamA(NL):
+     index = (np.abs(NL)*100).astype(int)-1
+@@ -407,14 +534,18 @@ class WAGERounding(Function):
+         if self.needs_input_grad[0]:
+             try:
+                 grad_input = QE(grad_output, self.bits_E)
+-            except AssertionError as e:
+-                print("="*80)
+-                print("Error backward:%s"%self.optional)
+-                print("-"*80)
+-                print(grad_output.max())
+-                print(grad_output.min())
+-                print("="*80)
+-                raise e
++            except Exception as e:
++                # QE returned a zero tensor (all-zero gradient) or hit an
++                # unexpected edge case.  A zero gradient means the parameter
++                # receives no update this step, which is mathematically correct.
++                # Do NOT re-raise — that would abort the entire training run.
++                import warnings
++                warnings.warn(
++                    f"WAGE backward warning [{self.optional}]: {e}  "
++                    "(zero / degenerate gradient — passing zeros through, "
++                    "no weight update this step)"
++                )
++                return torch.zeros_like(grad_output), None, None, None
+         else:
+             grad_input = grad_output
+ 

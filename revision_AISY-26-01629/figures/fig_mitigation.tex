@@ -1,0 +1,78 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+\definecolor{cstat}{HTML}{1F5A96}
+\definecolor{cdig}{HTML}{2E7D32}
+\definecolor{cmix}{HTML}{C98A00}
+\definecolor{cfault}{HTML}{B5402B}
+\tikzset{
+  ar/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  lab/.style={font=\scriptsize, align=center},
+  ttl/.style={font=\footnotesize\bfseries, anchor=west},
+  blk/.style={draw, rounded corners=2pt, font=\scriptsize, align=center, line width=0.6pt, inner sep=2pt},
+}
+% crossbar grid: \xbar{x0}{y0}{rows}{cols}{pitch}
+\newcommand{\xbar}[5]{%
+  \foreach \i in {1,...,#3} {\draw[cstat!70, line width=0.5pt] (#1-0.15, #2-\i*#5) -- (#1+#4*#5+0.1, #2-\i*#5);}
+  \foreach \j in {1,...,#4} {\draw[black!60, line width=0.5pt] (#1+\j*#5, #2+0.1) -- (#1+\j*#5, #2-#3*#5-0.15);}
+  \foreach \i in {1,...,#3} {\foreach \j in {1,...,#4} {\fill[cstat!55] (#1+\j*#5, #2-\i*#5) circle (0.045);}}
+}
+\begin{document}
+\begin{tikzpicture}
+% ======================= (a) redundancy + zero-weight mapping
+\node[ttl] at (-0.4,0.75) {(a) $R$-replica redundancy and zero-weight SA1 mapping};
+\xbar{0}{0}{5}{9}{0.42}
+% replica grouping brackets for one weight: 3 columns
+\foreach \c/\lab in {1/{$w_1$},4/{$w_2$},7/{$w_3$}} {
+  \draw[line width=0.6pt] ($( \c*0.42-0.12, 0.2)$) -- ++(0,0.08) -- ($( \c*0.42+2*0.42+0.12, 0.28)$) -- ++(0,-0.08);
+  \node[lab] at ($(\c*0.42+0.42, 0.45)$) {\lab};
+}
+% faults
+\draw[cfault, line width=0.9pt] (2*0.42-0.08,-2*0.42-0.08) -- ++(0.16,0.16) (2*0.42-0.08,-2*0.42+0.08) -- ++(0.16,-0.16);
+\fill[cfault] (6*0.42,-4*0.42) circle (0.09);
+\fill[cfault] (8*0.42,-1*0.42) circle (0.09);
+\draw[cfault, densely dashed] (8*0.42,-1*0.42) circle (0.17);
+% column sums -> averaging -> ADC
+\foreach \c in {0,1,2} {
+  \node[blk, draw=cmix, fill=cmix!12, minimum width=1.05cm, font=\tiny] (avg\c) at ($( \c*1.26+0.84, -2.75)$) {mean of\\$R{=}3$ columns};
+  \draw[ar] ($(\c*1.26+0.84, -2.25)$) -- (avg\c.north);
+}
+\node[blk, draw=cmix, fill=cmix!12, minimum width=3.6cm] (adcA) at (2.1,-3.6) {one shared ADC read per weight column};
+\foreach \c in {0,1,2} \draw[ar] (avg\c.south) -- (avg\c.south |- adcA.north);
+\node[lab, anchor=west, text width=3.9cm] at (4.1,-0.55) {$\sigma\rightarrow\sigma/\sqrt{R}$ for independent replicas; an isolated fault is diluted to $1/R$ of its error.};
+\node[lab, anchor=west, text width=3.9cm] at (4.1,-1.55) {Known SA1 cells are assigned to zero or wrong-polarity weights, where $G_{\max}$ does least harm (requires a post-test fault map).};
+\node[lab, anchor=west] at (4.1,-2.35) {\textcolor{cfault}{$\times$} SA0 \quad \textcolor{cfault}{$\bullet$} SA1 \quad \textcolor{cfault}{$\circ$} steered SA1};
+% ======================= (b) IR-drop calibration + sensitivity-aware rows
+\begin{scope}[xshift=9.6cm]
+\node[ttl] at (-1.3,0.75) {(b) Row remapping and per-tile IR-drop calibration};
+\xbar{0}{0}{5}{6}{0.42}
+\foreach \i/\w in {1/1.0,2/0.8,3/0.6,4/0.4,5/0.25} {
+  \node[blk, draw=cstat, fill=cstat!10, minimum width=0.55cm, minimum height=0.28cm, inner sep=0.5pt] at (-0.75,-\i*0.42) {\tiny$\lVert w\rVert$};
+}
+\node[lab, rotate=90] at (-1.35,-1.25) {row drivers};
+\node[lab, anchor=north east] at (0.15,-2.45) {rows sorted by\\descending $\lVert w\rVert_2$};
+% line resistance marks
+
+\node[blk, draw=cmix, fill=cmix!12, minimum width=2.6cm] (adcB) at (1.47,-2.95) {ADC (range-adaptive)};
+\draw[ar] (1.47,-2.25) -- (adcB.north);
+\node[blk, draw=cdig, fill=cdig!10] (gain) at (1.47,-3.75) {digital gain $c$\\per tile};
+\draw[ar] (adcB) -- (gain);
+\node[lab, anchor=west, text width=4.1cm] at (3.0,-0.7) {Calibration: drive the all-$V_{\mathrm{ref}}$ probe, compare the attenuated column-current sum with its ideal value: $c=\lVert I_{\mathrm{ideal}}\rVert_1/\lVert I_{\mathrm{IR}}\rVert_1$, $c\in[1,4]$, stored once per tile.};
+\node[lab, anchor=west, text width=4.1cm] at (3.0,-2.35) {Rows with large $\lVert w\rVert_2$ sit nearest the drivers, where the line attenuation is smallest.};
+\end{scope}
+% ======================= (c) retention scaling
+\begin{scope}[yshift=-5.2cm]
+\node[ttl] at (-0.4,0.35) {(c) Time-aware retention scaling (static arrays only)};
+\node[blk, draw=cstat, fill=cstat!10, text width=4.6cm, minimum height=0.9cm] (arr) at (1.7,-0.6) {static crossbar\\$G(t)=G_{\min}+(G_0-G_{\min})\,d(t,T)$};
+\node[blk, draw=cmix, fill=cmix!12, minimum width=1.4cm] (adcC) at (4.9,-0.6) {ADC};
+\node[blk, draw=cdig, fill=cdig!10, minimum width=1.9cm] (div) at (6.7,-0.6) {output $\div\ \hat d(t,T)$};
+\node[blk, draw=black!50, fill=black!4, minimum width=2.6cm] (tim) at (6.7,-1.75) {timer since programming,\\on-chip temperature sensor};
+\draw[ar] (arr) -- (adcC); \draw[ar] (adcC) -- (div); \draw[ar] (tim) -- (div);
+\node[lab, anchor=west, text width=6.4cm] at (8.2,-0.75) {$\hat d(t,T)=\exp\!\big[-(t/\tau(T))^{\beta}\big]$, $\tau(T)=\tau_0\,e^{E_a/k_{\mathrm{B}}T}$ is the predicted ensemble-mean decay. The scaling removes the mean loss only; cell-to-cell retention dispersion (stochastic retention) remains. The $K^{\mathsf T}$ and $V$ buffers are rewritten for every input and are not drifted or scaled.};
+\end{scope}
+\end{tikzpicture}
+\end{document}
