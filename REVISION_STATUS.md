@@ -19,11 +19,11 @@ Verified 3 December 2026 against the four JSONL histories, saved experiment reco
 3. Improved the Supporting Information table and long source-path layout. The fresh Supporting Information build has only a 0.38 pt overfull line.
 4. Made `manuscript/mk.sh` fail on compilation errors and build all three documents. The source archive builds independently after extraction.
 5. Rebuilt the three PDFs and updated both archives in `SUBMISSION/`.
+6. Recorded the authors' decision to leave their own files unlicensed. `LICENSE.md` now says no reuse license is granted; inherited DNN+NeuroSim files retain their stated CC BY-NC 4.0 terms.
 
 ## Still requiring an author action
 
-* The authors chose to leave their own files unlicensed. `LICENSE.md` now states that no reuse license is granted; inherited DNN+NeuroSim files retain their stated CC BY-NC 4.0 terms.
-* The repairs in this audit are proposed for main; the public main branch remains at the earlier commit until the change is reviewed and merged.
+* Review and merge [PR #1](https://github.com/RupanjanBhattacharyya/Reliableformer/pull/1) into main. The public main branch remains at the earlier commit until then.
 * Uploading the revised manuscript, Supporting Information, response, and archives to the journal portal is a separate submission step. No portal submission was made in this audit.
 
 The scientific campaign was checked from saved records, not rerun from scratch. The standalone source build and archive integrity were verified.
