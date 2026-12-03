@@ -1,0 +1,44 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Simulator version and settings}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Circuit macro-model schematics}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Validation of the array-physics engine}{1}{section.3}\protected@file@percent }
+\gdef \LT@i {\LT@entry 
+    {3}{16.00002pt}\LT@entry 
+    {3}{87.69402pt}\LT@entry 
+    {1}{33.16652pt}\LT@entry 
+    {1}{46.86151pt}\LT@entry 
+    {1}{43.00017pt}\LT@entry 
+    {3}{34.77777pt}\LT@entry 
+    {3}{34.77777pt}\LT@entry 
+    {1}{37.33356pt}\LT@entry 
+    {3}{34.77777pt}\LT@entry 
+    {3}{28.77777pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces DNN$+$NeuroSim settings (\texttt  {Param.cpp}). Changed: value differs from commit \texttt  {18289cb}. Per run: set by the driver for each sweep point.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:S_settings}{{S1}{2}{DNN$+$NeuroSim settings (\texttt {Param.cpp}). Changed: value differs from commit \texttt {18289cb}. Per run: set by the driver for each sweep point}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S4}Per-layer cost}{2}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{Per-layer cost at the $5$-bit nominal point (token-aware NeuroSim, inference mode, one image). Latency in $\mu $s, energies in $\mu $J. ADC, sense amplifiers; Acc., accumulation; Array, synaptic arrays with drivers and multiplexers; Buf., buffers; IC, interconnect.}}{2}{table.2}\protected@file@percent }
+\newlabel{tab:S_layers}{{S2}{2}{Per-layer cost at the $5$-bit nominal point (token-aware NeuroSim, inference mode, one image). Latency in $\mu $s, energies in $\mu $J. ADC, sense amplifiers; Acc., accumulation; Array, synaptic arrays with drivers and multiplexers; Buf., buffers; IC, interconnect}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S5}Buffer rewrites and lifetime}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S6}Corrections made in the revision}{3}{section.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {S1}{\ignorespaces Circuit macro-models with the values used in the simulations. (a)~Static 1T1R tile with DAC/row drivers, column multiplexer, current-mode sense amplifier (ADC), and shift-and-add. (b)~Weight encoding in the macro-model (offset binary over four 2-bit slices) and in the array-physics engine (differential pair). (c)~Buffer array written through TIAs without an ADC step. (d)~Digital softmax interface and per-tile correction registers. Timing: inputs are applied bit-serially, one bit per $7.2$~ns read pulse, eight cycles per 8-bit input; the shared ADC converts eight columns sequentially at $1.25$~GHz.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:S_circ}{{S1}{4}{Circuit macro-models with the values used in the simulations. (a)~Static 1T1R tile with DAC/row drivers, column multiplexer, current-mode sense amplifier (ADC), and shift-and-add. (b)~Weight encoding in the macro-model (offset binary over four 2-bit slices) and in the array-physics engine (differential pair). (c)~Buffer array written through TIAs without an ADC step. (d)~Digital softmax interface and per-tile correction registers. Timing: inputs are applied bit-serially, one bit per $7.2$~ns read pulse, eight cycles per 8-bit input; the shared ADC converts eight columns sequentially at $1.25$~GHz}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S7}Complete array-physics results}{4}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{All array-physics results. Seeds: chip instances; $n$: test images per instance; SD over chips; Wilson: $95\%$ interval over the pooled images; $t$: $95\%$ interval of the chip mean.}}{4}{table.5}\protected@file@percent }
+\newlabel{tab:S_all}{{S5}{4}{All array-physics results. Seeds: chip instances; $n$: test images per instance; SD over chips; Wilson: $95\%$ interval over the pooled images; $t$: $95\%$ interval of the chip mean}{table.5}{}}
+\gdef \LT@ii {\LT@entry 
+    {4}{133.50002pt}\LT@entry 
+    {1}{32.35368pt}\LT@entry 
+    {3}{33.25002pt}\LT@entry 
+    {1}{49.06204pt}\LT@entry 
+    {3}{31.36118pt}\LT@entry 
+    {3}{60.63919pt}\LT@entry 
+    {3}{54.63919pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {S8}Reproduction guide}{9}{section.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Rewrite cost of the attention buffers from the NeuroSim weight-update model. The buffers are reprogrammed from the contents produced by one test image to those of the next; NeuroSim counts the pulses of every cell from its old and new level and reports per-epoch figures in training-estimation mode, which are divided here by its $300$ updates per epoch. Head-0 array per layer; the six heads of a block are written in parallel arrays. Batch size $1$ stalls the NeuroSim training estimator, so its default batch of $200$ was kept; the write figures do not depend on it.}}{10}{table.3}\protected@file@percent }
+\newlabel{tab:S_write}{{S3}{10}{Rewrite cost of the attention buffers from the NeuroSim weight-update model. The buffers are reprogrammed from the contents produced by one test image to those of the next; NeuroSim counts the pulses of every cell from its old and new level and reports per-epoch figures in training-estimation mode, which are divided here by its $300$ updates per epoch. Head-0 array per layer; the six heads of a block are written in parallel arrays. Batch size $1$ stalls the NeuroSim training estimator, so its default batch of $200$ was kept; the write figures do not depend on it}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Endurance-limited lifetime of a buffer cell rewritten once per inference (dedicated arrays per block and head). Time-sharing one array set across the $6$ blocks and the two MatMuls divides every entry by $12$. min, minutes; h, hours; d, days; y, years.}}{10}{table.4}\protected@file@percent }
+\newlabel{tab:S_life}{{S4}{10}{Endurance-limited lifetime of a buffer cell rewritten once per inference (dedicated arrays per block and head). Time-sharing one array set across the $6$ blocks and the two MatMuls divides every entry by $12$. min, minutes; h, hours; d, days; y, years}{table.4}{}}
+\gdef \@abspage@last{10}

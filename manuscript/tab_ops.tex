@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Implementation class of every operation and what the two simulators model.
+Cost: NS, DNN$+$NeuroSim macro-model; Est., separate estimate (Section~\ref{sec:sweep});
+none, not modeled. Physics: non-idealities applied by the array-physics engine.}
+\label{tab:ops}
+\footnotesize
+\begin{tabular}{@{}p{0.26\textwidth}p{0.17\textwidth}p{0.17\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Operation & Implementation & Cost & Physics\\
+\midrule
+Patch embedding, $W_q$, $W_k$, $W_v$, $W_o$, FFN1, FFN2, classifier & Analog crossbar, static weights & NS & IR-drop, D2D variation, retention, SAF, AD/DA quantization\\
+Write of $K^{\mathsf T}$, $V$ into XB-B & Mixed-signal (TIA, write drivers) & NS write model & Fresh programming noise per write, SAF\\
+$Q\!\cdot\!K^{\mathsf T}$, $A\!\cdot\!V$ & Analog crossbar, rewritten per input & NS & Programming noise, SAF, AD/DA; no IR-drop, no drift\\
+Input DAC (bit-serial pulses) & Mixed-signal & NS & 8-bit input quantization\\
+ADC (current-mode sense amplifier) & Mixed-signal, shared & NS & Range-adaptive quantization\\
+Shift-and-add accumulation & Digital & NS & Exact\\
+Activation quantization (8 bit) & Digital & NS (activation unit) & Exact 8-bit grid\\
+Scaling by $1/\sqrt{d_k}$, softmax & Digital, 8-bit LUT & Est. & Floating point (assumed ideal)\\
+LayerNorm, GELU, residual addition, position embedding, mean pooling & Digital & Est. & Floating point (assumed ideal)\\
+IR-drop gain, retention scaling & Digital multiply per tile & Est. & Ideal coefficients\\
+Replica summation ($R$-replica redundancy) & Analog current summation & Array area scaled by $R$ & Independent noise and faults per replica\\
+Control, scheduling, fault-map storage, off-chip traffic & Digital & none & Assumed ideal\\
+\bottomrule
+\end{tabular}
+\end{table*}

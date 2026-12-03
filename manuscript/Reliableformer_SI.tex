@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{./images/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\input{generated/numbers}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textcolor{red}{\textbf{??}}\fi}
+\newcommand{\Gmin}{G_{\mathrm{min}}}
+\newcommand{\Gmax}{G_{\mathrm{max}}}
+\setlength{\parskip}{3pt}
+
+\title{\textbf{Supporting Information}\\[4pt]
+\large Reliableformer: A Device-to-System Simulation Framework for Reliable Memristor-Crossbar Transformer Accelerators}
+\author{Rupanjan Bhattacharyya and Ankush Kumar\thanks{Corresponding author: ankush.kumar@nt.iitr.ac.in}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Contents: S1 simulator settings; S2 circuit macro-model schematics; S3 validation of
+the array-physics engine; S4 per-layer cost; S5 buffer rewrites and lifetime; S6 corrections
+made in the revision; S7 complete array-physics results; S8 reproduction guide. All results are
+simulations; no hardware was fabricated.
+
+%=====================================================================
+\section{Simulator version and settings}
+DNN$+$NeuroSim V2.1 was taken from \url{https://github.com/neurosim/DNN_NeuroSim_V2.1},
+\texttt{master} branch, commit \texttt{18289cb} (20 February 2024), directory
+\texttt{Training\_pytorch}. Table~\ref{tab:S_settings} lists the settings that differ from the
+repository and the main unchanged settings. The complete diff of the C++ core and of the Python
+wrapper is \texttt{NeuroSIM\_changes\_vs\_18289cb.diff} in the code archive.
+
+\begin{table}[h]
+\centering
+\caption{DNN$+$NeuroSim settings (\texttt{Param.cpp}). Changed: value differs from commit
+\texttt{18289cb}. Per run: set by the driver for each sweep point.}
+\label{tab:S_settings}
+\small
+\begin{tabular}{@{}lllp{0.42\textwidth}@{}}
+\toprule
+Parameter & Repository & This work & Note\\
+\midrule
+\texttt{memcelltype} & 3 (FeFET) & 2 (RRAM) & changed\\
+\texttt{novelMapping} & true & false & changed; novel mapping fails for FC layers whose input width is not a multiple of its tile\\
+\texttt{clkFreq} & 1 GHz & 1.25 GHz & changed; 1.25 GHz converters of ReCAT\\
+\texttt{numRowSubArray}, \texttt{numColSubArray} & 128 & 64 & changed; $64\times64$ tiles\\
+\texttt{levelOutput} & 64 & 256 (8 bit); 4--256 & changed; per run for the ADC sweep\\
+\texttt{cellBit} & 5 & 2 (1 swept) & changed; per run\\
+\texttt{resistanceOn} & 240 k$\Omega$ & 100 k$\Omega$ & changed\\
+\texttt{resistanceOff} & 24 M$\Omega$ & 1 M$\Omega$ (0.2--10 M$\Omega$) & changed; per run for the on/off sweep\\
+\texttt{maxNumLevelLTP}, \texttt{LTD} & 60 & 4 & changed; $2^{\mathrm{cellBit}}$\\
+\texttt{writeVoltage} & 4 V & 1.0 V & changed\\
+\texttt{writePulseWidth} & 50 ns & 7.2 ns & changed\\
+\texttt{readVoltage} & 0.5 V & 0.3 V & changed\\
+\texttt{readPulseWidth} & 10 ns & 7.2 ns & changed\\
+\texttt{numIteration} & 250 & 300 & changed (training mode only)\\
+\texttt{numRowSubArrayWG}, \texttt{Col} & 128 & 64 & changed (training mode only)\\
+\texttt{trainingEstimation} & true & false & set by the token-aware driver; true only for the write-cost run (batch 1, 1 iteration)\\
+\addlinespace[3pt]
+\texttt{operationmode} & 2 & 2 & conventional parallel read\\
+\texttt{accesstype}, \texttt{transistortype} & 1, 1 & 1, 1 & 1T1R, CMOS access; conventional transistor\\
+\texttt{deviceroadmap} & 2 & 2 & low standby power, $V_{DD}=0.9$ V at 32 nm\\
+\texttt{technode}, \texttt{featuresize}, \texttt{wireWidth} & 32, 40 nm, 40 & same & Cu, aspect ratio 1.9, $\rho=4.03\times10^{-8}\,\Omega$m\\
+\texttt{SARADC}, \texttt{currentMode} & false, true & same & current-mode multi-level sense amplifier\\
+\texttt{numColMuxed} & 8 & 8 & 8 columns share one converter\\
+\texttt{pipeline}, \texttt{speedUpDegree} & false, 1 & same & layer-by-layer\\
+\texttt{globalBufferType}, \texttt{tileBufferType} & false & false & register-file buffers\\
+\texttt{chipActivation}, \texttt{reLu} & true, true & same & ReLU activation unit used as the element-wise stand-in\\
+\texttt{heightInFeatureSize1T1R}, \texttt{width} & 4, 4 & same & $4F\times4F$ cell\\
+\texttt{accessVoltage}, \texttt{resistanceAccess} & 1.1 V, 15 k$\Omega$ & same & \\
+\texttt{nonlinearIV} & false & false & linear cell $I$--$V$\\
+\texttt{temp} & 300 K & 300 K & \\
+\texttt{dramType} & 2 & 2 & HBM2\\
+\texttt{synapseBit}, \texttt{numBitInput} & argv & 8, 8 & four 2-bit slices per weight; 8-bit inputs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C++ changes: \texttt{WeightGradientUnit.cpp} guards against a zero count of weight-gradient
+sub-arrays (\texttt{floor(numMemCol/numCol)} is 0 for the patch-embedding layer and produced NaN
+energies in training mode); \texttt{Chip.cpp} and \texttt{Tile.cpp} differ only in whitespace.
+Python wrapper changes: ViT model and attention crossbars (\texttt{models/}), attention hooks
+(\texttt{utee/hook\_transformer.py}), token-aware layer writer (\texttt{neurosim\_token\_aware.py}),
+scale-matched weight quantizer and per-row stochastic error quantizer
+(\texttt{utee/wage\_quantizer.py}), initialization override (\texttt{utee/wage\_initializer.py}),
+CIFAR-10 loader with strong augmentation (\texttt{cifar/dataset.py}), and the crossbar emulation of the
+quantized layers in inference mode (\texttt{modules/quantization\_cpu\_np\_infer.py}). The
+original emulation assumed weights and activations already within $[-1,1]$, as in the ReLU CNN of
+the repository; with LayerNorm and residual connections the ViT operands exceed that range and
+wrapped around silently. The crossbar is now driven with operands normalized per tensor (DAC full
+scale $\max|x|$, conductance full scale $\max|W|$), enough 2-bit cells are allocated for the
+8-bit weights, and the ADC is range-adaptive on the accumulated column current.
+
+%=====================================================================
+\section{Circuit macro-model schematics}
+Figure~\ref{fig:S_circ} shows the macro-model level circuits of the static tile, the weight
+encoding, the dynamic buffer with its TIA write path, and the digital softmax interface. These
+are the circuit assumptions of DNN$+$NeuroSim and of the array-physics engine with their
+parameter values; they are behavioral macro-models, not transistor-level designs, and no
+transistor sizing beyond the NeuroSim technology library is implied.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_circuits.pdf}
+\caption{Circuit macro-models with the values used in the simulations. (a)~Static 1T1R tile
+with DAC/row drivers, column multiplexer, current-mode sense amplifier (ADC), and shift-and-add.
+(b)~Weight encoding in the macro-model (offset binary over four 2-bit slices) and in the
+array-physics engine (differential pair). (c)~Buffer array written through TIAs without an ADC
+step. (d)~Digital softmax interface and per-tile correction registers. Timing: inputs are applied
+bit-serially, one bit per $7.2$~ns read pulse, eight cycles per 8-bit input; the shared ADC
+converts eight columns sequentially at $1.25$~GHz.}
+\label{fig:S_circ}
+\end{figure}
+
+%=====================================================================
+\section{Validation of the array-physics engine}
+The GPU engine (\texttt{rf\_engine.py}) was checked against the NumPy implementation of the
+array-physics simulator (\texttt{fast\_simulator.py}, \texttt{mitigated\_simulator.py},
+\texttt{inference\_fast.py}) with \texttt{revision\_AISY-26-01629/scripts/test\_engine.py}:
+\begin{itemize}
+\item A $100\times70$ weight matrix tiled into $64\times64$ arrays with IR-drop at
+$R_{\mathrm{line}}=1$ and $5\,\Omega$: maximum relative output error $5.1\times10^{-16}$ and
+$6.4\times10^{-16}$ against the per-token MNA solve (baseline), and $3.2\times10^{-15}$ and
+$1.0\times10^{-15}$ with row remapping and the calibration gain (mitigated).
+\item The full network with ideal arrays and 8-bit AD/DA on 200 test images: identical
+predictions for all 200 images; the median absolute logit difference of $0.011$ (logit range
+$\pm4$) comes from the order of floating-point summation.
+\item Single precision differs from double precision by at most $0.23$ accuracy points on the
+full test set, so all results use double precision.
+\end{itemize}
+The linearity that makes the transfer-matrix method exact holds because the network contains only
+linear conductances and ideal sources; a non-linear cell $I$--$V$ or a selector would require a
+per-token solve.
+
+%=====================================================================
+\section{Per-layer cost}
+\input{generated/tabS_layers}
+
+%=====================================================================
+\section{Buffer rewrites and lifetime}
+Per image, the six blocks rewrite $6\times6\times2\times2048$ 8-bit weights, i.e.
+\res{wr.cellsM}~million 2-bit cells. Table~\ref{tab:S_write} gives the NeuroSim write cost per
+buffer, and Table~\ref{tab:S_life} the endurance-limited lifetime. With the ReCAT/CASCADE row
+write of $25$~ns per 2-bit slice the serial write time is \res{wr.Lrecat}~$\mu$s per image,
+most of which is hidden behind the ADC conversions of $Q$.
+
+\IfFileExists{generated/tabS_write.tex}{\input{generated/tabS_write}}{}
+\input{generated/tabS_life}
+
+%=====================================================================
+\section{Corrections made in the revision}
+\begin{enumerate}
+\item \textbf{Token accounting in NeuroSim.} The original layer description gave every layer a
+$1\times1$ input map, so NeuroSim simulated one input vector per layer and the input trace held
+one token. The revised description uses an $8\times8$ token grid (64 vectors) for token-wise
+layers and 384 vectors for each attention MatMul.
+\item \textbf{Forward energy.} The original values were NeuroSim's per-epoch figures in
+training-estimation mode ($200\times300=60{,}000$ images), and TOPS/W included the
+weight-gradient and update energy. All revised values are per image in inference mode.
+\item \textbf{Randomness of the device model.} Variation and fault maps were redrawn for every
+crossbar call (every batch of 100 images). They are now frozen per chip instance for the static
+arrays and redrawn per write only for the buffers, and results are reported over chip instances.
+\item \textbf{Retention on the buffers.} Drift was applied to the rewritten $K^{\mathsf T}/V$
+buffers; it now applies only to the static arrays. The old convention is reported for comparison
+(labels \texttt{retdyn/} in Table~\ref{tab:S_all}).
+\item \textbf{Sample size.} The IR-drop results used 36 images and the other array-physics
+results 150--500 images; every accuracy is now measured on all 10\,000 test images.
+\item \textbf{Redundancy cost.} The original estimate scaled only the cell array; the macro-model
+with replicated rows gives a much larger area and energy increase (main text,
+Section~6.2).
+\end{enumerate}
+
+%=====================================================================
+\section{Complete array-physics results}
+{\footnotesize\input{generated/tabS_all}}
+
+%=====================================================================
+\section{Reproduction guide}
+The code archive (\texttt{Reliableformer\_code\_SI.zip}) and the repository contain a
+\texttt{README.md} with the environment, the build of NeuroSim (\texttt{make -C NeuroSIM}), and
+the commands that reproduce a representative baseline (\texttt{python revision\_campaign.py
+--only ref/}), a non-ideality sweep (\texttt{--only ir/}), a retention simulation (\texttt{--only
+ret/}), and a mitigation case (\texttt{--only d2d/}), together with the NeuroSim per-image
+estimate (\texttt{python neurosim\_token\_aware.py --out runs/adc5 --adc 5}), the training
+command, expected outputs, run times, and memory requirements. Environment: Ubuntu 24.04 (WSL2),
+Python 3.12.3, PyTorch 2.12.0 with CUDA 13.0, NumPy 2.4.6, SciPy 1.17.1, g++ 13.3; AMD Ryzen 7
+7445HS, 8~GB RAM, NVIDIA RTX 4050 Laptop GPU (6~GB).
+
+\end{document}

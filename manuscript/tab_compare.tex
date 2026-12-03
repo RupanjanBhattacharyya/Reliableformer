@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Transformer-specific in-memory computing work, grouped by the evidence behind
+the reported numbers. Fab., fabricated hardware; Circ., circuit-level simulation;
+Arch., architecture-level simulation; SW, software-only analysis. Figures are quoted as
+reported by each work and are not normalized to a common technology node or workload;
+n.r., not reported.}
+\label{tab:compare}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.118\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.215\textwidth}>{\raggedright\arraybackslash}p{0.167\textwidth}@{}}
+\toprule
+Work & Evidence & Array technology & Model, dataset & Precision & Reported performance & Reliability conditions studied\\
+\midrule
+TranCIM~\cite{tu2023trancim} & Fab. & 28~nm SRAM, digital CIM & BERT-base & INT16 attention, INT8 FC & $15.59\,\mu$J per token & none (digital)\\
+Zhan et al.~\cite{zhan2025perovskite} & Fab. devices, emulated system & perovskite memristors, $3{\times}3$ units & attention model, CLEVR VQA & analog & $99.2\%$ after hardware-aware fine-tuning; $1.7\%$ of GPU energy per block & measured device non-idealities, fine-tuned\\
+Leroux et al.~\cite{leroux2025gaincell} & Circ. & capacitive gain cells & GPT-2 & analog, ADC-free attention & up to $10^{2}\times$ lower latency, $10^{5}\times$ lower energy than GPU (attention) & gain-cell non-idealities, hardware-aware training\\
+Bettayeb et al.~\cite{bettayeb2024} & Circ. & ReRAM (NeuroSim) & self-attention, MNIST & n.r. & $95.47\%$; $6896\,\mu$m$^2$, $3$~mJ, $15.5$~s & none\\
+ReTransformer~\cite{wang2021retransformer} & Arch. & ReRAM & Transformer & n.r. & $23.2\times$ computing efficiency vs GPU & none\\
+ReBERT~\cite{zhou2022rebert} & Arch. & ReRAM & BERT & n.r. & n.r. here & none\\
+X-Former~\cite{sridharan2023xformer} & Arch. & ReRAM $+$ SRAM & BERT & n.r. & $69.8\times$ latency, $13\times$ energy vs GTX~1060 & none\\
+ReCAT~\cite{xu2024recat} & Arch. & ReRAM, cascaded & BERT, BART, ViT, DeiT & 8 bit & $3.06\times$, $2.11\times$ speed-up vs ReTransformer, ReBERT; $54.6$~W, $55.8$~mm$^2$ & none\\
+Spoon et al.~\cite{spoon2021transformer} & SW & PCM noise models & BERT-base, GLUE & analog weights & near software-equivalent accuracy with noise-aware training & programming noise, drift\\
+Li et al.~\cite{li2024efficient} & SW & analog IMC models & transformer models & analog & retraining-free deployment & programming noise\\
+\addlinespace[3pt]
+\textbf{This work} & Circ. $+$ array physics & TaOx/HfOx 1T1R ReRAM, cascaded & ViT ($1.8$\,M weights), CIFAR-10 & 8 bit, ADC $2$--$8$ bit & \res{cmp.this} & IR-drop (exact), D2D, stochastic retention, SAF, AD/DA, endurance; mitigation with CIs\\
+\bottomrule
+\end{tabular}
+\end{table*}

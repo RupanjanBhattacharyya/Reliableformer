@@ -1,0 +1,67 @@
+%============================ 1. INTRODUCTION ============================
+\section{Introduction}
+
+Transformer networks underpin modern artificial intelligence, from
+large language models to Vision Transformers (ViTs)~\cite{vaswani2017}. Self-attention is
+memory- and compute-bound, so serving transformers at data-center scale is
+increasingly limited by power and cooling rather than by accuracy. Memristor crossbars,
+built from resistive random-access memory (ReRAM) cells, address this at its source by
+performing the underlying vector--matrix multiplication (VMM) in place in the analog
+domain~\cite{bettayeb2024,xu2024recat,huang2024memristor}, a principle that now
+extends to complete vision workloads~\cite{sun2026datainsitu} and mixed-mode in-array
+logic~\cite{du2025mixedmode}. Device-level non-idealities, however, propagate through the
+array and the attention architecture up to the network output, and fabrication is slow
+and costly, so a simulation that is consistent from device parameters to network
+accuracy, within clearly stated modeling assumptions, is a useful step before
+tapeout~\cite{chiappalone2026twins}.
+
+Prior work covers this problem only in parts. Transformer-oriented ReRAM
+accelerators~\cite{bettayeb2024,xu2024recat,wang2021retransformer,zhou2022rebert,sridharan2023xformer}
+optimize the dataflow at the architecture level but report no reliability study under
+IR-drop, variation, or drift. Fabricated digital compute-in-memory chips run full
+transformers~\cite{tu2023trancim}, and analog attention engines based on gain cells
+have been designed and simulated~\cite{leroux2025gaincell}, while software studies
+quantify the accuracy of transformers under analog noise
+models~\cite{spoon2021transformer,li2024efficient}. The much larger body of work on
+convolutional networks~\cite{shafiee2016isaac,chi2016prime,yao2020mcnn,zhao2024lightcim,xu2026perturbation}
+supplies the mapping and benchmarking machinery we build on, including the
+DNN$+$NeuroSim V2.1 macro-model~\cite{chen2018neurosim,peng2019dnnneurosim}, which is
+itself oriented to convolutional and fully connected layers. A perovskite
+neuromorphic engine~\cite{zhan2025perovskite} demonstrated transformer operations on
+fabricated device arrays combined with hardware-calibrated emulation, but its
+perovskite units are chemically and thermally unstable~\cite{kim2023ionmigration},
+so a technology-ready design must return to foundry-compatible TaOx/HfOx
+ReRAM~\cite{hua2026pdneuram,li2026oxygenreservoir}.
+
+The individual components of this study are established. Circuit macro-models,
+modified nodal analysis of crossbars, IR-drop compensation, redundancy, fault-aware
+mapping, and retention correction have all been reported before, mostly for
+convolutional networks (Section~\ref{sec:bg}). What is new here is their
+transformer-specific integration and a device-to-system co-analysis on one trained
+network. We call the resulting framework \textbf{Reliableformer}
+(Figure~\ref{fig:framework}). It is a simulation framework. No hardware is fabricated
+in this work, and every hardware figure below is a model estimate whose assumptions
+are listed in Section~\ref{sec:method}. The contributions are as follows.
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Token-aware mapping of a complete ViT onto the cascaded crossbar
+datapath} in DNN$+$NeuroSim V2.1, with an operation-by-operation statement of what is
+analog, mixed-signal, digital, or assumed ideal, per-image area, latency, and energy
+with a component breakdown, and the cost and endurance of rewriting the attention
+buffers for every input (Sections~\ref{sec:mapping}--\ref{sec:dynamic}).
+\item \textbf{Exact array physics at test-set scale.} The resistive network of every
+weight crossbar is reduced to an exact transfer matrix, so IR-drop, device-to-device
+(D2D) variation, retention, stuck-at faults (SAF), and converter precision are
+evaluated on all $10{,}000$ CIFAR-10 test images over independent chip instances, with
+retention dispersion modeled as a stochastic channel separate from static variation
+(Section~\ref{sec:engine}).
+\item \textbf{A separate, auditable mitigation pipeline} with measured gains,
+confidence intervals, costs, and explicitly stated idealizations
+(Sections~\ref{sec:mitig}--\ref{sec:results}).
+\item \textbf{Interaction and sensitivity analysis} through a full factorial
+experiment over five non-idealities and sweeps over literature ranges of the device
+parameters (Section~\ref{sec:interact}).
+\item \textbf{A contextual comparison with published transformer hardware and eight
+design principles}, together with the code, parameter files, and processed data
+needed to reproduce every figure (Sections~\ref{sec:compare}--\ref{sec:principles}).
+\end{itemize}

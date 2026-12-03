@@ -1,0 +1,54 @@
+%============================ 2. ADOPTED FOUNDATIONS ============================
+\section{Adopted Foundations}
+\label{sec:bg}
+
+\subsection{Self-attention on ReRAM crossbars}
+Each attention head forms $Q,K,V=XW_q,XW_k,XW_v$ and returns
+$\mathrm{softmax}(QK^{\mathsf T}/\sqrt{d_k})\,V$, followed by an output projection
+$W_o$ and a feed-forward network (FFN)~\cite{vaswani2017}. Unlike the static kernels
+of a convolutional neural network (CNN), the products $Q\!\cdot\!K^{\mathsf T}$ and
+$A\!\cdot\!V$ are \emph{data-dependent}, while the projections and the FFN hold the
+large static weights~\cite{xu2024recat}. A crossbar stores a weight matrix as
+conductances $G_{ij}$, and driving word-line $i$ with $V_i$ accumulates on bit-line $j$
+the current
+\begin{equation}
+I_j = \sum_i V_i\,G_{ij},
+\label{eq:mvm}
+\end{equation}
+completing a VMM in one read step~\cite{chen2018neurosim,shafiee2016isaac}. A $b$-bit
+weight is bit-sliced across $\lceil b/\mathrm{cellBit}\rceil$ cells, and
+digital-to-analog converters (DACs) and analog-to-digital converters (ADCs) bound the
+analog domain.
+
+\subsection{Cascaded attention datapath}
+CNN weights are written once and reused~\cite{yao2020mcnn}, whereas $K^{\mathsf T}$
+and $V$ demand a fresh write per input. We adopt, unchanged, the three techniques
+of the cascaded ReRAM crossbar architecture (ReCAT)~\cite{xu2024recat}.
+Transimpedance amplifiers (TIAs) write $K^{\mathsf T}$ and $V$ directly into buffer
+crossbars without an ADC pass, so each attention matrix multiplication (MatMul) needs
+a single ADC read. An offset-binary mapping biases both operands with a constant $b$
+and recovers the signed product from non-negative conductances,
+\begin{equation}
+Z_{ij}=\sum_k (v_{ik}+b)(w_{kj}+b)-b\!\sum_k w_{kj}-b\!\sum_k (v_{ik}+b).
+\label{eq:offset}
+\end{equation}
+A pool of $16$ ADCs per attention-processing unit (APU) is time-shared across the
+arrays, and the softmax is digital, realized with $8$-bit look-up tables (LUTs).
+
+\subsection{Circuit macro-model, array physics, and countermeasures}
+Area, latency, and energy are estimated with DNN$+$NeuroSim
+V2.1~\cite{chen2018neurosim,peng2019dnnneurosim}, a circuit-level macro-model built for
+convolutional and fully connected layers. For device physics we re-implement the
+array-physics simulator of Jiang et al.~\cite{jiang2025fast}, which solves each
+crossbar by modified nodal analysis (MNA) and models D2D variation, retention, stuck-at
+faults, and AD/DA precision, with a comparator-based current gain against
+IR-drop~\cite{ye2023afm}. The countermeasures in our pipeline are likewise taken from
+the CNN-era literature, namely IR-drop
+compensation~\cite{ham2019compensating,truong2021hybridneuron,chaudhuri2019xchangr},
+redundancy and fault-aware
+mapping~\cite{liu2020faulttolerance,xia2019saf,chen2020sparsify}, drift
+correction~\cite{lin2022drift,esmanhotto2022multilevel}, and low-precision
+quantization~\cite{kim2022extreme}. Error correction and virtualized
+crossbars~\cite{vo2026meliso}, nonideality-aware
+training~\cite{joksas2022nonideality,joksas2025nonideality,zhou2020noisymachines},
+and analog-AI toolchains~\cite{rasch2023aihwkit} complete the landscape.

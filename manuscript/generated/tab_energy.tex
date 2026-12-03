@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{Energy per image at the $5$-bit nominal point and with the deployed $8$-bit
+ADC. NS, token-aware DNN$+$NeuroSim (inference mode); Est., estimate with $45$~nm
+operation energies~\cite{horowitz2014energy}. The forward read energy includes the
+crossbar reads, converters, accumulation, buffers, interconnect, and off-chip traffic
+of all $50$ layers; the rows below it are added to obtain the total.}
+\label{tab:energy}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+& \multicolumn{2}{c}{5-bit ADC} & \multicolumn{2}{c}{8-bit ADC} & \\
+Component & $\mu$J & \% & $\mu$J & \% & Source\\
+\midrule
+ADC (sense amplifiers) & 10.94 & 38.7 & 73.41 & 61.4 & NS\\
+Accumulation (shift-add) & 5.04 & 17.8 & 7.02 & 5.9 & NS\\
+Arrays, drivers, MUX & 1.81 & 6.4 & 1.81 & 1.5 & NS\\
+Buffers & 0.31 & 1.1 & 0.34 & 0.3 & NS\\
+Interconnect (H-tree, bus) & 10.04 & 35.6 & 36.81 & 30.8 & NS\\
+Off-chip memory (HBM2) & 0.10 & 0.4 & 0.10 & 0.1 & NS\\
+Other (activation unit) & -0.00 & -0.0 & 0.00 & 0.0 & NS\\
+\addlinespace[2pt]
+\textbf{Forward read energy} & \textbf{28.25} & 100 & \textbf{119.49} & 100 & NS\\
+\addlinespace[2pt]
+Leakage over one inference & 0.70 & 2.5 & 3.02 & 2.5 & NS\\
+$K^{\mathsf T}$, $V$ buffer rewrites & 17.10 & 60.5 & 17.10 & 14.3 & NS write run\\
+Softmax, LN, GELU, residual & 1.13 & 4.0 & 1.13 & 0.9 & Est.\\
+\addlinespace[2pt]
+\textbf{Total per image} & \textbf{47.18} & & \textbf{140.75} & & \\
+Latency per image (ms) & 3.02 & & 5.44 & & NS\\
+\bottomrule
+\end{tabular}
+\end{table}

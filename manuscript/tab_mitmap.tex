@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\caption{Implemented mitigation strategies, the level at which each acts, and the
+prior work it is adopted from.}
+\label{tab:mitmap}
+\small
+\begin{tabular}{p{0.16\textwidth}p{0.40\textwidth}p{0.10\textwidth}p{0.20\textwidth}}
+\toprule
+Non-ideality & Implemented strategy & Level & Source work\\
+\midrule
+IR-drop &
+Per-tile IR-drop calibration gain, Equation~\eqref{eq:ircal} &
+Circuit & \cite{ham2019compensating,truong2021hybridneuron}\\
+& Activation-current compensation gain $B=1+\kappa\Rline$ (fallback) & Circuit &
+\cite{ye2023afm,jiang2025fast}\\
+& Sensitivity-aware row remapping (descending $\ell_2$ norm) & Software &
+\cite{chaudhuri2019xchangr}\\
+\addlinespace[3pt]
+D2D variation &
+$R$-replica cell redundancy, $\sigma\!\rightarrow\!\sigma/\sqrt{R}$ &
+Circuit & \cite{liu2020faulttolerance}\\
+\addlinespace[3pt]
+Retention drift &
+Time-aware scaling by the predicted mean decay & Software &
+\cite{lin2022drift}\\
+\addlinespace[3pt]
+Stuck-at-fault &
+Zero-weight SA1 mapping (known fault map) & Software &
+\cite{chen2020sparsify,xia2019saf}\\
+& $R$-replica redundancy (current averaging) & Circuit &
+\cite{liu2020faulttolerance}\\
+\addlinespace[3pt]
+ADC/DAC & Knee-point precision ($\!\gtrsim\!3$-bit) operation & Policy &
+\cite{kim2022extreme,jiang2025fast}\\
+& ADC-free cascaded $K^{\mathsf T}/V$ intermediates & Architecture &
+\cite{xu2024recat}\\
+\bottomrule
+\end{tabular}
+\end{table*}

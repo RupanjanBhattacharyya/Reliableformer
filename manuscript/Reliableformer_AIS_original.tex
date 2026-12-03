@@ -1,0 +1,1035 @@
+\documentclass[ASNA,twocolumn]{USG}
+\usepackage{anyfontsize}
+\usepackage{colortbl}   % table colours (template)
+\usepackage{xcolor}     % colour definitions (template)
+\usepackage{steinmetz}
+\usepackage{needspace}
+\usepackage{placeins}   % \FloatBarrier, used to keep floats near their sections
+\graphicspath{{./}{./images/}}
+
+% ---- float packing so that figure-heavy pages are fully used ----
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{3}
+\setlength{\floatsep}{20pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{20pt plus 2pt minus 2pt}
+\setlength{\intextsep}{20pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{20pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{20pt plus 2pt minus 2pt}
+
+% ---- the class ends with a shipout hook meant for one-page documents; with current LaTeX kernels it fires after
+% ---- page 1 and its \newgeometry forces a \clearpage (float-only page 2), so it is removed
+\makeatletter
+\RemoveFromHook{shipout/after}[USG]
+\makeatother
+
+% ---- the class hard-codes four affiliations when it prints the '|' separators; this manuscript has two ----
+\makeatletter
+\renewcommand{\@@address}[2][]{\def\temp{#1}%
+\g@addto@macro\jmkaddress{\hsize=\textwidth%
+\def\baselinestretch{1}%
+\stepcounter{affn}%
+\xdef\@currentlabel{\theaffn}%
+\jmkLabel{#1}%
+\addressfont\ifx#1\empty\else\@hangfrom{\textsuperscript{\smash{\theaffn}}}%
+\fi%
+#2\hphantom{1}\setcounter{lastauthor}{2}%
+\ifnum\theaffn=\value{lastauthor}\else\hskip-3\@p@t\authorsep\fi%
+}}%
+\makeatother
+
+% ---- the class's biography box ends with a fixed 40 pt of empty space; the same box with a 4 pt tail ----
+\makeatletter
+\renewenvironment{biography}[2]{\vskip6\@p@t
+\begin{breakbox}
+\def\author##1{\textbf{##1}}%
+\def\@authorfig{{#1}}%
+\setbox\@authorfigbox=\hbox{#1}%
+\@authorfigboxdim=\wd\@authorfigbox%
+\advance\@authorfigboxdim by 10\@p@t
+\if@dblspace\else\wraplines=7\fi%
+\noindent{%
+\ifx\@authorfig\@empty\else\unskip%
+\begin{wrapfigure}[\wraplines]{l}[0\@p@t]{\@authorfigboxdim}%
+\vskip-25\@p@t\vskip\biofigadjskip%
+\@authorfig%
+\end{wrapfigure}%
+\fi%
+#2%
+\par%
+}\vspace*{4\@p@t}\end{breakbox}}{\par\addvspace{6\@p@t plus3.375\@p@t minus1.6875\@p@t}}
+\makeatother
+
+\articletype{RESEARCH ARTICLE}%
+\received{XX Month Year}
+\revised{XX Month Year}
+\accepted{XX Month Year}
+\journal{Advanced Intelligent Systems}
+\volume{0}
+\copyyear{2026}
+\startpage{1}
+\articledoi{10.1002/aisy.XXXXXXXX}
+
+% ---- manuscript macros (unchanged from the IEEE version) ----
+\newcommand{\Rline}{R_{\mathrm{line}}}
+\newcommand{\Roff}{R_{\mathrm{off}}}
+\newcommand{\Ron}{R_{\mathrm{on}}}
+\newcommand{\Gmin}{G_{\mathrm{min}}}
+\newcommand{\Gmax}{G_{\mathrm{max}}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\fchk}{\checkmark}
+\newcommand{\pchk}{\textcolor{gray}{(\checkmark)}}
+\newcommand{\rh}[1]{\rotatebox{90}{\footnotesize #1\,}}
+
+\begin{document}
+\title{Reliableformer: A Device-Aware Framework for Reliable Memristor Transformer Accelerators}
+\author[1,2]{Rupanjan Bhattacharyya}
+\author[2]{Ankush Kumar}[][\textsuperscript{*}]
+
+\authormark{BHATTACHARYYA \textsc{and} KUMAR}
+\titlemark{RELIABLEFORMER: A DEVICE-AWARE FRAMEWORK FOR RELIABLE MEMRISTOR TRANSFORMER ACCELERATORS}
+
+\address[1]{\orgdiv{R. Bhattacharyya, Department of Electrical Engineering, }\orgname{Indian Institute of Engineering Science and Technology, }\orgaddress{\city{Shibpur, Howrah 711103, }\state{West Bengal, }\country{India}}}
+
+\address[2]{\orgdiv{R. Bhattacharyya and A. Kumar, Nano-Intelligence Lab, Centre for Nanotechnology, }\orgname{Indian Institute of Technology Roorkee, }\orgaddress{\city{Roorkee 247667, }\state{Uttarakhand, }\country{India}}}
+
+\corres{*Ankush Kumar (\email{ankush.kumar@nt.iitr.ac.in})}
+
+\fundingInfo{Indian Institute of Technology Roorkee, Grant/Award Number: FIG-101062 (Faculty Initiation Grant).}
+
+\keywords{analog in-memory computing | digital twin | device non-idealities | memristor crossbars | Reliableformer | transformer accelerators | Vision Transformer}
+
+\abstract[ABSTRACT]{Transformer networks power modern artificial intelligence, yet data-center energy and cooling demand limits sustainable deployment. Analog in-memory computing on memristor crossbars promises order-of-magnitude savings but exposes computation to accuracy-eroding device non-idealities, so a physically consistent digital twin, calibrated before tapeout, de-risks fabrication. Reliableformer, a device-aware framework, maps a six-block, multi-head Vision Transformer (ViT) for CIFAR-10 onto a cascaded memristor-crossbar attention datapath, propagating non-idealities from device to computing level. It quantifies accuracy, area, and energy trade-offs of read-out precision, cell precision, conductance window, and programming variation; evaluates each crossbar under voltage drop (IR-drop) and temperature-dependent retention physics; and recovers accuracy through circuit- and software-level mitigation, from 46\% to 64\% under strong variation and from 16\% to 80\% after retention stress. Because material choice determines retention and the on/off ratio, and the dominant non-ideality shifts with the scenario, engineers adopt countermeasures accordingly. To the best of current knowledge, Reliableformer is the first end-to-end physically consistent twin for transformers, covering dynamically generated attention products, digital softmax, normalization, and signed in-crossbar encoding. Benchmarking against a fabricated fully analog perovskite transformer engine confirms directional realism, and seven transferable design principles extend to other memristor accelerators.}
+
+\copyright{Copyright Statement
+\\[5pt]
+  \textcopyright\ 2026 The Authors}
+
+\maketitle
+
+\section{Introduction}
+
+
+Transformer networks underpin modern artificial intelligence, from
+large language models to Vision Transformers (ViTs)~\cite{vaswani2017}. Self-attention is
+memory- and compute-bound, so serving transformers at data-center scale is
+increasingly limited by power and cooling rather than by accuracy. Memristor (resistive random-access memory, ReRAM)
+crossbars address this at its source by performing the underlying vector--matrix
+multiplication (VMM) in place in the analog
+domain~\cite{bettayeb2024,xu2024recat,huang2024memristor}, a principle that now
+extends to complete vision workloads~\cite{sun2026datainsitu} and mixed-mode in-array
+logic~\cite{du2025mixedmode}.
+Device-level non-idealities, however, propagate through the array and the attention
+architecture up to the computing level, and fabrication is slow and costly, so a
+physically-consistent digital twin that can be stress-tested before tapeout is
+essential~\cite{chiappalone2026twins}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=1.0\textwidth]{reliableformer_framework_updated.png}
+\caption{\textbf{Reliableformer, a device-aware framework for memristor transformer
+acceleration.} A depth-6, 6-head Vision Transformer for CIFAR-10 is mapped onto the
+cascaded ReRAM-crossbar attention datapath: (a) workload, model, and quantized
+weight$\rightarrow$cell mapping; (b) weight-matrix$\rightarrow$crossbar assignment
+with static weight arrays, dynamic buffer arrays, and the digital periphery; (c) the
+Tier-1 device-parameter sweep on the DNN$+$NeuroSim macro-model; (d) the array-physics
+simulator evaluating per-crossbar IR-drop, retention, device-to-device (D2D) variation, stuck-at faults (SAF), and analog-to-digital and digital-to-analog (AD/DA) precision; and (e) the mitigation pipeline and its outcomes. Panels (b)--(d)
+constitute the physically-consistent digital twin.}
+\label{fig:framework}
+\end{figure*}
+
+Prior work covers this problem only in parts. Transformer-oriented
+accelerators~\cite{bettayeb2024,xu2024recat,wang2021retransformer,zhou2022rebert}
+optimize the dataflow but report no reliability study under IR-drop, variation, or
+drift. The much larger body of work on convolutional
+networks~\cite{shafiee2016isaac,chi2016prime,yao2020mcnn,zhao2024lightcim,xu2026perturbation}
+supplies the mapping and benchmarking machinery we build on, but its static-kernel
+assumptions do not carry over to the data-dependent products of self-attention, and
+the DNN$+$NeuroSim V2.1 macro-model on which circuit-level benchmarking relies is
+itself oriented to convolutional networks. At the opposite extreme, the fabricated
+perovskite engine of Zhan~\emph{et~al.}~\cite{zhan2025perovskite} executes every
+transformer operation in analog at $1.7\%$ of graphics processing unit (GPU) energy, but its perovskite units
+are chemically and thermally unstable~\cite{kim2023ionmigration}, so a
+technology-ready design must return to foundry-compatible TaOx/HfOx
+ReRAM~\cite{hua2026pdneuram,li2026oxygenreservoir}. To our knowledge, no prior study
+integrates architecture mapping, device-level non-ideality analysis, mitigation,
+circuit-level benchmarking, and an end-to-end digital twin \emph{for a transformer}
+(Table~\ref{tab:contrib}).
+
+We close this gap with \textbf{Reliableformer} (Figure~\ref{fig:framework}), which
+extends three established components to the transformer, namely the cascaded
+crossbar attention datapath (labeled ReCAT after~\cite{xu2024recat} in the figures),
+the DNN$+$NeuroSim macro-model~\cite{chen2018neurosim,peng2019dnnneurosim}, and the
+exact array-physics simulator (FAST) of~\cite{jiang2025fast}.
+Section~\ref{sec:bg} summarizes what is adopted; the remainder reports our
+contributions, which are as follows.
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Whole-datapath transformer mapping.} A six-block, multi-head ViT is
+mapped onto the cascaded datapath within DNN$+$NeuroSim V2.1 through a
+programmatically generated layer inventory, so that $98.7\%$ of the
+multiply--accumulate work executes in-memory across $50$ crossbar layers
+(Section~\ref{sec:arch}).
+\item \textbf{Scale-matched 8-bit quantization, forward and backward}, which removes
+a depth-compounding magnitude error of the conventional weight, activation, gradient, and error (WAGE) formulation
+(Section~\ref{sec:quant}).
+\item \textbf{A transformer-specific device-sensitivity map with scaling laws} for
+analog-to-digital converter (ADC) precision, cell precision, on/off ratio, and conductance variation
+(Section~\ref{sec:sweep}).
+\item \textbf{Per-crossbar device physics across a full encoder}, with a
+physics-based Arrhenius retention model (Section~\ref{sec:fast}).
+\item \textbf{A separate, auditable mitigation pipeline with quantified cost}
+(Sections~\ref{sec:mitig}--\ref{sec:results}).
+\item \textbf{A fabricated-hardware realism check and seven design principles}
+(Sections~\ref{sec:compare}--\ref{sec:principles}).
+\end{itemize}
+
+%============================ 2. ADOPTED FOUNDATIONS ============================
+
+\section{Adopted Foundations}
+\label{sec:bg}
+
+\subsection{Self-attention on ReRAM crossbars}
+Each attention head forms $Q,K,V=XW_q,XW_k,XW_v$ and returns
+$\mathrm{softmax}(QK^{\mathsf T}/\sqrt{d_k})\,V$, followed by an output projection
+$W_o$ and a feed-forward network (FFN)~\cite{vaswani2017}. Unlike the static kernels
+of a convolutional neural network (CNN), the products $Q\!\cdot\!K^{\mathsf T}$ and $A\!\cdot\!V$ are
+\emph{data-dependent}, while the projections and the FFN hold the large static
+weights~\cite{xu2024recat}. A crossbar stores a weight matrix as conductances
+$G_{ij}$, and driving word-line $i$ with $V_i$ accumulates on bit-line $j$ the current
+\begin{equation}
+I_j = \sum_i V_i\,G_{ij},
+\label{eq:mvm}
+\end{equation}
+completing a VMM in $\mathcal{O}(1)$
+time~\cite{chen2018neurosim,shafiee2016isaac}. Signed weights use a differential pair
+$G^{+}-G^{-}$, a $b$-bit weight is bit-sliced across
+$\lceil b/\mathrm{cellBit}\rceil$ cells, and digital-to-analog converters (DACs) and ADCs bound the analog domain.
+
+\subsection{Cascaded attention datapath}
+CNN weights are written once and reused~\cite{yao2020mcnn}, whereas $K^{\mathsf T}$
+and $V$ demand a fresh write per input. We adopt, unchanged, the three techniques
+of~\cite{xu2024recat}. Transimpedance amplifiers (TIAs) write $K^{\mathsf T}$ and
+$V$ directly into buffer crossbars without an ADC pass, so each matrix multiplication (MatMul) needs a single
+ADC read. An offset-binary mapping biases both operands with a constant $b$ and
+recovers the signed product losslessly from non-negative conductances,
+\begin{equation}
+Z_{ij}=\sum_k (v_{ik}+b)(w_{kj}+b)-b\!\sum_k w_{kj}-b\!\sum_k (v_{ik}+b).
+\label{eq:offset}
+\end{equation}
+Finally, a pool of $16$ ADCs per attention-processing unit is time-shared across the
+arrays. The softmax remains digital, realized by $8$-bit look-up tables.
+
+\subsection{Circuit macro-model and array-physics simulator}
+Area, latency, and energy are estimated with DNN$+$NeuroSim
+V2.1~\cite{chen2018neurosim,peng2019dnnneurosim}, which was built for convolutional
+and fully-connected layers and treats IR-drop and programming noise approximately.
+For exact device physics we use the array-physics simulator
+of~\cite{jiang2025fast}, which solves each crossbar by modified nodal analysis
+(MNA) and models D2D variation, retention, stuck-at faults
+(SAF), and AD/DA precision, with a comparator-based current gain against
+IR-drop~\cite{ye2023afm}. The countermeasures in our pipeline are likewise taken
+from the CNN-era literature, namely IR-drop
+compensation~\cite{ham2019compensating,truong2021hybridneuron,chaudhuri2019xchangr},
+redundancy and fault-aware
+mapping~\cite{liu2020faulttolerance,xia2019saf,chen2020sparsify}, drift
+correction~\cite{lin2022drift,esmanhotto2022multilevel}, and low-precision
+quantization~\cite{kim2022extreme}. Error correction and virtualized
+crossbars~\cite{vo2026meliso}, noise-aware
+training~\cite{joksas2022nonideality,joksas2025nonideality,zhou2020noisymachines},
+and analog-AI
+toolchains~\cite{rasch2023aihwkit}
+complete the landscape.
+
+%============================ 3. ARCHITECTURE ============================
+
+\section{Mapping the Transformer onto the Crossbar Macro-Model}
+\label{sec:arch}
+
+\subsection{Network and layer inventory}
+\label{sec:topo-cifar}
+The network is a ViT for $32\times32\times3$ CIFAR-10 images. Non-overlapping
+$4\times4$ patches give $n=64$ tokens, embedded to $d_{\mathrm{model}}=192$; the
+encoder stacks $L=6$ pre-normalization blocks with $h=6$ heads ($d_k=32$) and a Gaussian error linear unit (GELU) FFN of width $d_{\mathrm{ff}}=384$, followed by mean pooling and a linear head. The
+$Q$, $K$, and $V$ projections remain single crossbars, and the multi-head split is a
+reshape before the two dynamic MatMuls, so the number of static arrays is independent
+of $h$.
+
+Because the macro-model reads a fixed convolutional layer list, we generate its
+network description programmatically from the instantiated network and add forward
+hooks that export the dynamically written $K^{\mathsf T}$ and $V$ contents as the
+weights of the two attention MatMuls. Table~\ref{tab:layers} lists the resulting $50$
+mapped layers, valid for any $(L,h,d_{\mathrm{model}},d_{\mathrm{ff}})$.
+
+\begin{table}[t]
+\centering
+\caption{NeuroSim-mapped layers of the ViT--CIFAR-10 network. Crossbar roles follow
+the cascaded datapath of~\cite{xu2024recat}. Rows 2--9 repeat for each of the $L=6$
+blocks, giving $1+6\times8+1=50$ layers.}
+\label{tab:layers}
+\small
+\begin{tabular}{clcl}
+\toprule
+\# & Layer & In$\rightarrow$Out & Crossbar role\\
+\midrule
+1 & Patch embedding & $48\rightarrow192$ & static (stem)\\
+\addlinespace[3pt]
+2 & $Q$ projection & $192\rightarrow192$ & Read-through ($W_q$)\\
+3 & $K$ projection & $192\rightarrow192$ & Transform ($W_k$)\\
+4 & $V$ projection & $192\rightarrow192$ & Transform ($W_v$)\\
+5 & MatMul-1 $Q\!\cdot\!K^{\mathsf T}$ & $32\rightarrow64$ & Buffer ($K^{\mathsf T}$)\\
+6 & MatMul-2 $A\!\cdot\!V$ & $64\rightarrow32$ & Buffer ($V$)\\
+7 & Output projection $W_o$ & $192\rightarrow192$ & Read-through ($W_o$)\\
+8 & FFN layer 1 & $192\rightarrow384$ & static\\
+9 & FFN layer 2 & $384\rightarrow192$ & static\\
+\addlinespace[3pt]
+50 & Classifier & $192\rightarrow10$ & static (head)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two consequences follow. First, every operand is a dense two-dimensional matrix, so
+the convolution-oriented \emph{novel} mapping of the macro-model fails whenever the
+input width is not a multiple of the tile size, as at the $384\rightarrow192$ FFN
+layer, and conventional mapping is used throughout. Second, of the
+$1.233\times10^{8}$ multiply--accumulate operations in a forward pass, $98.7\%$
+execute in-memory; the residue is element-wise only (normalization, GELU, softmax look-up table (LUT), residual additions). Because the crossbar work grows as
+$\mathcal{O}(n\,d_{\mathrm{model}}^{2})+\mathcal{O}(n^{2}d_{k})$ and the residue only
+as $\mathcal{O}(n\,d_{\mathrm{model}})$, this fraction is a lower bound for larger
+transformers. CIFAR-10 is used as a controlled proof-of-concept that lets the complete
+training, circuit-estimation, and per-crossbar physics loop run at every sweep point;
+this would be prohibitive at ImageNet or language-model scale under an exact MNA
+solve. CIFAR-10 accuracy is not a robustness proxy for large
+deployments~\cite{wolters2024memory}, so our contribution is framed as design
+principles and a transferable methodology rather than an accuracy claim.
+
+\subsection{Device and quantization parameters}
+\label{sec:quant}
+The crossbar tile is $64\times64$ with $2$-bit TaOx/HfOx 1T1R cells and a $25\,$ns
+per-row write, and each attention-processing unit integrates $16$ read-through, $8$
+transform, and $32$ buffer arrays served by $16$ shared $8$-bit
+ADCs~\cite{xu2024recat}. Weights and activations are $8$-bit, each weight bit-sliced
+across four cells, with an on/off ratio of $10$~\cite{bettayeb2024}. We retain an
+ADC-based read-out and a digital softmax as a technology-readiness choice. The network
+is trained from scratch with quantization-aware training (AdamW, learning rate
+$5\times10^{-4}$, weight decay $0.05$, $10$-epoch warm-up and cosine decay over $200$
+epochs, batch size $128$, label smoothing $0.1$, and RandAugment, random erasing, and
+mixup/CutMix augmentation), so finite precision is trained in, whereas IR-drop, variation, retention, and SAF are handled by
+\emph{post-hoc} mitigation. Nonideality-aware
+training~\cite{joksas2022nonideality,joksas2025nonideality} folds all effects into one
+set of weights and cannot attribute a recovered accuracy point to a specific
+countermeasure; the two approaches are complementary.
+
+\subsubsection{Scale-matched weight quantizer}
+\label{sec:scalematched}
+The WAGE quantizer rounds onto a fixed grid of step $2^{-(b-1)}$, which realizes $b$
+bits only if the operand fills $[-1,1]$. With an initialization decoupled from the
+bit-width and scaled for unit forward gain, the weights occupy a small fraction of
+that range and are resolved to roughly five effective bits. We instead quantize onto
+a grid matched to the tensor,
+\begin{equation}
+\Delta=\frac{\max_{ij}|W_{ij}|}{2^{\,b-1}-1},\quad
+\widehat W=\Delta\,\mathrm{clip}\!\left(\Big\lfloor \frac{W}{\Delta}\Big\rceil,
+-2^{\,b-1},2^{\,b-1}-1\right),
+\label{eq:scaleaware}
+\end{equation}
+which recovers the full $8$-bit code range. The codes still occupy $2^{b}$ levels
+across the four cells, $\Delta$ is a digital constant folded into the output
+rescaling, and the exported weights pass through the same operator.
+
+\subsubsection{Error quantizer for the backward pass}
+\label{sec:errorquant}
+The WAGE error quantizer normalizes a tensor by a power of two of its magnitude and
+never restores that factor. Across the $38$ error tensors of the network the
+per-layer ratio spans $0.5$--$512$ and compounds to ${\sim}10^{24}$, although the
+error direction is preserved (cosine similarity $0.9995$). The defect is one of
+magnitude, and it has no physical counterpart, since a converter read restores the
+full-scale reference. We therefore model the analog backward read directly,
+\begin{equation}
+\begin{aligned}
+&\Delta_e=\frac{\max_j |e_{ij}|}{2^{\,b-1}-1},\qquad u_{ij}\sim\mathcal{U}[0,1),\\
+&\widehat e_{ij}=\Delta_e\,\mathrm{clip}\!\left(
+\Big\lfloor \frac{e_{ij}}{\Delta_e}+u_{ij}\Big\rfloor,
+-2^{\,b-1},2^{\,b-1}-1\right),
+\end{aligned}
+\label{eq:errquant}
+\end{equation}
+so that $\mathbb{E}[\widehat e]=e$. The stochastic rounding corresponds to a dither at
+the comparator and removes the bias that pulls sub-least-significant-bit (LSB) entries to zero. The reference
+is taken per error vector (index $i$), because a single outlier otherwise leaves only a
+few of the $256$ codes in use. The entire datapath, forward and backward, thus remains
+at $8$ bits.
+
+%============================ 4. TIER-1 SWEEP ============================
+
+\section{Tier-1 Device-Parameter Sweep}
+\label{sec:sweep}
+We sweep, one at a time from the nominal point (on/off $10$, $5$-bit ADC, $2$-bit
+cell, zero variation), the four device knobs a chip designer controls. Each point
+runs CIFAR-10 inference and circuit estimation over all $50$ layers, so accuracy and
+cost come from the same configuration. The nominal point yields $68.0\%$, about
+$17$ points below the $85.4\%$ software ceiling reached with the deployed $8$-bit
+ADC (Table~\ref{tab:tier1}, Figure~\ref{fig:sweep}).
+
+\begin{table*}[t]
+\centering
+\caption{Tier-1 sweep on the NeuroSim models (nominal point in bold).}
+\label{tab:tier1}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Knob & Value & Acc.\ (\%) & Area (M$\mu$m$^2$) & Energy (J) & Peak TOPS/W & Peak TOPS/mm$^2$ ($\times10^{-3}$)$^{\mathrm{a)}}$\\
+\midrule
+ADC prec.\ & 2\,b & 9.2 & 130.1 & 0.0242041 & 5.33 & 1.35\\
+& 3\,b & 13.3 & 136.6 & 0.0266779 & 5.15 & 1.28\\
+& 4\,b & 36.3 & 147.3 & 0.0301006 & 5.05 & 1.19\\
+& \textbf{5\,b} & \textbf{68.0} & \textbf{167.8} & \textbf{0.0359476} & \textbf{4.88} & \textbf{1.04}\\
+& 6\,b & 79.6 & 207.8 & 0.0466105 & 4.59 & 0.84\\
+& 7\,b & 81.4 & 310.0 & 0.0678245 & 4.13 & 0.55\\
+\addlinespace[3pt]
+Cell prec.\ & 1\,b & 68.1 & 256.1 & 0.0582963 & 3.60 & 0.67\\
+& \textbf{2\,b} & \textbf{68.0} & \textbf{167.8} & \textbf{0.0359476} & \textbf{4.88} & \textbf{1.04}\\
+\addlinespace[3pt]
+On/off & 2 & 68.0 & 167.8 & 0.0358809 & 4.88 & 1.04\\
+& 10 & 68.0 & 167.8 & 0.0359476 & 4.88 & 1.04\\
+& 100 & 68.2 & 167.8 & 0.0362235 & 4.85 & 1.04\\
+\addlinespace[3pt]
+Variation & 0.00 & 68.0 & 167.8 & 0.0359476 & 4.88 & 1.04\\
+$\sigma^{\mathrm{b)}}$ & 0.05 & 51.1 & 167.8 & 0.0359523 & 4.88 & 1.04\\
+& 0.10 & 22.7 & 167.8 & 0.0359486 & 4.87 & 1.04\\
+& 0.15 & 14.2 & 167.8 & 0.0359469 & 4.87 & 1.04\\
+& 0.20 & 11.8 & 167.8 & 0.0359458 & 4.87 & 1.04\\
+& 0.30 & 10.3 & 167.8 & 0.0359468 & 4.86 & 1.04\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item[$^{\mathrm{a)}}$] Peak TOPS/mm$^2$ is peak TOPS over the full chip area; its modest value
+reflects the small workload and the low ($6.25\%$) attention-crossbar utilization.
+\item[$^{\mathrm{b)}}$] Variation perturbs the conductances at inference but not the circuit, so its
+hardware cost is constant.
+\end{tablenotes}
+\end{table*}
+
+\subsection{ADC precision is the dominant accuracy and cost knob}
+From $2$ to $7$ bits, accuracy climbs from $9.2\%$ to $81.4\%$, steepest between $4$
+and $6$ bits, while chip area grows $+138\%$ ($130\!\rightarrow\!310\,\mathrm{M}\mu\mathrm{m}^2$)
+and forward energy $+180\%$ ($0.024\!\rightarrow\!0.068\,$J). The ADC block alone
+grows from $62.6$ to $202.5\,\mathrm{M}\mu\mathrm{m}^2$ and is ${\approx}52\%$ of the total chip area at the $5$-bit nominal ($87.4$ of
+$167.8\,\mathrm{M}\mu\mathrm{m}^2$), making it both the sharpest accuracy lever and
+the largest cost center. The effect exceeds that of a shallow network because each
+encoder block contributes an independent column-current quantization. This dominance
+is specific to ADC-based designs; ADC-less
+architectures~\cite{zhao2024lightcim,zhan2025perovskite} remove the cost center.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{sweep_combined.png}}
+\caption{\textbf{Tier-1 device-parameter sweep.} Each group reports accuracy, forward
+latency and energy, sustained TOPS/W, and chip area, with the area breakdown
+alongside. (a,b)~ADC precision: accuracy rises
+$9.2\!\rightarrow\!81\%$ while latency, energy, and area all grow; the ADC stack
+grows $+223\%$ and is $\approx52\%$ of the chip at $5$ bits. (c,d)~Cell precision:
+accuracy is flat, and the $2$-bit cell trades $+26\%$ latency for $-38\%$ energy and
+$-34\%$ area. (e,f)~On/off ratio: accuracy and cost are flat over a $50\times$
+range, because a dummy reference column cancels the off-state offset.
+(g)~Conductance variation: accuracy collapses $68\!\rightarrow\!23\!\rightarrow\!12\%$
+by $\sigma=0.2$ at zero hardware cost. The plotted TOPS/W is the sustained value;
+Table~\ref{tab:tier1} reports the peak.}
+\label{fig:sweep}
+\end{figure*}
+
+\subsection{Cell precision, on/off ratio, and variation}
+The $2$-bit cell is $34\%$ smaller and $38\%$ lower in energy than the $1$-bit cell
+at equal accuracy, for $+26\%$ latency, because the weight is sliced onto four rather
+than eight columns. The on/off ratio leaves accuracy and cost flat; it is a device
+property and should not be maximized blindly. Programming variation, in contrast,
+collapses accuracy at zero hardware cost, $68.0\!\rightarrow\!51.1\!\rightarrow\!22.7\%$
+for $\sigma=0,0.05,0.10$, and is the sharpest accuracy risk. The sweep applies a
+common $\sigma$ to all conductances, although the dynamically written
+$K^{\mathsf T}/V$ matrices are more write-noise
+sensitive~\cite{bhattacharjee2024clipformer}; a buffer-array-specific defense is left
+to future work.
+
+\subsection{Parameter scaling laws}
+\label{sec:scaling}
+The sweeps admit first-order scaling relations. An $N$-bit ADC has per-read error
+$\propto 2^{-N}$, and each of the $L$ blocks contributes an independent quantization,
+so
+\begin{equation}
+\Delta\mathrm{Acc}_{\mathrm{ADC}} \;\propto\; L\,2^{-N_{\mathrm{ADC}}},
+\label{eq:scale-adc-acc}
+\end{equation}
+which is why a deep transformer needs a higher ADC precision than a shallow network,
+as also reported for analog optimization solvers~\cite{hizzani2026precision}. ADC
+area and energy grow as $2^{\alpha N_{\mathrm{ADC}}}$ with $\alpha\!\approx\!0.34$,
+so the benefit saturates while the cost keeps rising, the origin of the $5$--$6$-bit
+knee. The array area follows the column count,
+\begin{equation}
+A_{\mathrm{array}} \;\propto\; \big\lceil b/\mathrm{cellBit}\big\rceil.
+\label{eq:scale-cell}
+\end{equation}
+Programming noise adds in quadrature over the fan-in $F$,
+\begin{equation}
+\sigma_{I_j}/\langle I_j\rangle \;\propto\; \gamma\sqrt{F},
+\label{eq:scale-var}
+\end{equation}
+explaining the steep collapse with $\gamma$ and the recovery
+$\gamma_{\mathrm{eff}}=\gamma/\sqrt{R}$ under $R$-replica redundancy. Finally, the
+on/off ratio enters only through IR-drop, the cell voltage of an $M$-row column being
+\begin{equation}
+V_{\mathrm{cell}}/V_{\mathrm{ref}}\;\approx\;
+\big(1+\kappa\,M\,R_{\mathrm{line}}/R_{\mathrm{on}}\big)^{-1},
+\label{eq:scale-ir}
+\end{equation}
+which saturates once $R_{\mathrm{line}}$ dominates, consistent with the flat on/off
+sweep.
+
+\subsection{Architecture-level comparison}
+Scheduling the per-layer NeuroSim primitives of our network through the cascaded
+datapath reduces the encoder-pass latency from $0.544\,$s to $0.364\,$s
+(${\approx}1.47\times$) and the energy by $23\%$ (Figure~\ref{fig:recat}). All
+configurations share the device operating point of Table~\ref{tab:tier1}, so these
+figures isolate the architectural contribution.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{recat_combined.png}}
+\caption{\textbf{Cascaded datapath comparison, scheduled from the NeuroSim per-layer
+primitives.} (a)~Per-stage and overall speed-up normalized to the Baseline: the
+cascaded datapath (ReCAT) reaches ${\approx}1.47\times$ against ReBert $1.05\times$
+and ReTransformer $0.86\times$. (b)~Energy normalized to the cascaded datapath:
+Baseline $1.25\times$, ReBert $1.23\times$, ReTransformer $1.30\times$.
+(c)~Technique ablation: ADC sharing $1.18\times$, cascaded arrays $1.31\times$, both
+$1.47\times$. (d)~Signed mapping: PRIME $0.71\times$, ISAAC $1.44\times$,
+offset-binary $1.47\times$.}
+\label{fig:recat}
+\end{figure*}
+
+%============================ 5. ARRAY-PHYSICS ANALYSIS ============================
+
+\section{End-to-End Array-Physics Non-Ideality Analysis}
+\label{sec:fast}
+The Tier-1 sweep does not capture the \emph{spatial} physics of the crossbar, so
+every crossbar VMM of the trained network is evaluated under the array-physics
+simulator~\cite{jiang2025fast} (Figure~\ref{fig:fast}).
+
+\subsection{Porting the simulator to the transformer}
+Three integration choices were needed. First, the deployed weight levels are mapped
+directly to the differential conductance pair, because re-quantizing the trained
+weights onto a mismatched grid injected a second quantization that collapsed
+accuracy. Second, the exact MNA solve is applied per token to the \emph{static
+weight} crossbars, tiled over $64\times64$ sub-arrays, whereas the two dynamic
+attention products follow the ideal path; this keeps the relevant IR-drop source
+exact and the analysis tractable. Third, the empirical drift law is replaced with
+the retention model of Equation~\eqref{eq:ret}.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fast_combined.png}}
+\caption{\textbf{Array-physics non-ideality analysis.} (a)~IR-drop voltage maps from
+the MNA solve for a $64\times64$ crossbar at $\Rline=2\,\Omega$. (b,c)~Normalized
+cell-voltage distributions versus on/off ratio and resistance range: a higher ratio
+suffers less drop ($0.66$ at $5\times$ against $0.94$ at $100\times$ for
+$\Rline=5\,\Omega$), and the $1$--$10\,\mathrm{k}\Omega$ range loses ${>}70\%$ of
+the voltage. (d)~Accuracy versus on/off ratio at three line resistances, saturating
+beyond ${\approx}10\times$. (e)~Relaxation of $16$ conductance levels at
+$85\,^{\circ}$C under Equation~\eqref{eq:ret}. (f)~Accuracy versus retention time; the
+$125\,^{\circ}$C curve degrades ${\approx}50\times$ faster, consistent with the
+Arrhenius factor. (g,h)~Accuracy versus uniform and spatially-random D2D variation
+$\gamma$; the random model is worse at equal mean. (i)~Accuracy versus stuck-at-fault
+proportion: stuck-ON (SA1) is far more damaging than stuck-OFF (SA0).}
+\label{fig:fast}
+\end{figure*}
+
+\subsection{When each non-ideality dominates, and when it can be mitigated}
+\label{sec:dominance}
+\emph{IR-drop} dominates when the line resistance is large relative to the cell
+resistance. The on/off ratio affects accuracy only through it, with accuracy
+saturating beyond a ratio of ${\approx}10$ (Figure~\ref{fig:fast}d). Its mean
+attenuation is deterministic for a fixed mapping, which makes it recoverable by an
+affine read-out calibration, a current gain, and sensitivity-aware placement, except
+at extreme line resistance or on the dynamically written arrays.
+\emph{Programming variation} dominates on devices without write-verification. It is
+recoverable in the mid-range through redundancy, but beyond
+$\sigma\!\gtrsim\!0.1$--$0.5$ the information is destroyed, and heavy-tailed per-cell
+variation is the hardest case (Figure~\ref{fig:fast}g,h); architectures built for
+mismatched analog substrates can absorb part of the
+residual~\cite{baruzzi2025orientation}. \emph{Retention drift} dominates at elevated
+temperature and over long intervals; its predictable mean is recovered by read
+scaling, whereas its per-cell dispersion is not. \emph{Stuck-at faults} dominate at
+high defect density, SA1 far more than SA0 on the sparse attention weights
+(Figure~\ref{fig:fast}i). At low rates zero-weight mapping steers them onto unused
+cells and redundancy dilutes them, but once frequent or clustered they overwhelm
+both.
+\emph{Data-conversion quantization} uniquely compounds with depth; below two to three
+bits it is irrecoverable (Figure~\ref{fig:fastadc}a), and because precision inflates
+cost super-linearly it is a design trade rather than a defect.
+
+The governing envelopes are set by the synaptic material rather than by the circuit.
+The on/off window and the number of stable levels follow from the device stack and
+its programming scheme~\cite{hua2026pdneuram}, and the retention activation energy
+from the oxide and its oxygen-vacancy reservoir~\cite{li2026oxygenreservoir}.
+Material selection and operating scenario therefore jointly determine which
+non-ideality dominates, and the framework lets an engineer calibrate these parameters
+and adopt the countermeasures suited to the conditions at hand.
+
+\subsection{Physics-based retention model}
+The empirical law $G(t)=G_0(t/t_0)^{v}$ of~\cite{jiang2025fast} uses an arbitrary
+$t_0$. We replace it with a thermally-activated oxygen-vacancy relaxation toward
+$G_{\mathrm{tar}}\!\approx\!\Gmin$, a stretched exponential with an Arrhenius time
+constant,
+\begin{equation}
+G(t)=G_{\mathrm{tar}}+(G_0-G_{\mathrm{tar}})\,e^{-(t/\tau(T))^{\beta}},
+\quad \tau(T)=\tau_0\,e^{E_a/\kB T},
+\label{eq:ret}
+\end{equation}
+with $E_a\!\approx\!1.2\,$eV, $\tau_0\!\approx\!10^{-12}\,$s, and $\beta=0.5$. This
+yields years-scale retention at $300\,$K that collapses under thermal acceleration
+(Figure~\ref{fig:fast}e,f). The model is an ensemble mean; measured HfO$_x$ drift is
+stochastic~\cite{maldonado2025drift,milano2025ou}, and its per-cell dispersion is
+bracketed here by the D2D-variation sweeps.
+
+The current gain of~\cite{ye2023afm} recovers the accuracy lost as array rows and
+line resistance grow (Figure~\ref{fig:fastadc}b,c), which motivates the circuit-level
+IR-drop compensation of the mitigated pipeline.
+
+\begin{figure*}[!t]
+\centering
+\begin{tabular}{@{}c@{\hfil}c@{\hfil}c@{}}
+\includegraphics[width=0.27\textwidth]{fast_adda_precision.png}&
+\includegraphics[width=0.31\textwidth]{fast_throughput_rows.png}&
+\includegraphics[width=0.31\textwidth]{fast_cafm_accuracy.png}\\[-2pt]
+{\footnotesize (a)}&{\footnotesize (b)}&{\footnotesize (c)}
+\end{tabular}
+\caption{\textbf{Precision, throughput, and current-gain compensation.} (a)~Accuracy
+over weight and AD/DA precision, degrading sharply only below ${\approx}3$~bits.
+(b)~Accuracy versus array rows, with and without the activation-function current
+gain (AFM). (c)~Accuracy versus line resistance, with and without the
+comparator-based gain (CAFM).}
+\label{fig:fastadc}
+\end{figure*}
+
+%============================ 6. MITIGATION ============================
+
+\section{Mitigated Design Pipeline}
+\label{sec:mitig}
+We built a \emph{separate} mitigated pipeline that leaves the analysis engine
+byte-for-byte unchanged and re-uses its exact physics. Every countermeasure is
+individually toggleable, and with all disabled the pipeline reproduces the baseline
+bit-exactly, so every reported gain is attributable to the mitigations alone. Such a
+deployment-time route is known to be viable~\cite{li2024efficient}. The individual
+strategies are adopted (Table~\ref{tab:mitmap}, Figure~\ref{fig:mitillus}); their
+integration on the transformer and the measurement of their gains and costs are ours.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{mitigation_strategy_illustration.png}
+\caption{\textbf{Circuit-level mitigation strategies on the synaptic crossbar.}
+\emph{(i) Redundancy}: a spare row and column (yellow) tolerate isolated stuck-at
+faults (SA0, $\otimes$; SA1, $\bullet$). \emph{(ii) Nonideal-effect correction}: the
+input- and output-neuron circuits compensate the loss of source and output voltage,
+countering IR-drop.}
+\label{fig:mitillus}
+\end{figure*}
+
+\subsection{Implemented countermeasures}
+\emph{IR-drop.} For each $G^{+}/G^{-}$ tile an all-ones probe $V_{\mathrm{ref}}$ is
+driven through the MNA solve to form the scalar gain
+\begin{equation}
+c=\frac{\big\lVert (G^{+}-G^{-})^{\!\top} V_{\mathrm{ref}}\big\rVert_1}
+{\big\lVert I^{+}_{\mathrm{MNA}}-I^{-}_{\mathrm{MNA}}\big\rVert_1},
+\qquad c\in[1,4],
+\label{eq:ircal}
+\end{equation}
+the ratio of the ideal to the attenuated column-current sum, by which the output is
+multiplied. The current gain $B=1+\kappa\,\Rline$ is a fallback used only without
+this calibration, since stacking the two would over-compensate. Tile rows are also
+permuted in descending $\ell_2$ norm so that the most sensitive rows sit nearest the
+driven end. \emph{D2D variation.} Each weight is mapped to $R=3$ independently
+programmed replicas whose conductances are averaged
+($\sigma\!\rightarrow\!\sigma/\sqrt{R}$). \emph{Retention.} The read current is
+divided by the predictable mean decay of Equation~\eqref{eq:ret}. \emph{Stuck-at faults.}
+SA1 faults are steered onto cells whose weight is zero or unused in that polarity
+array, and the replicas dilute isolated stuck cells. \emph{ADC/DAC.} The converter is
+held at the accuracy knee rather than raised.
+
+\begin{table*}[t]
+\centering
+\caption{Implemented mitigation strategies, the level at which each acts, and the
+prior work it is adopted from.}
+\label{tab:mitmap}
+\small
+\begin{tabular}{p{0.16\textwidth}p{0.40\textwidth}p{0.10\textwidth}p{0.20\textwidth}}
+\toprule
+Non-ideality & Implemented strategy & Level & Source work\\
+\midrule
+IR-drop &
+Affine per-crossbar IR-drop calibration gain, Equation~\eqref{eq:ircal} &
+Circuit & \cite{ham2019compensating,truong2021hybridneuron}\\
+& Activation-current compensation gain $B=1+\kappa\Rline$ (fallback) & Circuit &
+\cite{ye2023afm,jiang2025fast}\\
+& Sensitivity-aware row remapping (descending $\ell_2$ norm) & Software &
+\cite{chaudhuri2019xchangr}\\
+\addlinespace[3pt]
+D2D variation &
+$R$-replica cell redundancy, $\sigma\!\rightarrow\!\sigma/\sqrt{R}$ &
+Circuit & \cite{liu2020faulttolerance}\\
+\addlinespace[3pt]
+Retention drift &
+Time-aware scaling by predicted mean drift factor & Software &
+\cite{lin2022drift}\\
+\addlinespace[3pt]
+Stuck-at-fault &
+Zero-weight / target-sparsify SA1 mapping & Software &
+\cite{chen2020sparsify,xia2019saf}\\
+& $R$-replica redundancy (majority averaging) & Circuit &
+\cite{liu2020faulttolerance}\\
+\addlinespace[3pt]
+ADC/DAC &
+Range-adaptive DAC/ADC read-out & Circuit & \cite{jiang2025fast}\\
+& Knee-point precision ($\!\gtrsim\!3$-bit) operation & Policy &
+\cite{kim2022extreme,jiang2025fast}\\
+& ADC-free cascaded $K^{\mathsf T}/V$ intermediates & Architecture &
+\cite{xu2024recat}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Area and energy cost of the mitigations}
+\label{sec:mitcost}
+We ran the mitigated pipeline to measure each accuracy gain and read the
+corresponding area and energy from the macro-model of Section~\ref{sec:sweep}
+(Table~\ref{tab:mitcost}, Figure~\ref{fig:mittradeoff}). Three findings structure the
+budget. \emph{(1) Cell redundancy is the only mitigation with a first-order price.}
+At a pure-variation point the mitigated accuracy at $R{=}1$ equals the baseline
+exactly ($45.3\%$ at $\gamma{=}0.2$), confirming redundancy as the sole lever for
+variation and SAF. Sweeping $R$ from $1$ to $5$ at $\gamma{=}0.3$ then lifts accuracy
+$26.7\!\rightarrow\!50.0\!\rightarrow\!49.3\!\rightarrow\!63.3\!\rightarrow\!68.7\%$,
+with diminishing returns beyond $R{\approx}3$. Because the
+replicas are averaged in the analog domain before a single shared ADC read, only the
+cell array (${\approx}28\%$ of the chip) scales with $R$, so the area overhead is
+bounded by $(R{-}1)\times28\%$, about $+56\%$ at the chosen knee $R{=}3$, while the
+dominant ADC-conversion energy is unchanged. \emph{(2) The other mitigations are
+essentially free.} Calibration, compensation, remapping, retention scaling, and
+zero-weight mapping add only per-tile scalars, a time counter, or offline placement,
+below $1\%$ of area and energy, yet carry large gains (retention
+$16\!\rightarrow\!80\%$ at $10^5\,$s, IR-drop $66.7\!\rightarrow\!88.9\%$ at
+$\Rline{=}8\,\Omega$). \emph{(3) Knee-point ADC
+operation is a net saving.} Operating at $5$ rather than $7$ bits cuts chip area by
+${\approx}46\%$ and energy by ${\approx}47\%$, comparable to the redundancy overhead,
+so the mitigated design lands near or below the $8$-bit baseline cost. The caveat is
+SAF, where the free zero-weight mapping alone lifts SA1$=2\%$ only
+$10\!\rightarrow\!14\%$ and the remainder draws on the redundancy budget shared with
+variation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{mit_tradeoff.png}
+\caption{\textbf{Accuracy--cost trade-off of the mitigations ($n{=}150$ images).}
+(a)~D2D variation at $\gamma{=}0.3$: accuracy (green) rises with redundancy $R$ with
+diminishing returns, while the area overhead (blue) grows linearly; the dashed line
+is the $R{=}1$ baseline. (b)~SA1$=2\%$: zero-weight mapping alone recovers little
+($10\!\rightarrow\!14\%$), and redundancy the rest ($25\%$ at $R{=}3$, $46\%$ at
+$R{=}5$).}
+\label{fig:mittradeoff}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Accuracy--cost trade-off of each mitigation at a representative harsh
+operating point. Overheads are relative to the $R{=}1$, $5$-bit mitigated design.}
+\label{tab:mitcost}
+\small
+\begin{tabular}{p{0.15\textwidth}p{0.19\textwidth}p{0.14\textwidth}p{0.18\textwidth}p{0.14\textwidth}}
+\toprule
+Non-ideality & Mitigation & Accuracy gain & Area / energy overhead & Cost class\\
+\midrule
+IR-drop & Affine calib.\ $+$ compensation $+$ remap & $66.7\!\rightarrow\!88.9\%$ ($\Rline{=}8\,\Omega$) & ${<}1\%$ / ${<}1\%$ & Near-free\\
+\addlinespace[3pt]
+D2D variation & $R{=}3$ cell redundancy & $45.3\!\rightarrow\!66.0\%$ ($\gamma{=}0.2$, $n{=}150$ subset) & ${\approx}{+}56\%$ (array $\times R$) / write $\times3$, ADC unch. & Paid ($\propto R$)\\
+\addlinespace[3pt]
+Retention & Time-aware scaling & $16\!\rightarrow\!80\%$ ($10^5$\,s) & ${<}1\%$ / ${<}1\%$ & Near-free\\
+\addlinespace[3pt]
+Stuck-at-fault & Zero-map $+$ shared $R{=}3$ & $10\!\rightarrow\!25\%$ (SA1 $2\%$) & shares D2D redundancy & Paid (shared $R$)\\
+\addlinespace[3pt]
+ADC/DAC & Knee-point $5$--$6$-bit read-out & operate at knee & ${\approx}{-}46\%$ / ${\approx}{-}47\%$ & Net saving\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%============================ 7. RESULTS ============================
+
+\section{Results: Baseline versus Mitigated}
+\label{sec:results}
+Both pipelines are run under matched device conditions (Table~\ref{tab:mit},
+Figures~\ref{fig:mit} and~\ref{fig:mit_adc}).
+
+\begin{table}[t]
+\centering
+\caption{Baseline versus mitigated accuracy (\%) at matched non-ideality points
+($R=3$; image subsets as noted in the text).}
+\label{tab:mit}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llcc}
+\toprule
+Non-ideality & Operating point & Baseline & Mitigated \\
+\midrule
+IR-drop & $\Rline=0.1\,\Omega$ & 91.7 & 91.7\\
+& $\Rline=2\,\Omega$ & 91.7 & 91.7\\
+& $\Rline=8\,\Omega$ & 66.7 & \textbf{88.9}\\
+D2D variation & $\gamma=0.10$ & 74.3 & \textbf{77.0}\\
+& $\gamma=0.20$ & 46.0 & \textbf{64.3}\\
+& $\gamma=0.30$ & 20.0 & \textbf{49.0}\\
+Random per-cell $\gamma$ & $\bar\gamma=0.15$ & 49.3 & \textbf{69.0}\\
+& $\bar\gamma=0.20$ & 35.0 & \textbf{64.7}\\
+& $\bar\gamma=0.30$ & 16.3 & \textbf{45.0}\\
+Retention (85\,\textdegree C) & $10^4$\,s & 68.7 & \textbf{80.0}\\
+& $10^5$\,s & 16.3 & \textbf{79.7}\\
+& $10^6$\,s & 11.3 & \textbf{79.7}\\
+Stuck-at-fault SA1 & $1\%$ & 19.7 & \textbf{41.0}\\
+& $2\%$ & 11.7 & \textbf{22.7}\\
+On/off ratio (IR) & $2\times$, $3\,\Omega$ & 72.2 & \textbf{86.1}\\
+& $100\times$, $3\,\Omega$ & 94.4 & 91.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mitigations recover exactly the non-idealities flagged as harshest.
+\emph{Retention} is the most complete recovery, held at the ${\approx}80\%$ ceiling
+across six decades where the baseline collapses to chance
+($16.3\%\!\rightarrow\!79.7\%$ at $10^5\,$s), because the mean drift is predictable.
+\emph{D2D variation} improves sharply through redundancy
+($46.0\%\!\rightarrow\!64.3\%$ at $\gamma=0.2$), and more so for spatially random
+variation ($49.3\%\!\rightarrow\!69.0\%$ at $\bar\gamma=0.15$ and
+$16.3\%\!\rightarrow\!45.0\%$ at $\bar\gamma=0.30$), where high-$\gamma$ tail cells
+dominate the baseline error. \emph{IR-drop} needs
+no correction until severe, where calibration and remapping recover
+$66.7\%\!\rightarrow\!88.9\%$ at $\Rline=8\,\Omega$ and
+$72.2\%\!\rightarrow\!86.1\%$ at the $2\times$ on/off corner. \emph{Stuck-at faults} roughly
+double in accuracy at low rates ($19.7\%\!\rightarrow\!41.0\%$ at $1\%$).
+
+The depth-$6$ model is ${\sim}175\times$ heavier per IR-drop inference than a
+single-block network, so the IR-drop panels use $n{=}36$ images and carry wider
+confidence intervals, whereas the other sweeps use $n{=}300$--$500$ and the
+Tier-1 sweep the full $10{,}000$-image test set.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{mit_combined.png}}
+\caption{\textbf{Baseline (red) versus mitigated (green) accuracy at matched
+non-ideality points;} the shaded region is the recovered accuracy. (a)~IR-drop versus
+line resistance. (b)~Uniform D2D variation with $R=3$ redundancy. (c)~Spatially
+random variation. (d)~Retention time at $85\,^{\circ}$C with time-aware scaling.
+(e)~Stuck-at faults, SA0 (left) and zero-weight-mapped SA1 (right). (f)~On/off ratio
+under IR-drop at $\Rline=3\,\Omega$.}
+\label{fig:mit}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=1.0\textwidth]{mit_adda_precision.png}
+\caption{\textbf{Weight $\times$ AD/DA precision: baseline, mitigated, and their
+difference.} Gains concentrate in the mid-precision cells; below ${\approx}2$ bits
+no analog method recovers.}
+\label{fig:mit_adc}
+\end{figure*}
+
+%============================ 8. COMPARISON ============================
+
+\section{How Realistic Is the Digital Twin? A Fabricated-Hardware Comparison}
+\label{sec:compare}
+We compare the twin against the fabricated fully-analog perovskite engine
+of~\cite{zhan2025perovskite}. First, that engine matches a GPU at $1.7\%$ of its
+energy by eliminating data conversion, which physically confirms our central finding
+that the ADC is the joint accuracy and cost bottleneck. Our datapath attacks the same
+overhead but retains a digital softmax and an ADC boundary on the static projections;
+it is more conservative and cannot claim the same energy win, yet it gains
+reliability, since perovskite media are ionically and thermally
+unstable~\cite{kim2023ionmigration} whereas the TaOx/HfOx stack offers
+well-characterized retention~\cite{hua2026pdneuram,li2026oxygenreservoir}. Second,
+the engine recovers accuracy by offline fine-tuning ($96.4\%\!\rightarrow\!99.2\%$),
+the hardware analog of our mitigation
+philosophy~\cite{joksas2022nonideality,zhou2020noisymachines}, and our simulated
+mitigations achieve comparable \emph{directional} recovery, for example retention
+$16\%\!\rightarrow\!80\%$, indicating the adopted strategies are realistic in kind.
+Third, the twin's physics
+is grounded in the same mechanisms, but its energy figures are macro-model estimates
+and its CIFAR-10 task is simpler than the workloads of the fabricated
+engine~\cite{wolters2024memory}. Reaching that engine's efficiency class would
+require extending the twin toward a fully analog softmax and activation datapath.
+
+\subsection{Positioning against prior frameworks}
+\label{sec:contrib}
+Table~\ref{tab:contrib} places this work against the studies it adopts or extends.
+Most memristor-accelerator research was developed for CNN/MLP hardware, and the few
+transformer-oriented works each address a single facet, namely datapath
+redesign~\cite{xu2024recat,bettayeb2024}, write-noise
+mitigation~\cite{bhattacharjee2024clipformer}, retraining-free
+deployment~\cite{li2024efficient}, or a fabricated
+engine~\cite{zhan2025perovskite}. To our knowledge, Reliableformer is the first
+framework to address every column of the matrix for a transformer.
+
+\begin{table}[t!]
+\centering
+\caption{Contribution matrix. Arch.: datapath redesign; Anal.: device non-ideality
+analysis; Mitig.: mitigation; Bench.: circuit-level benchmarking; Twin: end-to-end
+digital twin. \fchk~= for a transformer; \pchk~= for CNN/multilayer perceptron (MLP) only.}
+\label{tab:contrib}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{0.36\linewidth}ccccc>{\raggedright\arraybackslash}p{0.115\linewidth}@{}}
+\toprule
+Work & Arch. & Anal. & Mitig. & Bench. & Twin & Target \\
+\midrule
+ISAAC~\cite{shafiee2016isaac} & \pchk & & & \pchk & & CNN \\
+PRIME~\cite{chi2016prime} & \pchk & & & \pchk & & CNN \\
+Yao~\emph{et~al.}~\cite{yao2020mcnn} & \pchk & \pchk & \pchk & & \pchk & CNN \\
+DNN$+$NeuroSim~\cite{chen2018neurosim,peng2019dnnneurosim} & & \pchk & & \pchk & \pchk & CNN\slash DNN \\
+Array-physics sim.~\cite{jiang2025fast} & & \pchk & \pchk & & \pchk & CNN\slash gen. \\
+IR-drop/fault/drift mitig.~\cite{ham2019compensating,chaudhuri2019xchangr,liu2020faulttolerance,lin2022drift,chen2020sparsify,xia2019saf} & & & \pchk & & & CNN \\
+Nonideality-aware training~\cite{joksas2022nonideality,joksas2025nonideality} & & \pchk & \pchk & & & MLP\slash CNN \\
+Light-CIM~\cite{zhao2024lightcim} & \pchk & & \pchk & \pchk & & CNN \\
+Bettayeb~\emph{et~al.}~\cite{bettayeb2024} & \fchk & & & \fchk & & Transf. \\
+ReCAT~\cite{xu2024recat} & \fchk & & & \fchk & & Transf. \\
+ClipFormer~\cite{bhattacharjee2024clipformer} & & \fchk & \fchk & & & Transf. \\
+Li~\emph{et~al.}~\cite{li2024efficient} & \fchk & & \fchk & & & Transf. \\
+Zhan~\emph{et~al.}~\cite{zhan2025perovskite} & \fchk & \fchk & \fchk & \pchk & & Transf. \\
+\addlinespace[3pt]
+\textbf{Reliableformer} & \fchk & \fchk & \fchk & \fchk & \fchk & \textbf{Transf.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%============================ 9. PRINCIPLES ============================
+
+\section{Hardware Design Principles}
+\label{sec:principles}
+\noindent\textbf{P1: Budget the ADC first.} ADC precision is both the dominant
+accuracy driver and the primary cost, at ${\approx}52\%$ of chip area at $5$~bits.
+Operate at the accuracy knee and reclaim cost through ADC virtualization, partial-sum
+quantization, or an analog softmax
+datapath~\cite{xu2024recat,kim2022extreme,zhan2025perovskite,zhao2024lightcim}, not
+by raising precision.
+
+\noindent\textbf{P2: Treat programming variation as the sharpest risk.} Variation
+collapses accuracy at zero hardware cost for $\sigma\!\gtrsim\!0.1$, and per-cell
+heterogeneity is worse than a uniform spread. Provision redundancy or
+nonideality-aware
+training~\cite{liu2020faulttolerance,joksas2025nonideality}, with a specific defense
+for the $K^{\mathsf T}/V$ matrices~\cite{bhattacharjee2024clipformer}.
+
+\noindent\textbf{P3: Compensate IR-drop, do not merely tolerate it.} Its mean
+attenuation is deterministic, so an affine calibration with sensitivity-aware
+placement recovers most of the loss
+cheaply~\cite{ham2019compensating,chaudhuri2019xchangr}.
+
+\noindent\textbf{P4: Exploit predictable drift.} Time-aware read scaling recovers the
+mean retention loss almost completely, deferring
+refresh~\cite{lin2022drift,esmanhotto2022multilevel}.
+
+\noindent\textbf{P5: Map zeros onto faults.} Aligning existing zero weights with
+stuck-ON cells and adding redundancy neutralizes most of the
+damage~\cite{chen2020sparsify,xia2019saf}.
+
+\noindent\textbf{P6: Co-optimize the conductance window.} A higher on/off ratio
+reduces IR-drop but saturates beyond ${\approx}10\times$; choose it jointly with
+tile size, line resistance, and the variation budget.
+
+\noindent\textbf{P7: Keep the analysis and mitigation paths separate.} An untouched
+analysis engine and a separate mitigated pipeline make every recovered point
+attributable and auditable~\cite{jiang2025fast}.
+
+%============================ LIMITATIONS ============================
+
+\section{Limitations and Future Work}
+\label{sec:future}
+No analog countermeasure is unbounded. Mitigation extends the useful variation range
+from $\gamma\!\approx\!0.5$ to $\gamma\!\approx\!0.8$, but beyond that, for
+SA1$\gtrsim4\%$, or below ${\approx}2$-bit precision, both pipelines collapse. Every
+layer is mapped uniformly, although Equation~\eqref{eq:scale-adc-acc} shows that layers
+differ in sensitivity per cost, so a per-layer analysis could keep the most sensitive
+ones digital. Validation at ImageNet and language-model
+scale~\cite{wolters2024memory} remains open. Time-aware scaling corrects only the
+mean drift, and a stochastic retention channel~\cite{maldonado2025drift,milano2025ou}
+is the next step, together with nonideality-aware
+training~\cite{joksas2025nonideality} stacked on the post-hoc pipeline. Finally,
+energy figures are macro-model estimates, and hardware-in-the-loop validation with an
+ADC-less softmax datapath~\cite{zhao2024lightcim,zhan2025perovskite} is the path to
+closing the residual energy gap.
+
+%============================ 11. CONCLUSION ============================
+
+\section{Conclusion}
+\label{sec:conclusion}
+We presented \textbf{Reliableformer}, a device-aware framework that develops a
+memristor transformer accelerator in simulation as a physically-consistent digital
+twin. A six-block, multi-head ViT is mapped onto the cascaded crossbar attention
+datapath on DNN$+$NeuroSim V2.1, with $98.7\%$ of its multiply--accumulate work
+in-memory and the entire datapath quantized to $8$ bits. A Tier-1 sweep localizes
+the accuracy and cost drivers, an exact IR-drop solve and an Arrhenius retention
+model ground the study in device physics, and a separate mitigated pipeline recovers
+accuracy across IR-drop, variation, retention, and stuck-at faults at a quantified
+cost. Because retention and the on/off ratio are fixed by the synaptic material and
+the dominant non-ideality shifts with the operating scenario, an engineer can use the
+twin to calibrate these parameters and select suitable countermeasures. The seven
+resulting design principles transfer to memristor accelerators for other
+architectures.
+
+
+%============================ BACK MATTER ============================
+
+\bmsubsection*{Acknowledgments}
+Ankush Kumar acknowledges the financial support provided by the Indian Institute of
+Technology Roorkee through the Faculty Initiation Grant (FIG-101062).
+
+\bmsubsection*{Conflict of Interest}
+No potential conflict of interest relevant to this article was reported.
+
+% The ToC entry is the last item of the article (after the biographies). It is a double-column float
+% anchored at the bottom of the last page, so it is declared here to let it land on that page.
+\begin{figure*}[b]
+\addtocounter{figure}{-1}
+\noindent\textbf{Table of Contents}\par\smallskip
+\noindent\begin{minipage}[c]{110mm}
+\includegraphics[width=110mm,height=20mm]{toc_graphic.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{\dimexpr\textwidth-110mm-1em\relax}
+\footnotesize Running transformer artificial intelligence at scale demands enormous energy, and memristor crossbars can compute inside memory but suffer from physical imperfections that erode accuracy. Reliableformer, a physically consistent digital twin, models these imperfections from device to computation, quantifies their costs, and restores accuracy through circuit- and software-level mitigation, yielding seven design principles for reliable, energy-efficient AI hardware before fabrication.
+\end{minipage}
+\end{figure*}
+
+
+\bibliography{manuscript_refs_ais}
+
+%============================ AUTHOR BIOGRAPHIES ============================
+
+\Needspace*{48mm}
+\begin{biography}{\includegraphics[width=2.3cm,height=2.9cm,trim=14 14 14 14,clip,keepaspectratio]{bio_rupanjan_bhattacharyya.png}}{\author{Rupanjan Bhattacharyya}
+is a B.Tech. student in Electrical Engineering at the Indian Institute of Engineering
+Science and Technology, Shibpur, Howrah, India. His research interests include
+in-memory and neuromorphic computing, particularly device-aware digital twins of
+memristor-crossbar transformer accelerators and the mitigation of device non-idealities
+for energy-efficient inference at the edge, along with studying the application of
+memristive and other nanoscale devices for dense, non-volatile storage.}
+\end{biography}
+
+\Needspace*{66mm}
+\begin{biography}{\includegraphics[width=2.3cm,height=2.9cm,clip,keepaspectratio]{bio_ankush_kumar.jpg}}{\author{Ankush Kumar}
+is an Assistant Professor at the Centre for Nanotechnology, Indian Institute of
+Technology Roorkee, India, where he leads the Nano-Intelligence Lab. His research lies
+at the interface of neuromorphic computing, nanoelectronics, and intelligent
+nanosystems, focusing on the development of energy-efficient computing frameworks
+inspired by biological intelligence. His work encompasses memristive nanowire networks,
+memristor-crossbar accelerators, spiking neural architectures, and adaptive learning
+dynamics, aimed at enabling in-memory and hardware-efficient implementations of
+next-generation artificial intelligence, including device-aware digital twins of
+transformer hardware. He has extensive postdoctoral research experience at SUTD
+(Singapore), the Institute of Electronics, Microelectronics and Nanotechnology
+(France), CeNS Bangalore (India), and the University of Pittsburgh (USA).}
+\end{biography}
+
+\end{document}

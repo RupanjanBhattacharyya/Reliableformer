@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Training and evaluation protocol.}
+\label{tab:train}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Item & Setting\\
+\midrule
+Model & ViT, patch $4$, $64$ tokens, $d_{\mathrm{model}}=192$, $6$ blocks, $6$ heads, $d_{\mathrm{ff}}=384$, pre-LN, learned position embedding, mean pooling; $1.8$\,M weights\\
+Data & CIFAR-10, $50{,}000$ training and $10{,}000$ test images, normalized to $[-1,1]$\\
+Augmentation & Random crop (pad $4$), horizontal flip, RandAugment ($2$ operations, magnitude $9$), random erasing ($p=0.25$), mixup ($\alpha=0.8$), CutMix ($\alpha=1$), label smoothing $0.1$\\
+Regularization & Dropout $0.1$, stochastic depth $0.1$, gradient clipping $1.0$\\
+Optimizer & AdamW, learning rate $5\times10^{-4}$, weight decay $0.05$, batch $128$\\
+Schedule & $10$-epoch warm-up, cosine decay, $200$ epochs\\
+Quantization & $8$-bit weights (Equation~\eqref{eq:scaleaware}), activations, gradients, errors (Equation~\eqref{eq:errquant}); $8$-bit ADC in the forward pass\\
+Seeds & $117$ (reference), $118$, $119$\\
+Software accuracy & \res{train.acc}\\
+Evaluation & All $10{,}000$ test images; batches of $100$; $5$ chip seeds for stochastic points\\
+\bottomrule
+\end{tabular}
+\end{table}

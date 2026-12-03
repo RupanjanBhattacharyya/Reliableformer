@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Macro-model layers of the ViT. Rows 2--9 repeat for each of the $L=6$
+blocks, giving $1+6\times8+1=50$ layers. Vectors: input vectors per image.}
+\label{tab:layers}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+\# & Layer & In$\rightarrow$Out & Vectors & Crossbar role\\
+\midrule
+1 & Patch embedding & $48\rightarrow192$ & 64 & static (stem)\\
+\addlinespace[3pt]
+2 & $Q$ projection & $192\rightarrow192$ & 64 & XB-A ($W_q$)\\
+3 & $K$ projection & $192\rightarrow192$ & 64 & XB-T ($W_k$)\\
+4 & $V$ projection & $192\rightarrow192$ & 64 & XB-T ($W_v$)\\
+5 & $Q\!\cdot\!K^{\mathsf T}$ & $32\rightarrow64$ & 384 & XB-B ($K^{\mathsf T}$)\\
+6 & $A\!\cdot\!V$ & $64\rightarrow32$ & 384 & XB-B ($V$)\\
+7 & Output projection & $192\rightarrow192$ & 64 & XB-A ($W_o$)\\
+8 & FFN layer 1 & $192\rightarrow384$ & 64 & static\\
+9 & FFN layer 2 & $384\rightarrow192$ & 64 & static\\
+\addlinespace[3pt]
+50 & Classifier & $192\rightarrow10$ & 1 & static (head)\\
+\bottomrule
+\end{tabular}
+\end{table}

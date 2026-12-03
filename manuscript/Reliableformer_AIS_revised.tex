@@ -1,0 +1,208 @@
+\documentclass[ASNA,twocolumn]{USG}
+\usepackage{anyfontsize}
+\usepackage{colortbl}   % table colours (template)
+\usepackage{xcolor}     % colour definitions (template)
+\usepackage{steinmetz}
+\usepackage{needspace}
+\usepackage{placeins}   % \FloatBarrier, used to keep floats near their sections
+\usepackage{longtable}
+\usepackage{url}
+\graphicspath{{./}{./images/}}
+
+% ---- float packing so that figure-heavy pages are fully used ----
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{3}
+\setlength{\floatsep}{20pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{20pt plus 2pt minus 2pt}
+\setlength{\intextsep}{20pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{20pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{20pt plus 2pt minus 2pt}
+
+% ---- the class ends with a shipout hook meant for one-page documents; with current LaTeX kernels it fires after
+% ---- page 1 and its \newgeometry forces a \clearpage (float-only page 2), so it is removed
+\makeatletter
+\RemoveFromHook{shipout/after}[USG]
+\makeatother
+
+% ---- the class hard-codes four affiliations when it prints the '|' separators; this manuscript has two ----
+\makeatletter
+\renewcommand{\@@address}[2][]{\def\temp{#1}%
+\g@addto@macro\jmkaddress{\hsize=\textwidth%
+\def\baselinestretch{1}%
+\stepcounter{affn}%
+\xdef\@currentlabel{\theaffn}%
+\jmkLabel{#1}%
+\addressfont\ifx#1\empty\else\@hangfrom{\textsuperscript{\smash{\theaffn}}}%
+\fi%
+#2\hphantom{1}\setcounter{lastauthor}{2}%
+\ifnum\theaffn=\value{lastauthor}\else\hskip-3\@p@t\authorsep\fi%
+}}%
+\makeatother
+
+% ---- the class's biography box ends with a fixed 40 pt of empty space; the same box with a 4 pt tail ----
+\makeatletter
+\renewenvironment{biography}[2]{\vskip6\@p@t
+\begin{breakbox}
+\def\author##1{\textbf{##1}}%
+\def\@authorfig{{#1}}%
+\setbox\@authorfigbox=\hbox{#1}%
+\@authorfigboxdim=\wd\@authorfigbox%
+\advance\@authorfigboxdim by 10\@p@t
+\if@dblspace\else\wraplines=7\fi%
+\noindent{%
+\ifx\@authorfig\@empty\else\unskip%
+\begin{wrapfigure}[\wraplines]{l}[0\@p@t]{\@authorfigboxdim}%
+\vskip-25\@p@t\vskip\biofigadjskip%
+\@authorfig%
+\end{wrapfigure}%
+\fi%
+#2%
+\par%
+}\vspace*{4\@p@t}\end{breakbox}}{\par\addvspace{6\@p@t plus3.375\@p@t minus1.6875\@p@t}}
+\makeatother
+
+\articletype{RESEARCH ARTICLE}%
+\received{XX Month Year}
+\revised{XX Month Year}
+\accepted{XX Month Year}
+\journal{Advanced Intelligent Systems}
+\volume{0}
+\copyyear{2026}
+\startpage{1}
+\articledoi{10.1002/aisy.XXXXXXXX}
+
+% ---- manuscript macros (unchanged from the IEEE version) ----
+\newcommand{\Rline}{R_{\mathrm{line}}}
+\newcommand{\Roff}{R_{\mathrm{off}}}
+\newcommand{\Ron}{R_{\mathrm{on}}}
+\newcommand{\Gmin}{G_{\mathrm{min}}}
+\newcommand{\Gmax}{G_{\mathrm{max}}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\fchk}{\checkmark}
+\newcommand{\pchk}{\textcolor{gray}{(\checkmark)}}
+\newcommand{\rh}[1]{\rotatebox{90}{\footnotesize #1\,}}
+% numeric results generated from the data by scripts/make_outputs.py
+\input{generated/numbers}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textcolor{red}{\textbf{??}}\fi}
+
+\begin{document}
+\title{Reliableformer: A Device-to-System Simulation Framework for Reliable Memristor-Crossbar Transformer Accelerators}
+\author[1,2]{Rupanjan Bhattacharyya}
+\author[2]{Ankush Kumar}[][\textsuperscript{*}]
+
+\authormark{BHATTACHARYYA \textsc{and} KUMAR}
+\titlemark{RELIABLEFORMER: DEVICE-TO-SYSTEM SIMULATION OF MEMRISTOR-CROSSBAR TRANSFORMER ACCELERATORS}
+
+\address[1]{\orgdiv{R. Bhattacharyya, Department of Electrical Engineering, }\orgname{Indian Institute of Engineering Science and Technology, }\orgaddress{\city{Shibpur, Howrah 711103, }\state{West Bengal, }\country{India}}}
+
+\address[2]{\orgdiv{R. Bhattacharyya and A. Kumar, Nano-Intelligence Lab, Centre for Nanotechnology, }\orgname{Indian Institute of Technology Roorkee, }\orgaddress{\city{Roorkee 247667, }\state{Uttarakhand, }\country{India}}}
+
+\corres{*Ankush Kumar (\email{ankush.kumar@nt.iitr.ac.in})}
+
+\fundingInfo{Indian Institute of Technology Roorkee, Grant/Award Number: FIG-101062 (Faculty Initiation Grant).}
+
+\keywords{analog in-memory computing | device non-idealities | memristor crossbars | reliability analysis | transformer accelerators | Vision Transformer}
+
+\abstract[ABSTRACT]{\input{abstract}}
+
+\copyright{Copyright Statement
+\\[5pt]
+  \textcopyright\ 2026 The Authors}
+
+\maketitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_framework.pdf}
+\caption{\textbf{Reliableformer workflow.} (a)~The trained 8-bit ViT and the device
+and circuit parameters feed (b)~the token-aware DNN$+$NeuroSim macro-model for area,
+latency, and energy per image, (c)~the write model of the attention buffers, and
+(d)~the array-physics engine for accuracy under device non-idealities. (e)~The
+separate mitigated pipeline reuses the physics of (d) with toggleable countermeasures.
+(f)~Outputs with their statistics. All results are simulations; no hardware is
+fabricated in this work.}
+\label{fig:framework}
+\end{figure*}
+
+\input{sec_intro}
+\input{sec_foundations}
+\input{sec_methods}
+\input{sec_results}
+\input{sec_discussion}
+
+%============================ BACK MATTER ============================
+
+\bmsubsection*{Supporting Information}
+Supporting Information is available from the Wiley Online Library or from the author.
+It contains the complete simulator settings (Table~S1), the circuit macro-model
+schematics (Figure~S1), the validation of the array-physics engine (Section~S3), the
+per-layer cost breakdown (Table~S2), the buffer write cost and lifetime
+(Tables~S3 and S4), the corrections made in this revision (Section~S6), every
+array-physics result with its confidence intervals (Table~S5), and the step-by-step
+reproduction guide.
+
+\bmsubsection*{Data Availability Statement}
+The code, parameter files, random seeds, trained checkpoint, processed results, and
+the scripts that regenerate every figure and table are openly available at
+\res{repo.url} and are archived in the Supporting Information.
+
+\bmsubsection*{Acknowledgments}
+Ankush Kumar acknowledges the financial support provided by the Indian Institute of
+Technology Roorkee through the Faculty Initiation Grant (FIG-101062).
+
+\bmsubsection*{Conflict of Interest}
+No potential conflict of interest relevant to this article was reported.
+
+% Table of Contents entry (text and graphic), declared before the references so that the
+% double-column float lands at the bottom of a late page.
+\begin{figure*}[b]
+\addtocounter{figure}{-1}
+\noindent\textbf{Table of Contents}\par\smallskip
+\noindent\begin{minipage}[c]{110mm}
+\includegraphics[width=110mm,height=20mm]{toc_graphic.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{\dimexpr\textwidth-110mm-1em\relax}
+\footnotesize Transformer models are costly to run, and memristor crossbars can compute inside memory but suffer from device imperfections. Reliableformer, a device-to-system simulation framework, maps a complete Vision Transformer onto memristor hardware, estimates its energy per image, measures how device imperfections erode accuracy, and quantifies which circuit- and software-level countermeasures restore it and at what cost.
+\end{minipage}
+\end{figure*}
+
+
+
+\bibliography{refs_revised}
+
+%============================ AUTHOR BIOGRAPHIES ============================
+
+\Needspace*{48mm}
+\begin{biography}{\includegraphics[width=2.3cm,height=2.9cm,trim=14 14 14 14,clip,keepaspectratio]{bio_rupanjan_bhattacharyya.png}}{\author{Rupanjan Bhattacharyya}
+is a B.Tech. student in Electrical Engineering at the Indian Institute of Engineering
+Science and Technology, Shibpur, Howrah, India. His research interests include
+in-memory and neuromorphic computing, particularly device-aware simulation of
+memristor-crossbar transformer accelerators and the mitigation of device non-idealities
+for energy-efficient inference at the edge, along with studying the application of
+memristive and other nanoscale devices for dense, non-volatile storage.}
+\end{biography}
+
+\Needspace*{66mm}
+\begin{biography}{\includegraphics[width=2.3cm,height=2.9cm,clip,keepaspectratio]{bio_ankush_kumar.jpg}}{\author{Ankush Kumar}
+is an Assistant Professor at the Centre for Nanotechnology, Indian Institute of
+Technology Roorkee, India, where he leads the Nano-Intelligence Lab. His research lies
+at the interface of neuromorphic computing, nanoelectronics, and intelligent
+nanosystems, focusing on the development of energy-efficient computing frameworks
+inspired by biological intelligence. His work encompasses memristive nanowire networks,
+memristor-crossbar accelerators, spiking neural architectures, and adaptive learning
+dynamics, aimed at enabling in-memory and hardware-efficient implementations of
+next-generation artificial intelligence, including device-aware simulation of
+transformer hardware. He has extensive postdoctoral research experience at SUTD
+(Singapore), the Institute of Electronics, Microelectronics and Nanotechnology
+(France), CeNS Bangalore (India), and the University of Pittsburgh (USA).}
+\end{biography}
+
+\end{document}

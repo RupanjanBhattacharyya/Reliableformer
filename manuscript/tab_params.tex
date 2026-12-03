@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{Device, circuit, and simulation parameters. MM, circuit macro-model
+(DNN$+$NeuroSim); AP, array-physics engine. Status: M, measured value from the cited
+device literature; R, value of the cited simulator or architecture; A, assumed and
+swept over the stated range.}
+\label{tab:params}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.46\textwidth}p{0.06\textwidth}p{0.21\textwidth}@{}}
+\toprule
+Parameter & Value (swept range) & Status & Source\\
+\midrule
+Cell, technology & 1T1R bipolar filamentary ReRAM, TaOx/HfOx stack, linear $I$--$V$ & M & \cite{yao2020mcnn,hua2026pdneuram}\\
+Access transistor & NMOS, 32~nm low standby power, gate $1.1$~V, on-resistance $15\,\mathrm{k}\Omega$ (MM) & R & \cite{peng2019dnnneurosim}\\
+Crossbar size & $64\times64$ ($32$, $128$) & R, A & \cite{xu2024recat}\\
+Conductance window & MM: $1$--$10\,\mu$S ($R_{\mathrm{on}}=100\,\mathrm{k}\Omega$); AP: $20$--$100\,\mu$S; sensitivity $1$--$10$, $2$--$20$, $20$--$100\,\mu$S & R, M & \cite{jiang2025fast,yao2020mcnn}\\
+On/off ratio & $10$ ($2$--$100$) & A & \cite{bettayeb2024}\\
+Cell precision & $2$ bit, $4$ levels per cell (MM; $1$ bit swept); $2^{8}$ levels per differential pair (AP); up to $64$ levels reported with write-verify & M, A & \cite{mercedgrafals2016,yao2020mcnn}\\
+Weight, activation precision & $8$ bit, four $2$-bit slices per weight; $8$-bit activations & A & \cite{xu2024recat}\\
+ADC, DAC precision & ADC $5$ bit nominal ($2$--$8$), $8$ bit deployed; $8$-bit inputs applied bit-serially (MM); $8$-bit voltage levels (AP) & A & \cite{xu2024recat,jiang2025fast}\\
+Sensing & Current-mode multi-level sense amplifier, $8$ columns per ADC, $16$ shared ADCs per APU & R & \cite{peng2019dnnneurosim,xu2024recat}\\
+Read & $0.3$~V, $7.2$~ns pulse (MM); $V_{\mathrm{ref}}=0.3$~V (AP) & R & \cite{jiang2025fast}\\
+Programming & $1.0$~V, $7.2$~ns pulses, at most $3$ pulses per $2$-bit level (MM write model); buffer row write $25$~ns per $2$-bit slice ($4\times25$~ns per 8-bit vector) & A, R & \cite{chou2019cascade,xu2024recat}\\
+Wire resistance & MM: Cu, $40$~nm width, aspect ratio $1.9$, $13.3\,\Omega\,\mu\mathrm{m}^{-1}$, ${\approx}1.7\,\Omega$ per cell pitch; AP: $R_{\mathrm{line}}=1\,\Omega$ per segment ($0.1$--$8$) & R, A & \cite{peng2019dnnneurosim,jiang2025fast}\\
+Parasitic capacitance & MM: wire and junction capacitances of the 32~nm interconnect model; AP: not modeled (DC resistive network) & R & \cite{peng2019dnnneurosim}\\
+Temperature & $300$~K (MM); retention at $300$, $330$, $358$, $398$~K (AP) & A & \\
+Retention law & Equation~\eqref{eq:ret}; $E_a=1.2$~eV ($1.0$--$1.55$; measured $1.09$ and $1.55$~eV), $\tau_0=10^{-12}$~s, $\beta=0.5$ ($0.3$--$0.7$), $\sigma_{E_a}=0$ ($0.03$--$0.10$~eV) & M, A & \cite{perez2019retention,jiang2016tachannel,maldonado2025drift}\\
+Variation model & Additive Gaussian, $\sigma=\gamma\Gmin$, $\gamma$ uniform ($0$--$0.8$) or per cell uniform in $[0,2\bar\gamma]$; frozen per chip (static arrays), redrawn per write (buffers); write-verify bounds deviations to a few percent of full scale & A, M & \cite{jiang2025fast,milo2021programverify}\\
+Stuck-at faults & Independent per cell, SA0 $\rightarrow\Gmin$, SA1 $\rightarrow\Gmax$, $0.5$--$9\%$; measured $1.75\%$ SA0 and $9.04\%$ SA1 & A, M & \cite{chen2015rramdefect}\\
+Endurance & $10^{6}$--$10^{12}$ cycles; $10^{10}$ HfO$_2$, $10^{12}$ TaOx & M & \cite{chen2012hfoendurance,lee2011taox}\\
+Periphery & 32~nm, $V_{DD}=0.9$~V, $1.25$~GHz, register-file buffers, H-tree interconnect, HBM2 off-chip memory, ReLU activation unit as element-wise stand-in (MM) & R & \cite{peng2019dnnneurosim}\\
+Digital non-linear units & Softmax, LayerNorm, GELU, residual: 16-bit fixed point, $45$~nm energies scaled to $32$~nm & A & \cite{horowitz2014energy}\\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,88 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\definecolor{cstat}{HTML}{1F5A96}   % static analog crossbar
+\definecolor{cdyn}{HTML}{B5402B}    % dynamic analog crossbar
+\definecolor{cmix}{HTML}{C98A00}    % mixed-signal interface
+\definecolor{cdig}{HTML}{2E7D32}    % digital CMOS
+\definecolor{cide}{HTML}{6B6B6B}    % assumed ideal
+\tikzset{
+  op/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=8.6mm,
+             text width=23mm, inner sep=2pt, line width=0.7pt},
+  st/.style={op, draw=cstat, fill=cstat!10},
+  dy/.style={op, draw=cdyn, fill=cdyn!10},
+  mx/.style={op, draw=cmix, fill=cmix!12},
+  dg/.style={op, draw=cdig, fill=cdig!10},
+  ide/.style={op, draw=cide, dashed, fill=cide!6},
+  ar/.style={-{Stealth[length=2.2mm]}, line width=0.6pt},
+  lab/.style={font=\scriptsize, text=black!80, align=center},
+  grp/.style={draw=black!35, rounded corners=4pt, inner sep=4pt, line width=0.5pt},
+}
+\begin{document}
+\begin{tikzpicture}
+\def\cA{0} \def\cB{3.15} \def\cC{6.3} \def\cD{9.45} \def\cE{12.6}
+% ---------------- stem
+\node[dg] (img) at (-3.6,0) {Patch extraction\\[-1pt]{\scriptsize $32{\times}32{\times}3\rightarrow64{\times}48$}};
+\node[st] (pe)  at (-3.6,-1.15) {Patch embedding\\[-1pt]{\scriptsize $48{\to}192$, 3 tiles}};
+\node[dg] (pos) at (-3.6,-2.3) {LayerNorm, add\\[-1pt]{\scriptsize position embedding}};
+\node[lab, above=1.5mm of img] {\textbf{Stem} (layer 1)};
+\draw[ar] (img) -- (pe); \draw[ar] (pe) -- (pos);
+% ---------------- attention lane
+\node[dg] (ln1) at (\cA,0)     {LayerNorm 1\\[-1pt]{\scriptsize $64{\times}192$ tokens}};
+\node[st] (q)   at (\cB,0)     {$W_q$ on XB-A\\[-1pt]{\scriptsize $192{\to}192$, 9 tiles}};
+\node[st] (k)   at (\cB,-1.15) {$W_k$ on XB-T\\[-1pt]{\scriptsize $192{\to}192$, 9 tiles}};
+\node[st] (v)   at (\cB,-2.3)  {$W_v$ on XB-T\\[-1pt]{\scriptsize $192{\to}192$, 9 tiles}};
+\node[dy] (qk)  at (\cC,0)     {$Q\!\cdot\!K^{\mathsf T}$ on XB-B\\[-1pt]{\scriptsize $32{\times}64$ per head}};
+\node[mx] (tia) at (\cC,-1.15) {TIA write, no ADC\\[-1pt]{\scriptsize $K^{\mathsf T}$, $V$ per input}};
+\node[dg] (sm)  at (\cD,0)     {Scale, softmax\\[-1pt]{\scriptsize 8-bit LUT}};
+\node[dy] (av)  at (\cD,-2.3)  {$A\!\cdot\!V$ on XB-B\\[-1pt]{\scriptsize $64{\times}32$ per head}};
+\node[st] (wo)  at (\cE,-2.3)  {$W_o$ on XB-A\\[-1pt]{\scriptsize $192{\to}192$, 9 tiles}};
+\node[dg] (r1)  at (\cE,-1.15) {Residual add\\[-1pt]{\scriptsize element-wise}};
+\draw[ar] (pos.east) -- ++(1.0,0) |- (ln1.west);
+\draw[ar] (ln1) -- (q);
+\draw[ar] ($(ln1.east)+(0.35,0)$) |- (k.west);
+\draw[ar] ($(ln1.east)+(0.35,0)$) |- (v.west);
+\draw[ar] (q) -- node[lab,above]{$Q$} (qk);
+\draw[ar] (k) -- node[lab,above]{$K$} (tia);
+\draw[ar] (v.east) -- ++(0.5,0) |- (tia.west);
+\draw[ar] (tia) -- node[lab,right]{$K^{\mathsf T}$} (qk);
+\draw[ar] (tia.south) |- node[lab,pos=0.75,above]{$V$} (av.west);
+\draw[ar] (qk) -- node[lab,above]{ADC} (sm);
+\draw[ar] (sm) -- node[lab,right]{$A$} (av);
+\draw[ar] (av) -- node[lab,above]{ADC} (wo);
+\draw[ar] (wo) -- (r1);
+% ---------------- FFN lane
+\node[dg] (ln2) at (\cA,-3.75) {LayerNorm 2};
+\node[st] (f1)  at (\cB,-3.75) {FFN 1 on XB-A\\[-1pt]{\scriptsize $192{\to}384$, 18 tiles}};
+\node[dg] (ge)  at (\cC,-3.75) {GELU\\[-1pt]{\scriptsize element-wise}};
+\node[st] (f2)  at (\cD,-3.75) {FFN 2 on XB-A\\[-1pt]{\scriptsize $384{\to}192$, 18 tiles}};
+\node[dg] (r2)  at (\cE,-3.75) {Residual add\\[-1pt]{\scriptsize element-wise}};
+\draw[ar] (r1.east) -- ++(0.3,0) |- ($(r1.east)+(0.3,-1.95)$) -| (ln2.north);
+\draw[ar] (ln2) -- (f1); \draw[ar] (f1) -- (ge); \draw[ar] (ge) -- (f2); \draw[ar] (f2) -- (r2);
+\begin{scope}[on background layer]
+\node[grp, fit=(ln1)(q)(v)(qk)(sm)(av)(wo)(r1)(ln2)(r2)] (blk) {};
+\end{scope}
+\node[lab, above=0.5mm of blk.north] {\textbf{Encoder block}, repeated 6 times (layers 2--49 of the macro-model): 6 heads, $d_k{=}32$, $n{=}64$ tokens};
+% ---------------- head
+\node[dg] (lno)  at (16.1,0)     {LayerNorm\\[-1pt]{\scriptsize output}};
+\node[dg] (pool) at (16.1,-1.15) {Mean pooling\\[-1pt]{\scriptsize $64$ tokens $\to1$}};
+\node[st] (cls)  at (16.1,-2.3)  {Classifier\\[-1pt]{\scriptsize $192{\to}10$, 3 tiles}};
+\node[lab, above=1.5mm of lno] {\textbf{Head} (layer 50)};
+\draw[ar] (lno) -- (pool); \draw[ar] (pool) -- (cls);
+\draw[ar] (r2.east) -- ++(0.55,0) |- (lno.west);
+\node[lab, anchor=west] at ($(r2.east)+(0.6,0.35)$) {after block 6};
+% ---------------- shared converters and idealized functions
+\node[mx, text width=60mm] (adc) at (2.0,-5.35) {DAC: 8-bit inputs as bit-serial pulses; ADC: 16 shared 8-bit converters per processing unit, 8 columns per converter (macro-model)};
+\node[ide, text width=62mm] (ide) at (9.6,-5.35) {Assumed ideal in the simulation: control logic, buffer and interconnect timing outside NeuroSim, calibration bookkeeping, fault-map storage};
+% ---------------- legend
+\matrix[anchor=north west, column sep=1.6mm, row sep=0.6mm, nodes={font=\scriptsize, anchor=west}] (leg) at (-4.95,-6.05) {
+ \node[draw=cstat, fill=cstat!10, minimum width=5mm, minimum height=3mm]{}; & \node{Analog crossbar, static weights, programmed once}; &
+ \node[draw=cdyn, fill=cdyn!10, minimum width=5mm, minimum height=3mm]{}; & \node{Analog crossbar, rewritten for every input}; &
+ \node[draw=cmix, fill=cmix!12, minimum width=5mm, minimum height=3mm]{}; & \node{Mixed-signal interface}; &
+ \node[draw=cdig, fill=cdig!10, minimum width=5mm, minimum height=3mm]{}; & \node{Digital CMOS}; \\
+};
+\end{tikzpicture}
+\end{document}

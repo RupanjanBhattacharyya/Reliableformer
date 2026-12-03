@@ -1,0 +1,424 @@
+\begin{thebibliography}{55}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[\protect\citeauthoryear{Vaswani, Shazeer, Parmar, et~al.}{Vaswani
+  et~al.}{}]{vaswani2017}
+A.~Vaswani, N.~Shazeer, N.~Parmar, et~al. 2017.
+\newblock ``Attention is all you need.''   In {\it Advances in Neural
+  Information Processing Systems (NeurIPS)},   5998--6008.
+
+\bibitem[\protect\citeauthoryear{Bettayeb, Halawani, Khan, Saleh, and
+  Mohammad}{Bettayeb et~al.}{}]{bettayeb2024}
+M.~Bettayeb, Y.~Halawani, M.~U. Khan, H.~Saleh, and B.~Mohammad.
+\newblock
+\newblock ``Efficient memristor accelerator for transformer self-attention
+  functionality.''  {\it Scientific Reports\/}14 (2024): 24173.
+
+\bibitem[\protect\citeauthoryear{Xu, Liu, Peng, Duan, Liao, and Jin}{Xu
+  et~al.}{}]{xu2024recat}
+J.~Xu, H.~Liu, X.~Peng, Z.~Duan, X.~Liao, and H.~Jin.
+\newblock
+\newblock ``A cascaded {ReRAM}-based crossbar architecture for transformer
+  neural network acceleration.''  {\it ACM Transactions on Design Automation of
+  Electronic Systems\/}~30, no. 1 (2024): 10.
+
+\bibitem[\protect\citeauthoryear{Huang, Ando, Sebastian, Chang, Yang, and
+  Xia}{Huang et~al.}{}]{huang2024memristor}
+Y.~Huang, T.~Ando, A.~Sebastian, M.-F. Chang, J.~J. Yang, and Q.~Xia.
+\newblock
+\newblock ``Memristor-based hardware accelerators for artificial
+  intelligence.''  {\it Nature Reviews Electrical Engineering\/}~1, no. 5
+  (2024): 286--299.
+
+\bibitem[\protect\citeauthoryear{Sun, Tong, Shen, et~al.}{Sun
+  et~al.}{}]{sun2026datainsitu}
+Y.~Sun, P.~Tong, J.~Shen, et~al.
+\newblock
+\newblock ``Data-in-situ computing with one-pixel-multiple-memristor
+  architecture for neuromorphic sequential vision.''  {\it Nature
+  Communications\/}17 (2026): 4244.
+
+\bibitem[\protect\citeauthoryear{Du, Polian, Bengel, et~al.}{Du
+  et~al.}{}]{du2025mixedmode}
+N.~Du, I.~Polian, C.~Bengel, et~al.
+\newblock
+\newblock ``Mixed-mode in-memory computing: towards high-performance logic
+  processing in a memristive crossbar array.''  {\it Communications
+  Engineering\/}4 (2025): 163.
+
+\bibitem[\protect\citeauthoryear{Chiappalone and Levi}{Chiappalone and
+  Levi}{}]{chiappalone2026twins}
+M.~Chiappalone and T.~Levi.
+\newblock
+\newblock ``Advancing neuroengineering with neuromorphic twins.''  {\it Nature
+  Communications\/}17 (2026): 1938.
+
+\bibitem[\protect\citeauthoryear{Yang, Yan, Li, and Chen}{Yang
+  et~al.}{}]{wang2021retransformer}
+X.~Yang, B.~Yan, H.~Li, and Y.~Chen. 2020.
+\newblock ``{ReTransformer}: {ReRAM}-based processing-in-memory architecture
+  for transformer acceleration.''   In {\it IEEE/ACM International Conference
+  on Computer-Aided Design (ICCAD)},   1--9.
+
+\bibitem[\protect\citeauthoryear{Kang, Shin, and Kim}{Kang
+  et~al.}{}]{zhou2022rebert}
+M.~Kang, H.~Shin, and L.-S. Kim.
+\newblock
+\newblock ``A Framework for Accelerating Transformer-Based Language Model on
+  {ReRAM}-Based Architecture.''  {\it IEEE Transactions on Computer-Aided
+  Design of Integrated Circuits and Systems\/}~41, no. 9 (2022): 3026--3039.
+
+\bibitem[\protect\citeauthoryear{Sridharan, Stevens, Roy, and
+  Raghunathan}{Sridharan et~al.}{}]{sridharan2023xformer}
+S.~Sridharan, J.~R. Stevens, K.~Roy, and A.~Raghunathan.
+\newblock
+\newblock ``{X-Former}: In-Memory Acceleration of Transformers.''  {\it IEEE
+  Transactions on Very Large Scale Integration (VLSI) Systems\/}~31, no. 8
+  (2023): 1223--1233.
+
+\bibitem[\protect\citeauthoryear{Tu, Wu, Wang, et~al.}{Tu
+  et~al.}{}]{tu2023trancim}
+F.~Tu, Z.~Wu, Y.~Wang, et~al.
+\newblock
+\newblock ``{TranCIM}: Full-Digital Bitline-Transpose {CIM}-based Sparse
+  Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes.''  {\it
+  IEEE Journal of Solid-State Circuits\/}~58, no. 6 (2023): 1798--1809.
+
+\bibitem[\protect\citeauthoryear{Leroux, Manea, Sudarshan, et~al.}{Leroux
+  et~al.}{}]{leroux2025gaincell}
+N.~Leroux, P.-P. Manea, C.~Sudarshan, et~al.
+\newblock
+\newblock ``Analog in-memory computing attention mechanism for fast and
+  energy-efficient large language models.''  {\it Nature Computational
+  Science\/}5 (2025): 813--824.
+
+\bibitem[\protect\citeauthoryear{Spoon, Tsai, Chen, et~al.}{Spoon
+  et~al.}{}]{spoon2021transformer}
+K.~Spoon, H.~Tsai, A.~Chen, et~al.
+\newblock
+\newblock ``Toward Software-Equivalent Accuracy on Transformer-Based Deep
+  Neural Networks With Analog Memory Devices.''  {\it Frontiers in
+  Computational Neuroscience\/}15 (2021): 675741.
+
+\bibitem[\protect\citeauthoryear{Li, Lammie, Le~Gallo, and Rajendran}{Li
+  et~al.}{}]{li2024efficient}
+C.~Li, C.~Lammie, M.~Le~Gallo, and B.~Rajendran. 2024.
+\newblock ``Efficient Deployment of Transformer Models in Analog In-Memory
+  Computing Hardware.''   , arXiv:2411.17367.
+
+\bibitem[\protect\citeauthoryear{Shafiee, Nag, Muralimanohar, et~al.}{Shafiee
+  et~al.}{}]{shafiee2016isaac}
+A.~Shafiee, A.~Nag, N.~Muralimanohar, et~al. 2016.
+\newblock ``{ISAAC}: A convolutional neural network accelerator with in-situ
+  analog arithmetic in crossbars.''   In {\it ACM/IEEE International Symposium
+  on Computer Architecture (ISCA)},   14--26.
+
+\bibitem[\protect\citeauthoryear{Chi, Li, Xu, et~al.}{Chi
+  et~al.}{}]{chi2016prime}
+P.~Chi, S.~Li, C.~Xu, et~al. 2016.
+\newblock ``{PRIME}: A novel processing-in-memory architecture for neural
+  network computation in {ReRAM}-based main memory.''   In {\it ACM/IEEE
+  International Symposium on Computer Architecture (ISCA)},   27--39.
+
+\bibitem[\protect\citeauthoryear{Yao, Wu, Gao, et~al.}{Yao
+  et~al.}{}]{yao2020mcnn}
+P.~Yao, H.~Wu, B.~Gao, et~al.
+\newblock
+\newblock ``Fully hardware-implemented memristor convolutional neural
+  network.''  {\it Nature\/}577 (2020): 641--646.
+
+\bibitem[\protect\citeauthoryear{Zhao et~al.}{Zhao et~al.}{}]{zhao2024lightcim}
+W.~Zhao et~al.
+\newblock
+\newblock ``{Light-CIM}: A Lightweight {ADC/DAC}-Fewer {RRAM} {CIM} {DNN}
+  Accelerator With Fully Analog Tiles and Nonideality-Aware Algorithm for
+  Consumer Electronics.''  {\it IEEE Transactions on Computer-Aided Design of
+  Integrated Circuits and Systems\/}~44, no. 2 (2024): 602--615.
+
+\bibitem[\protect\citeauthoryear{Xu, Lu, Wu, et~al.}{Xu
+  et~al.}{}]{xu2026perturbation}
+A.~Xu, L.~Lu, Y.~Wu, et~al.
+\newblock ``Energy-Aware Perturbation Optimization for Memristor-Array
+  Convolutional Neural Networks.''  .
+\newblock {\it Advanced Intelligent Systems\/}.
+
+\bibitem[\protect\citeauthoryear{Chen, Peng, and Yu}{Chen
+  et~al.}{}]{chen2018neurosim}
+P.-Y. Chen, X.~Peng, and S.~Yu.
+\newblock
+\newblock ``{NeuroSim}: A circuit-level macro model for benchmarking
+  neuro-inspired architectures in online learning.''  {\it IEEE Transactions on
+  Computer-Aided Design of Integrated Circuits and Systems\/}~37, no. 12
+  (2018): 3067--3080.
+
+\bibitem[\protect\citeauthoryear{Peng, Huang, Luo, Sun, and Yu}{Peng
+  et~al.}{}]{peng2019dnnneurosim}
+X.~Peng, S.~Huang, Y.~Luo, X.~Sun, and S.~Yu. 2019.
+\newblock ``{DNN+NeuroSim}: An end-to-end benchmarking framework for
+  compute-in-memory accelerators with versatile device technologies.''   In
+  {\it IEEE International Electron Devices Meeting (IEDM)},   32.5.1--32.5.4.
+
+\bibitem[\protect\citeauthoryear{Zhan, Gao, Liao, Xie, Liu, and Wang}{Zhan
+  et~al.}{}]{zhan2025perovskite}
+Z.~Zhan, Y.~Gao, Y.~Liao, W.~Xie, S.~Liu, and X.~Wang.
+\newblock
+\newblock ``Perovskite neuromorphic engine for transformer architectures.''
+  {\it Advanced Science\/}12 (2025): e04706.
+
+\bibitem[\protect\citeauthoryear{Kim, Park, Iyer, et~al.}{Kim
+  et~al.}{}]{kim2023ionmigration}
+T.~Kim, S.~Park, V.~Iyer, et~al.
+\newblock
+\newblock ``Mapping the pathways of photo-induced ion migration in
+  organic-inorganic hybrid halide perovskites.''  {\it Nature
+  Communications\/}14 (2023): 1846.
+
+\bibitem[\protect\citeauthoryear{Hua, Spyrou, Ahmadi, et~al.}{Hua
+  et~al.}{}]{hua2026pdneuram}
+E.~Hua, T.~Spyrou, M.~Ahmadi, et~al.
+\newblock
+\newblock ``{PdNeuRAM}: forming-free, multi-bit {Pd/HfO2} {ReRAM} for
+  energy-efficient neuromorphic computing.''  {\it Communications
+  Engineering\/}5 (2026): 97.
+
+\bibitem[\protect\citeauthoryear{Li, Niu, Wan, et~al.}{Li
+  et~al.}{}]{li2026oxygenreservoir}
+C.~Li, W.~Niu, D.~Wan, et~al.
+\newblock
+\newblock ``High-speed energy-efficient memristor confined in sub-5 nm space
+  with elemental oxygen reservoir layer.''  {\it Nature Communications\/}17
+  (2026): 4117.
+
+\bibitem[\protect\citeauthoryear{Jiang, Song, Huang, et~al.}{Jiang
+  et~al.}{}]{jiang2025fast}
+P.~Jiang, D.~Song, M.~Huang, et~al.
+\newblock
+\newblock ``Optimizing hardware-software co-design based on non-ideality in
+  memristor crossbars for in-memory computing.''  {\it Science China
+  Information Sciences\/}~68, no. 2 (2025): 122406.
+
+\bibitem[\protect\citeauthoryear{Song, Yang, Wang, Jiang, Miao, and Wang}{Song
+  et~al.}{}]{ye2023afm}
+D.~Song, F.~Yang, C.~Wang, P.~Jiang, X.~Miao, and X.~Wang.
+\newblock
+\newblock ``Mitigate {IR}-drop effect by modulating neuron activation functions
+  for implementing neural networks on memristor crossbar arrays.''  {\it IEEE
+  Electron Device Letters\/}~44, no. 8 (2023): 1280--1283.
+
+\bibitem[\protect\citeauthoryear{Ham, Mo, and Min}{Ham
+  et~al.}{}]{ham2019compensating}
+S.-J. Ham, H.-S. Mo, and K.-S. Min.
+\newblock
+\newblock ``Compensating circuit to reduce the impact of wire resistance in a
+  memristor crossbar-based perceptron neural network.''  {\it
+  Micromachines\/}~10, no. 10 (2019): 657.
+
+\bibitem[\protect\citeauthoryear{Truong}{Truong}{}]{truong2021hybridneuron}
+S.~N. Truong.
+\newblock
+\newblock ``Memristor-{CMOS} hybrid neuron circuit with nonideal-effect
+  correction related to parasitic resistance for binary-memristor-crossbar
+  neural networks.''  {\it Micromachines\/}~12, no. 7 (2021): 791.
+
+\bibitem[\protect\citeauthoryear{Agrawal, Lee, and Roy}{Agrawal
+  et~al.}{}]{chaudhuri2019xchangr}
+A.~Agrawal, C.~Lee, and K.~Roy. 2019.
+\newblock ``{X-CHANGR}: Changing memristive crossbar mapping for mitigating
+  line-resistance induced accuracy degradation in deep neural networks.''   ,
+  arXiv:1907.00285.
+
+\bibitem[\protect\citeauthoryear{Liu, Hu, Strachan, and Li}{Liu
+  et~al.}{}]{liu2020faulttolerance}
+C.~Liu, M.~Hu, J.~P. Strachan, and H.~Li.
+\newblock
+\newblock ``Fault tolerance in memristive crossbar-based neuromorphic computing
+  systems.''  {\it Integration, the VLSI Journal\/}70 (2020): 105--116.
+
+\bibitem[\protect\citeauthoryear{Xia, Liu, Ning, Chakrabarty, and Wang}{Xia
+  et~al.}{}]{xia2019saf}
+L.~Xia, M.~Liu, X.~Ning, K.~Chakrabarty, and Y.~Wang.
+\newblock
+\newblock ``Stuck-at fault tolerant schemes for memristor crossbar array-based
+  neural networks.''  {\it IEEE Transactions on Computer-Aided Design of
+  Integrated Circuits and Systems\/}~38, no. 11 (2019): 2032--2045.
+
+\bibitem[\protect\citeauthoryear{Chen and Chakrabarty}{Chen and
+  Chakrabarty}{}]{chen2020sparsify}
+C.-Y. Chen and K.~Chakrabarty. 2020.
+\newblock ``On improving fault tolerance of memristor crossbar based neural
+  network designs by target sparsifying.''   In {\it Design, Automation and
+  Test in Europe Conference (DATE)},   1--6.
+
+\bibitem[\protect\citeauthoryear{Lin, Wu, Gao, et~al.}{Lin
+  et~al.}{}]{lin2022drift}
+Y.~Lin, H.~Wu, B.~Gao, et~al.
+\newblock
+\newblock ``Low conductance state drift characterization and mitigation in
+  resistive switching memories ({RRAM}) for artificial neural networks.''  {\it
+  IEEE Transactions on Electron Devices\/}~69, no. 4 (2022): 1660--1666.
+
+\bibitem[\protect\citeauthoryear{Esmanhotto, Hraziia, Bricalli,
+  et~al.}{Esmanhotto et~al.}{}]{esmanhotto2022multilevel}
+E.~Esmanhotto, Hraziia, A.~Bricalli, et~al.
+\newblock
+\newblock ``Experimental demonstration of multilevel resistive random access
+  memory programming for up to two months stable neural networks inference
+  accuracy.''  {\it Advanced Intelligent Systems\/}~4, no. 11 (2022): 2200145.
+
+\bibitem[\protect\citeauthoryear{Kim, Kim, Hong, and Kim}{Kim
+  et~al.}{}]{kim2022extreme}
+S.~Kim, H.~Kim, S.~Hong, and Y.~Kim.
+\newblock
+\newblock ``Extreme partial-sum quantization for analog computing-in-memory
+  neural network accelerators.''  {\it ACM Journal on Emerging Technologies in
+  Computing Systems\/}~18, no. 4 (2022): 72.
+
+\bibitem[\protect\citeauthoryear{Vo, Chowdhury, Ramanan, Yildirim, and
+  Tutuncuoglu}{Vo et~al.}{}]{vo2026meliso}
+H.~Q.~N. Vo, M.~T.~R. Chowdhury, P.~Ramanan, M.~Yildirim, and G.~Tutuncuoglu.
+\newblock
+\newblock ``Harnessing the full potential of {RRAM}s through scalable and
+  distributed in-memory computing with integrated error correction.''  {\it
+  Communications Engineering\/}5 (2026): 116.
+
+\bibitem[\protect\citeauthoryear{Joksas, Wang, Barmpatsalos, et~al.}{Joksas
+  et~al.}{}]{joksas2022nonideality}
+D.~Joksas, E.~Wang, N.~Barmpatsalos, et~al.
+\newblock
+\newblock ``Nonideality-Aware Training for Accurate and Robust Low-Power
+  Memristive Neural Networks.''  {\it Advanced Science\/}~9, no. 17 (2022):
+  2105784.
+
+\bibitem[\protect\citeauthoryear{Joksas, Mu{\~n}oz-Gonz{\'a}lez, Lupu, and
+  Mehonic}{Joksas et~al.}{}]{joksas2025nonideality}
+D.~Joksas, L.~Mu{\~n}oz-Gonz{\'a}lez, E.~Lupu, and A.~Mehonic.
+\newblock
+\newblock ``Nonideality-aware training makes memristive networks more robust to
+  adversarial attacks.''  {\it APL Machine Learning\/}~3, no. 1 (2025): 016111.
+
+\bibitem[\protect\citeauthoryear{Zhou, Kadambi, Mattina, and Whatmough}{Zhou
+  et~al.}{}]{zhou2020noisymachines}
+C.~Zhou, P.~Kadambi, M.~Mattina, and P.~N. Whatmough. 2020.
+\newblock ``Noisy machines: Understanding noisy neural networks and enhancing
+  robustness to analog hardware errors using distillation.''   ,
+  arXiv:2001.04974.
+
+\bibitem[\protect\citeauthoryear{Rasch, Mackin, Le~Gallo, et~al.}{Rasch
+  et~al.}{}]{rasch2023aihwkit}
+M.~J. Rasch, C.~Mackin, M.~Le~Gallo, et~al.
+\newblock
+\newblock ``Using the {IBM} analog in-memory hardware acceleration kit for
+  neural network training and inference.''  {\it APL Machine Learning\/}~1, no.
+  4 (2023): 041102.
+
+\bibitem[\protect\citeauthoryear{Chou, Tang, Botimer, and Zhang}{Chou
+  et~al.}{}]{chou2019cascade}
+T.~Chou, W.~Tang, J.~Botimer, and Z.~Zhang. 2019.
+\newblock ``{CASCADE}: Connecting {RRAMs} to Extend Analog Dataflow In An
+  End-To-End In-Memory Processing Paradigm.''   In {\it Proceedings of the 52nd
+  Annual IEEE/ACM International Symposium on Microarchitecture (MICRO)},
+  114--125.
+
+\bibitem[\protect\citeauthoryear{Chen, Govoreanu, Goux, et~al.}{Chen
+  et~al.}{}]{chen2012hfoendurance}
+Y.~Y. Chen, B.~Govoreanu, L.~Goux, et~al.
+\newblock
+\newblock ``Balancing {SET/RESET} Pulse for $>10^{10}$ Endurance in
+  {HfO$_2$/Hf} {1T1R} Bipolar {RRAM}.''  {\it IEEE Transactions on Electron
+  Devices\/}~59, no. 12 (2012): 3243--3249.
+
+\bibitem[\protect\citeauthoryear{Lee, Lee, Lee, et~al.}{Lee
+  et~al.}{}]{lee2011taox}
+M.-J. Lee, C.~B. Lee, D.~Lee, et~al.
+\newblock
+\newblock ``A fast, high-endurance and scalable non-volatile memory device made
+  from asymmetric {Ta$_2$O$_{5-x}$/TaO$_{2-x}$} bilayer structures.''  {\it
+  Nature Materials\/}10 (2011): 625--630.
+
+\bibitem[\protect\citeauthoryear{Merced-Grafals, D{\'a}vila, Ge,
+  et~al.}{Merced-Grafals et~al.}{}]{mercedgrafals2016}
+E.~J. Merced-Grafals, N.~D{\'a}vila, N.~Ge, et~al.
+\newblock
+\newblock ``Repeatable, accurate, and high speed multi-level programming of
+  memristor {1T1R} arrays for power efficient analog computing applications.''
+  {\it Nanotechnology\/}~27, no. 36 (2016): 365202.
+
+\bibitem[\protect\citeauthoryear{Perez, Mahadevaiah, Zambelli, et~al.}{Perez
+  et~al.}{}]{perez2019retention}
+E.~Perez, M.~K. Mahadevaiah, C.~Zambelli, et~al.
+\newblock
+\newblock ``Data retention investigation in {Al:HfO$_2$}-based resistive random
+  access memory arrays by using high-temperature accelerated tests.''  {\it
+  Journal of Vacuum Science \& Technology B\/}~37, no. 1 (2019): 012202.
+
+\bibitem[\protect\citeauthoryear{Jiang, Han, Lin, et~al.}{Jiang
+  et~al.}{}]{jiang2016tachannel}
+H.~Jiang, L.~Han, P.~Lin, et~al.
+\newblock
+\newblock ``Sub-10 nm {Ta} Channel Responsible for Superior Performance of a
+  {HfO$_2$} Memristor.''  {\it Scientific Reports\/}6 (2016): 28525.
+
+\bibitem[\protect\citeauthoryear{Maldonado, Acal, Ortiz, et~al.}{Maldonado
+  et~al.}{}]{maldonado2025drift}
+D.~Maldonado, C.~Acal, H.~Ortiz, et~al.
+\newblock
+\newblock ``A comprehensive statistical study of the post-programming
+  conductance drift in {HfO2}-based memristive devices.''  {\it Materials
+  Science in Semiconductor Processing\/}196 (2025): 109668.
+
+\bibitem[\protect\citeauthoryear{Milo, Glukhov, P{\'e}rez, et~al.}{Milo
+  et~al.}{}]{milo2021programverify}
+V.~Milo, A.~Glukhov, E.~P{\'e}rez, et~al.
+\newblock
+\newblock ``Accurate Program/Verify Schemes of Resistive Switching Memory
+  ({RRAM}) for In-Memory Neural Network Circuits.''  {\it IEEE Transactions on
+  Electron Devices\/}~68, no. 8 (2021): 3832--3837.
+
+\bibitem[\protect\citeauthoryear{Chen, Shih, Wu, et~al.}{Chen
+  et~al.}{}]{chen2015rramdefect}
+C.-Y. Chen, H.-C. Shih, C.-W. Wu, et~al.
+\newblock
+\newblock ``{RRAM} Defect Modeling and Failure Analysis Based on March Test and
+  a Novel Squeeze-Search Scheme.''  {\it IEEE Transactions on Computers\/}~64,
+  no. 1 (2015): 180--190.
+
+\bibitem[\protect\citeauthoryear{Horowitz}{Horowitz}{}]{horowitz2014energy}
+M.~Horowitz 2014.
+\newblock ``Computing's energy problem (and what we can do about it).''   In
+  {\it IEEE International Solid-State Circuits Conference (ISSCC)},   10--14.
+
+\bibitem[\protect\citeauthoryear{Milano et~al.}{Milano et~al.}{}]{milano2025ou}
+G.~Milano et~al.
+\newblock
+\newblock ``Self-organizing neuromorphic nanowire networks as stochastic
+  dynamical systems.''  {\it Nature Communications\/}16 (2025): 3410.
+
+\bibitem[\protect\citeauthoryear{Bhattacharjee, Moitra, and
+  Panda}{Bhattacharjee et~al.}{}]{bhattacharjee2024clipformer}
+A.~Bhattacharjee, A.~Moitra, and P.~Panda.
+\newblock ``{ClipFormer}: Key-Value Clipping of Transformers on Memristive
+  Crossbars for Write Noise Mitigation.''  .
+\newblock {\it IEEE Transactions on Computer-Aided Design of Integrated
+  Circuits and Systems\/}.
+\newblock arXiv:2402.02586.
+
+\bibitem[\protect\citeauthoryear{Hizzani, Yang, Heittmann, Hutchinson, Strukov,
+  and Strachan}{Hizzani et~al.}{}]{hizzani2026precision}
+M.~Hizzani, M.-J. Yang, A.~Heittmann, G.~H. Hutchinson, D.~Strukov, and J.~P.
+  Strachan.
+\newblock ``Impact of memory device precision in analog combinatorial
+  optimization solvers.''  .
+\newblock {\it npj Unconventional Computing\/}.
+
+\bibitem[\protect\citeauthoryear{Wolters, Yang, Schlichtmann, and
+  Suzumura}{Wolters et~al.}{}]{wolters2024memory}
+C.~Wolters, X.~Yang, U.~Schlichtmann, and T.~Suzumura. 2024.
+\newblock ``Memory Is All You Need: An Overview of Compute-in-Memory
+  Architectures for Accelerating Large Language Model Inference.''   ,
+  arXiv:2406.08413.
+
+\end{thebibliography}

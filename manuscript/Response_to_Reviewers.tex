@@ -1,0 +1,382 @@
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{xr}
+\externaldocument[M-]{Reliableformer_AIS_revised}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textcolor{red}{\textbf{??}}\fi}
+\definecolor{rev}{HTML}{1F3A93}
+\newenvironment{comment}{\par\medskip\noindent\begin{minipage}{\linewidth}\itshape\color{rev}}{\end{minipage}\par\smallskip}
+\newcommand{\resp}{\par\noindent\textbf{Response.} }
+\newcommand{\chg}{\par\noindent\textbf{Changes.} }
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\noindent\textbf{Manuscript AISY-26-01629}\hfill \today\\[2pt]
+\textbf{Reliableformer: A Device-to-System Simulation Framework for Reliable Memristor-Crossbar Transformer Accelerators}\\
+(previous title: Reliableformer: A Device-Aware Framework for Reliable Memristor Transformer Accelerators)\\[2pt]
+Rupanjan Bhattacharyya and Ankush Kumar
+
+\bigskip
+Dear Dr.\ Feng,
+
+Thank you for handling our manuscript and for the opportunity to revise it. We thank both
+reviewers for careful and constructive reports. Their comments led us to rebuild the
+methodology section, to re-audit the simulation chain end to end, and to rerun every accuracy
+result on the full CIFAR-10 test set with confidence intervals. The audit also uncovered
+errors in the original submission, which we correct and disclose below (Section~A). Reviewer
+comments are reproduced in blue italics, followed by our response and the changes. Section,
+table, and figure numbers refer to the revised manuscript unless stated otherwise; ``S''
+numbers refer to the Supporting Information.
+
+\section*{A. Summary of the main changes}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{New methodology and reproducibility section} (Section~\ref{M-sec:method}): exact DNN$+$NeuroSim
+version and commit, operating mode, every non-default setting (Table~S1), modified files and
+the complete diff, the transformer-to-NeuroSim mapping (Figure~\ref{M-fig:mapping}, Table~\ref{M-tab:layers}), the treatment of
+the dynamic attention arrays, a complete parameter table with sources (Table~\ref{M-tab:params}), the training
+protocol (Table~\ref{M-tab:train}), the statistics, and the software and hardware environment.
+\item \textbf{Corrections found while re-auditing the simulation chain.}
+(i)~The NeuroSim layer description gave every transformer layer a $1\times1$ input map, so
+NeuroSim charged one input vector per layer instead of the $64$ tokens (and $384$ query or
+attention vectors per attention MatMul). (ii)~The reported ``forward energy'' was NeuroSim's
+per-epoch value in training-estimation mode ($60{,}000$ images), and TOPS/W included
+training energy. (iii)~Device variation and fault maps were redrawn for every batch rather
+than frozen per chip, and retention drift was also applied to the attention buffers that are
+rewritten for every input. (iv)~The redundancy cost scaled only the cell array. All four are
+corrected; per-image cost now comes from a token-aware description in inference mode
+(\res{ns.E}~$\mu$J, \res{ns.L}~ms, \res{ns.A}~mm$^2$ per image at the $5$-bit nominal point),
+every accuracy is evaluated over independent chip instances, and redundancy is priced with
+the macro-model (Section~S6 lists the corrections). The relative conclusions of the original
+submission (ADC dominance, the ranking of the non-idealities, the effectiveness of the
+countermeasures for IR-drop and mean drift) are unchanged, but several absolute numbers
+changed and are updated throughout.
+\item \textbf{Statistics.} An exact transfer-matrix formulation of the crossbar network
+(validated to $10^{-15}$ against the per-token MNA solve) lets every accuracy be measured on
+all $10{,}000$ test images; stochastic points are reported as mean $\pm$ SD over five (or
+three) chip instances with $95\%$ confidence intervals.
+\item \textbf{New analyses:} dynamic-buffer write cost and endurance-limited lifetime; full
+energy, area, and latency breakdowns; stochastic retention as a separate channel; sensitivity
+over literature ranges of $E_a$, temperature, stretch exponent, conductance window, and
+crossbar size; a $2^5$ factorial interaction study with leave-one-out mitigation ablation;
+redundancy priced with NeuroSim; architecture comparison recomputed with token-aware
+primitives; two additional training seeds.
+\item \textbf{Framing.} The work is presented as a simulation framework; the claim of an
+``end-to-end physically consistent digital twin'' and the ``fabricated-hardware realism check''
+are removed, the comparison with published hardware is contextual, and the limitations
+section is expanded.
+\item \textbf{Code and data} are released (repository and Supporting Information archive), and
+the schematic figures are redrawn as vector graphics from the simulator definitions.
+\end{enumerate}
+
+\section*{B. Editor's requests}
+\begin{comment}Title succinct, descriptive, and accurate.\end{comment}
+\resp The title now reads ``Reliableformer: A Device-to-System Simulation Framework for
+Reliable Memristor-Crossbar Transformer Accelerators''. It states that the work is a
+simulation framework, in line with Reviewer~1's request to avoid implying fabricated hardware.
+
+\begin{comment}Suggested references.\end{comment}
+\resp The reviewers did not suggest specific references. To answer Reviewer~1's request for a
+comparison with transformer-specific hardware and for experimental grounding of the device
+models, we added TranCIM, the gain-cell attention engine, X-Former, an analog-memory BERT
+study, the CASCADE write timing, and device papers on retention, endurance, multi-level
+programming, program/verify, and measured defect rates.
+
+\begin{comment}Spell check; define acronyms at first use; title, abstract, and ToC text standalone;
+text and axis labels correct; all figure parts mentioned in captions.\end{comment}
+\resp Done. Acronyms are defined at first use in the abstract, the Table of Contents text,
+and the main text (for example ViT, ReRAM, IR-drop, ADC/DAC, D2D, SAF, TIA, APU, LUT). All
+data figures were regenerated by the released scripts; every panel and inset is described in
+its caption, and the axis labels were checked.
+
+\begin{comment}Copyright permission for images not created for this manuscript; logos and
+trademarks.\end{comment}
+\resp All figures were created by the authors for this manuscript. The framework overview,
+the mapping figure, the mitigation illustration, the circuit schematics, and the Table of
+Contents graphic are drawn in TikZ, and all data plots are produced from our results by the
+released scripts. No reprinted or adapted graphics, logos, or trademarked symbols are used.
+The biography photographs are the authors' own.
+
+\begin{comment}Reference style with full article titles and, optionally, DOIs.\end{comment}
+\resp All references carry full titles, and DOIs were added for every published work (checked
+against Crossref); preprints are identified by their arXiv numbers. Two entries were corrected
+in the process: the nonideality-aware training paper is cited in its published form
+(Advanced Science 2022) with its correct author list, and the ReBERT framework is cited in its
+journal form (IEEE TCAD 2022).
+
+\section*{C. Reviewer 1}
+\begin{comment}The authors rely on DNN+NeuroSim and an array-physics simulator originally developed for
+conventional neural-network crossbars, but the manuscript does not provide enough information
+for readers to reproduce the transformer mapping, circuit estimates, reliability models, or
+mitigation results.\end{comment}
+\resp We agree and thank the reviewer. The revised manuscript adds a complete methodology
+section (Section~\ref{M-sec:method}), a reproduction guide (Section~\ref{M-sec:repro}, Section~S8), and the code and data
+release. Point-by-point responses follow.
+
+\subsection*{R1.1 DNN+NeuroSim methodology}
+\begin{comment}Identify the exact DNN+NeuroSim version, source repository, commit or release identifier,
+operating mode, modified files, simulator workflow, and every non-default setting; distinguish
+the original simulator capability from the authors' modifications.\end{comment}
+\resp Section~\ref{M-sec:toolchain} now gives the repository (github.com/neurosim/DNN\_NeuroSim\_V2.1), branch
+and commit (\texttt{18289cb}, 20 February 2024), the \texttt{Training\_pytorch} variant, the
+compiler, and the operating mode (inference estimation, conventional parallel read of 1T1R
+RRAM, conventional mapping, current-mode sense amplifiers, layer-by-layer execution, 32~nm
+low-standby-power node). Table~S1 lists every setting that differs from the repository and the
+main unchanged ones. The section separates what NeuroSim provides (macro-models of arrays,
+converters, accumulation, buffers, interconnect, floorplan, trace-driven energy) from what we
+added (ViT model and hooks, token-aware layer writer, quantizer changes, data loader, and one
+guard in \texttt{WeightGradientUnit.cpp}; \texttt{Chip.cpp} and \texttt{Tile.cpp} differ only in
+whitespace). The complete diff is in the code release. Framework workflow: Figure~\ref{M-fig:framework}.
+\chg Section~\ref{M-sec:toolchain}, Table~S1, Figure~\ref{M-fig:framework}, code release.
+
+\subsection*{R1.2 Complete parameter table}
+\begin{comment}A complete parameter table is required in the main manuscript (cell type, memory
+technology, access transistor, crossbar size, conductance range, on/off ratio, cell-bit, weight,
+activation, ADC/DAC precision, sensing scheme, programming voltage, pulse width, write time, read
+voltage, wire resistance, parasitic resistance and capacitance, temperature, retention parameters,
+variation model, stuck-at-fault model, peripheral assumptions).\end{comment}
+\resp Table~\ref{M-tab:params} now lists every one of these parameters with its value, swept range, status
+(measured, from a simulator or architecture reference, or assumed), and source. It also states
+explicitly that the macro-model and the array-physics engine use different conductance windows,
+and that the array-physics network is resistive only (capacitance is modeled only in the
+macro-model's interconnect).
+\chg Table~\ref{M-tab:params}, Section~\ref{M-sec:params}.
+
+\subsection*{R1.3 Translation of the ViT into the NeuroSim layer description; mapping figure}
+\begin{comment}Explain precisely how the Vision Transformer was translated into the NeuroSim layer
+description, with a dedicated mapping figure showing each transformer block.\end{comment}
+\resp Section~\ref{M-sec:mapping} explains the translation. NeuroSim counts input vectors from the input-map
+size, so each token-wise linear layer is described as a $1\times1$ convolution over an
+$8\times8$ token grid ($64$ vectors), each attention MatMul as a layer with $6\times64=384$
+vectors on the head-0 buffer array, and the classifier with the single pooled vector; traces
+are the 8-bit bit planes of real activations. Table~\ref{M-tab:layers} lists the $50$ layers with their vector
+counts. The new Figure~\ref{M-fig:mapping} shows every operation (patch extraction and embedding, $Q/K/V$
+projections, $QK^{\mathsf T}$, softmax, $AV$, output projection, FFN, GELU, LayerNorm,
+residual additions, pooling, classifier), the array that executes it, and its implementation
+class. In auditing this step we found that the original description used $1\times1$ input
+maps, which under-counted the per-image work; this is corrected (Section~A).
+\chg Section~\ref{M-sec:mapping}, Figure~\ref{M-fig:mapping}, Table~\ref{M-tab:layers}.
+
+\subsection*{R1.4 Dynamic attention matrices}
+\begin{comment}Show how $K^{\mathsf T}$, $V$, $QK^{\mathsf T}$, and attention-value products are generated,
+written, stored, refreshed, and read; report write operations per input, write latency, write
+energy, buffer-array lifetime, endurance requirement, and the impact of rewriting on system
+energy and latency.\end{comment}
+\resp Section~\ref{M-sec:dynamic} describes the life cycle: the transform arrays produce $K$ and $V$ as column
+currents, TIAs program the buffer arrays without an ADC step, the $64$ queries and $64$
+attention rows read them through the shared ADCs, and the next input overwrites them; they are
+never refreshed. Per image, \res{wr.cellsM}~million 2-bit cells are rewritten. The write cost
+comes from a separate NeuroSim weight-update run that reprograms the buffers from one image's
+contents to the next: \res{wr.EuJ}~$\mu$J and \res{wr.Lus}~$\mu$s per image, i.e.\ \res{wr.Epct}\%
+of the inference read energy and \res{wr.Lpct}\% of the inference latency (Table~\ref{M-tab:energy},
+Table~S3). This macro-model figure is dominated by the write periphery and is an upper estimate:
+the cell pulses alone account for about \res{wr.EanalyticnJ}~nJ, and with the $25$~ns row writes
+of ReCAT the write time would be \res{wr.Lrecat}~$\mu$s and largely hidden. Either way, the
+rewriting is a first-order cost that the original submission did not quantify.
+Endurance is the binding constraint: at $1000$ inferences per second a $10^{10}$-cycle cell lasts
+\res{wr.life1e10}~days and a $10^{12}$-cycle cell \res{wr.life1e12}~years (Table~S4). We added a
+design principle on this point (P7) and discuss SRAM and gain-cell buffers as alternatives.
+\chg Section~\ref{M-sec:dynamic}, Table~\ref{M-tab:energy}, Tables~S3 and S4, principle P7.
+
+\subsection*{R1.5 What is analog, mixed-signal, digital, or ideal}
+\begin{comment}Explicitly label softmax, normalization, GELU, residual addition, activation functions,
+control logic, quantization, calibration, data buffering, and error correction.\end{comment}
+\resp Table~\ref{M-tab:ops} now labels every operation by implementation class and states whether its cost
+and its non-idealities are modeled. Softmax, LayerNorm, GELU, residual additions, pooling,
+scaling, and the correction coefficients are digital; their cost is estimated separately
+(Table~\ref{M-tab:energy}) and they are computed exactly in the accuracy model. Converters and the TIA write
+path are mixed-signal. Control logic, fault-map storage, and off-chip scheduling are assumed
+ideal. No error correction is used. Figure~\ref{M-fig:mapping} uses the same color code.
+\chg Table~\ref{M-tab:ops}, Figure~\ref{M-fig:mapping}.
+
+\subsection*{R1.6 Circuit schematics}
+\begin{comment}Provide schematics for the static crossbar, dynamic buffer crossbar, differential encoding,
+TIA write path, ADC/DAC interface, sense amplifier, drivers, shared ADC, calibration,
+redundancy, and digital softmax interface, with component values, supplies, timing, and
+input/output formats.\end{comment}
+\resp Figure~S1 now shows these circuits at the level at which they are simulated, with the
+values used: the 1T1R tile with bit-serial row drivers, column multiplexer, current-mode
+multi-level sense amplifier, and shift-and-add ($R_{\mathrm{on}}=100$~k$\Omega$, on/off $10$,
+$0.3$~V and $7.2$~ns read pulses, access transistor $1.1$~V and $15$~k$\Omega$,
+$V_{DD}=0.9$~V, $1.25$~GHz, eight columns per converter); the offset-binary and
+differential weight encodings; the TIA write path to the buffer arrays ($1.0$~V, $7.2$~ns
+pulses, $25$~ns row writes); and the digital softmax interface with the per-tile
+calibration and retention registers and the redundancy summation. We state explicitly that
+these are behavioral macro-models as implemented in DNN$+$NeuroSim and in the array-physics
+engine; we did not design transistor-level circuits, and the manuscript no longer implies
+otherwise.
+\chg Figure~S1, Section~S2.
+
+\subsection*{R1.7 Auditable energy and area}
+\begin{comment}Provide a full energy breakdown and define the reported ``forward energy''.\end{comment}
+\resp Table~\ref{M-tab:energy} gives the per-image energy breakdown at $5$ and $8$ bits: ADCs, accumulation,
+arrays with drivers and multiplexers, buffers, interconnect, off-chip memory, leakage, buffer
+rewrites, and the digital non-linear units, with the source of each line. Section~\ref{M-sec:sweep} defines
+the forward read energy and what it includes and excludes; control logic is not modeled.
+Figure~\ref{M-fig:sweep} adds the area breakdown versus ADC precision, and Table~S2 the per-layer breakdown.
+At the nominal point the ADCs take \res{ns.adcEpct}\% of the read energy and \res{ns.adcApct}\%
+of the area, the interconnect \res{ns.icEpct}\% and \res{ns.icApct}\%, and the arrays only
+\res{ns.arrayEpct}\% and \res{ns.arrayApct}\%. We also disclose that the original ``forward
+energy'' was the per-epoch NeuroSim value in training mode for a one-token-per-layer
+description; it is replaced everywhere by per-image values in inference mode.
+\chg Section~\ref{M-sec:sweep}, Table~\ref{M-tab:energy}, Table~S2, Figure~\ref{M-fig:sweep}.
+
+\subsection*{R1.8 Training and inference details; repeated trials and confidence intervals}
+\begin{comment}Report the ViT implementation, framework version, preprocessing, augmentation, optimizer,
+schedule, batch size, epochs, seeds, baseline accuracy, QAT procedure, calibration data, and
+number of repeated trials; give means, SDs, and CIs for all accuracy results.\end{comment}
+\resp Table~\ref{M-tab:train} and Section~\ref{M-sec:quant} give all of these. The reference model reaches $85.39\%$ (seed
+117, epoch 190) and $85.20\%$ at the final epoch; we state that the checkpoint was selected on
+the test set. Two additional seeds were trained with the same recipe (\res{seeds.text}). No
+calibration data are used: the IR-drop gain is set by an electrical probe and the retention
+scaling by the known time and temperature. Every accuracy is now measured on all $10{,}000$
+test images, with the Wilson $95\%$ interval for deterministic points and mean $\pm$ SD over
+independent chip instances, with a $t$-based interval, for stochastic points (Tables~\ref{M-tab:tier1}, \ref{M-tab:mit}, and S5; Figures~\ref{M-fig:sweep}--\ref{M-fig:fact}).
+\chg Table~\ref{M-tab:train}, Section~\ref{M-sec:quant}, all results tables and figures.
+
+\subsection*{R1.9 Experimental justification of the device models; sensitivity}
+\begin{comment}Trace the TaOx/HfOx conductance range, retention law, Arrhenius parameters, variation,
+stuck-at-fault rate, temperature dependence, and programming characteristics to datasets or
+literature; state assumptions and perform sensitivity analysis.\end{comment}
+\resp The status column of Table~\ref{M-tab:params} marks each value as measured, taken from a reference
+simulator or architecture, or assumed, with sources: conductance window $2$--$20\,\mu$S of
+TaOx/HfOx 1T1R arrays (Yao et al.), activation energies $1.09$ and $1.55$~eV measured on
+HfO$_2$ cells, multi-level programming with write-verify, measured defect rates of $1.75\%$
+SA0 and $9.04\%$ SA1, and endurance of $10^{10}$ (HfO$_2$) and $10^{12}$ (TaOx) cycles. The
+retention prefactor, the stretch exponent, the activation-energy dispersion, and the variation
+levels are assumed and swept. Section~\ref{M-sec:sens} and Figure~\ref{M-fig:stochret} report the sensitivity across
+$E_a=1.0$--$1.55$~eV, $27$--$125\,^{\circ}$C, $\beta=0.3$--$0.7$, three conductance windows,
+and $32$--$128$-row crossbars, and the measured defect rates are evaluated directly
+(Table~\ref{M-tab:mit}). The qualitative conclusions hold across these ranges, while the absolute retention
+accuracy depends strongly on $E_a$, which we now state.
+\chg Table~\ref{M-tab:params}, Section~\ref{M-sec:sens}, Figure~\ref{M-fig:stochret}, Table~\ref{M-tab:mit}.
+
+\subsection*{R1.10 The ``fabricated-hardware realism check''}
+\begin{comment}This comparison can only provide contextual validation; avoid wording implying an
+experimentally fabricated device or hardware prototype in the title, abstract, conclusions,
+and captions.\end{comment}
+\resp We agree. The section is now ``Contextual Comparison with Published Transformer
+Hardware'' (Section~\ref{M-sec:compare}) and states that no hardware is fabricated in this work and that the
+comparison is not an experimental validation of the proposed TaOx/HfOx accelerator. The title,
+abstract, Figure~\ref{M-fig:framework} caption, and conclusions state that the work is simulation-based. We also
+describe the perovskite engine more precisely as fabricated device arrays combined with a
+hardware-calibrated emulation.
+\chg Title, abstract, Sections~1, \ref{M-sec:compare}, \ref{M-sec:conclusion}, Figure~\ref{M-fig:framework}.
+
+\subsection*{R1.11 Code release}
+\begin{comment}Provide all code (modified NeuroSim files, mapping scripts, ViT training and inference,
+array-physics setup, parameter files, circuit-estimation and plotting scripts, seeds,
+processed data) on GitHub, link it in the manuscript, and supply an archive as Supporting
+Information.\end{comment}
+\resp The repository \res{repo.url} and the archive \texttt{Reliableformer\_code\_SI.zip}
+contain the NeuroSim core with our settings and the diff against commit \texttt{18289cb}, the
+ViT model, quantizers, and hooks, the training and inference scripts, the token-aware NeuroSim
+driver, the array-physics and mitigation engines, all experiment, table, and figure scripts, the
+trained checkpoint, the random seeds, and the processed results. The link is given in
+Section~\ref{M-sec:repro} and in the Data Availability Statement.
+\chg Section~\ref{M-sec:repro}, Data Availability Statement, Supporting Information archive.
+
+\subsection*{R1.12 Reproducibility workflow}
+\begin{comment}State the environment and versions, dependencies, commands, runtime, and memory; allow
+reproducing a baseline, a non-ideality sweep, a retention simulation, and a mitigation case.\end{comment}
+\resp Section~\ref{M-sec:repro} and the repository \texttt{README.md} (Section~S8) give the operating system,
+Python, PyTorch, CUDA, NumPy, SciPy, and compiler versions, the CPU and GPU, the build command,
+and one command each for the four requested cases with expected outputs, run times, and memory
+needs; an engine self-test is included.
+\chg Section~\ref{M-sec:repro}, Section~S8, README.
+
+\subsection*{R1.13 Ablation and interaction studies}
+\begin{comment}Show the separate and combined effects of ADC precision, cell precision, crossbar size,
+line resistance, conductance window, programming variation, retention drift, temperature,
+stuck-at faults, redundancy, calibration, and quantization.\end{comment}
+\resp Separate effects: ADC and cell precision, on/off ratio, and variation (Table~\ref{M-tab:tier1}, Figure~\ref{M-fig:sweep}); line resistance, on/off ratio under IR-drop, variation, retention at two
+temperatures, faults, and AD/DA versus weight precision (Figure~\ref{M-fig:fast}); conductance window,
+crossbar size, activation energy, temperature, and stretch exponent (Figure~\ref{M-fig:stochret}); redundancy
+(Figure~\ref{M-fig:mittradeoff}). Combined effects: a $2^5$ factorial experiment over converter precision, IR-drop,
+variation, retention, and faults, with and without mitigation, reports main effects and all
+ten two-factor interactions (Section~\ref{M-sec:interact}, Table~\ref{M-tab:fact}, Figure~\ref{M-fig:fact}); a
+leave-one-out experiment at a stress corner removes redundancy, row remapping, SA1 mapping,
+retention scaling, and IR-drop calibration one at a time. The non-idealities interact rather
+than add. In the baseline the losses are sub-additive because accuracy saturates at chance,
+whereas with mitigation retention and stuck-at faults interact negatively
+(\res{fact.mit.RETxSAF} points): drift compensation also amplifies the stuck cells, so the two
+countermeasures must be designed together. Isolated sweeps could not have revealed this.
+\chg Sections~\ref{M-sec:sweep}, \ref{M-sec:fast}, \ref{M-sec:interact}; Figures~\ref{M-fig:sweep}--\ref{M-fig:stochret}, \ref{M-fig:mittradeoff}, \ref{M-fig:fact}; Table~\ref{M-tab:fact}.
+
+\subsection*{R1.14 Comparison with transformer-specific accelerators}
+\begin{comment}Distinguish fabricated hardware, circuit-level, architecture-level, and software-only
+work; compare model, dataset, configuration, technology, precision, throughput, latency,
+energy, area, reliability conditions, and extent of experimental demonstration.\end{comment}
+\resp Table~\ref{M-tab:compare} compares eleven transformer-specific works grouped by evidence (fabricated,
+circuit-level, architecture-level, software-only) with array technology, model and dataset,
+precision, reported performance, and the reliability conditions studied, quoting each work as
+reported without normalization. The contribution matrix, which compared mostly CNN
+frameworks, was removed.
+\chg Section~\ref{M-sec:compare}, Table~\ref{M-tab:compare}.
+
+\subsection*{R1.15 Limitations}
+\begin{comment}Expand the limitations: no experimental TaOx/HfOx array, no hardware-in-the-loop
+validation, peripheral-circuit uncertainty, small CIFAR-10 ViT, dynamic writing assumptions,
+thermal behavior, endurance, scaling to ImageNet and language models.\end{comment}
+\resp Section~\ref{M-sec:future} now discusses each of these items explicitly, together with the idealizations
+of the countermeasures (known fault map, known time and temperature) and the test-set
+checkpoint selection.
+\chg Section~\ref{M-sec:future}.
+
+\section*{D. Reviewer 2}
+\begin{comment}1. The claim of an ``end-to-end physically consistent digital twin'' appears too strong.\end{comment}
+\resp We agree. The phrase is removed from the title, abstract, Table of Contents text, main
+text, and figure captions. The work is now described as a device-to-system simulation
+framework that is consistent from device parameters to network accuracy within stated modeling
+assumptions, and those assumptions are listed (Tables~\ref{M-tab:ops} and \ref{M-tab:params}, Section~\ref{M-sec:future}).
+
+\begin{comment}2. Static device-to-device variation should not be treated as a substitute for stochastic
+retention variability.\end{comment}
+\resp We agree and have removed that statement. Retention dispersion is now modeled as its own
+stochastic channel: each cell draws its own activation energy, fixed per chip, so its spread
+is zero at programming time and grows with time and temperature, unlike static D2D variation.
+Section~\ref{M-sec:retention} and Figure~\ref{M-fig:stochret}a show that time-aware scaling removes the mean loss but not this
+dispersion (\res{acc.stochret/mit/s0.05/t1e+05}\% against \res{acc.ret/mit/85C/t1e+05}\% for
+deterministic drift at $\sigma_{E_a}=0.05$~eV and $10^5$~s). We also no longer apply drift to the
+attention buffers, which are rewritten for every input.
+
+\begin{comment}3. The statistical basis of several mitigation results is not very convincing; e.g.\ the
+IR-drop analysis uses only 36 images.\end{comment}
+\resp We agree. Because the crossbar network is linear, we now compute each array's exact
+transfer matrix once and evaluate every token by a matrix product; this equals the per-token
+MNA solve to $10^{-15}$ (Section~S3) and makes the full test set tractable. All accuracies use
+all $10{,}000$ test images with $95\%$ intervals and, for stochastic points, five independent
+chip instances. The example quoted by the reviewer changes from $66.7\%\rightarrow88.9\%$ on
+$36$ images to $\res{acc.ir/base/R8.0}\%\ \res{ci.ir/base/R8.0}\rightarrow
+\res{acc.ir/mit/R8.0}\%\ \res{ci.ir/mit/R8.0}$ on $10{,}000$ images.
+
+\begin{comment}4. Position the novelty as transformer-specific integration and device-to-system
+co-analysis.\end{comment}
+\resp We agree and have rewritten the introduction accordingly. It now states that the
+individual components (macro-models, MNA, IR-drop compensation, redundancy, fault-aware mapping,
+retention correction) are established, mostly for CNNs, and that the contribution is their
+transformer-specific integration and a device-to-system co-analysis of one trained network,
+including the treatment of the dynamic attention arrays.
+
+\begin{comment}5. Some figures seem to be drawn with AI tools.\end{comment}
+\resp We thank the reviewer. The framework overview and the mitigation illustration of the
+original submission were prepared with the help of an image-generation tool. Both are replaced
+by vector schematics drawn in TikZ from the simulator definitions (Figures~\ref{M-fig:framework} and \ref{M-fig:mitillus}), and we
+added the mapping figure (Figure~\ref{M-fig:mapping}) and the circuit schematics (Figure~S1) in the same way. All
+data figures are generated directly from the result files by the released scripts.
+
+\bigskip
+We hope that the revised manuscript meets the reviewers' expectations, and we thank them again
+for comments that substantially improved the work.
+
+\medskip
+Sincerely,\\
+Ankush Kumar, on behalf of both authors
+\end{document}

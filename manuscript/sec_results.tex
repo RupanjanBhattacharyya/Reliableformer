@@ -1,0 +1,359 @@
+%============================ 4. TIER-1 SWEEP AND COST ============================
+\section{Tier-1 Device Sweep and Cost per Image}
+\label{sec:sweep}
+We sweep, one at a time from the nominal point (on/off $10$, $5$-bit ADC, $2$-bit
+cell, zero variation), the four device knobs a chip designer controls. Accuracy is
+measured on all $10{,}000$ test images through the NeuroSim inference path of the
+trained network, and cost comes from the token-aware macro-model of the same
+configuration (Table~\ref{tab:tier1}, Figure~\ref{fig:sweep}). The nominal point
+yields \res{t1.nom}\%, below the \res{acc.sw}\% reached with the deployed $8$-bit
+ADC.
+
+\emph{Definition of the cost figures.} The forward read energy per image is the
+dynamic energy that NeuroSim attributes to one inference of all $50$ layers, comprising crossbar
+reads, row drivers and multiplexers, ADCs, shift-and-add accumulation, buffers, the
+on-chip interconnect, and off-chip memory traffic. It excludes leakage, the rewriting
+of the attention buffers, and the digital non-linear units, which we report as separate
+rows of Table~\ref{tab:energy} and add to the total. Control logic is not modeled.
+
+\input{generated/tab_tier1}
+
+\subsection{The ADC dominates accuracy and cost}
+From $2$ to $8$ bits, accuracy climbs from \res{t1.adc2}\% to \res{t1.adc8}\%,
+steepest between $4$ and $6$ bits, while the energy per image grows from
+\res{hw.adc2.E} to \res{hw.adc8.E}~$\mu$J and the chip area from \res{hw.adc2.A} to
+\res{hw.adc8.A}~mm$^2$. At the $5$-bit nominal point the ADCs account for
+\res{ns.adcApct}\% of the area and \res{ns.adcEpct}\% of the read energy, and the
+interconnect for a further \res{ns.icApct}\% and \res{ns.icEpct}\%; the crossbar
+arrays themselves occupy only \res{ns.arrayApct}\% of the area and draw
+\res{ns.arrayEpct}\% of the energy (Table~\ref{tab:energy}). The converter is thus
+both the sharpest accuracy lever and the largest cost center, a dominance specific to
+ADC-based designs that ADC-less
+architectures~\cite{zhao2024lightcim,zhan2025perovskite,leroux2025gaincell} remove.
+
+\input{generated/tab_energy}
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fig_sweep.pdf}}
+\caption{\textbf{Tier-1 device sweep with per-image cost.} (a)~Accuracy versus ADC
+precision with Wilson $95\%$ intervals. (b)~Energy and latency per image versus ADC
+precision. (c)~Area breakdown versus ADC precision. (d)~Energy breakdown at the
+$5$-bit nominal point; starred rows are the separate estimates of Table~\ref{tab:energy}. (e)~Accuracy versus conductance variation $\sigma$, mean
+$\pm$ SD over four seeds. (f)~Accuracy and energy for $1$- and $2$-bit cells and for
+on/off ratios $2$, $10$, and $100$. Cost from the token-aware DNN$+$NeuroSim model in
+inference mode.}
+\label{fig:sweep}
+\end{figure*}
+
+\subsection{Cell precision, on/off ratio, and variation}
+The $2$-bit cell matches the accuracy of the $1$-bit cell (\res{t1.cell1}\%) with
+\res{hw.cell.Asave}\% less area and \res{hw.cell.Esave}\% less energy, because each
+weight occupies four instead of eight columns. The on/off ratio leaves accuracy and cost
+nearly flat between $2$ and $100$, because the macro-model subtracts a dummy reference
+column. Programming variation, in contrast, collapses accuracy at no hardware cost,
+from \res{t1.nom}\% to \res{t1.var0.05}\% and \res{t1.var0.1}\% for $\sigma=0.05$
+and $0.10$, and is the sharpest device risk. The same $\sigma$ is applied to every
+conductance here; the separate treatment of the rewritten $K^{\mathsf T}/V$ arrays,
+which are more write-noise sensitive~\cite{bhattacharjee2024clipformer}, follows in
+Section~\ref{sec:fast}.
+
+\subsection{Parameter scaling laws}
+\label{sec:scaling}
+The sweeps admit first-order scaling relations. An $N$-bit ADC has a per-read error
+$\propto 2^{-N}$, and each of the $L$ blocks contributes an independent quantization,
+so
+\begin{equation}
+\Delta\mathrm{Acc}_{\mathrm{ADC}} \;\propto\; L\,2^{-N_{\mathrm{ADC}}},
+\label{eq:scale-adc-acc}
+\end{equation}
+which is why a deep transformer needs a higher ADC precision than a shallow
+network~\cite{hizzani2026precision}. Between $4$ and $8$ bits the ADC area grows
+as $2^{\alpha N_{\mathrm{ADC}}}$ with $\alpha\approx\res{fit.alpha}$, so the accuracy
+benefit saturates while the cost keeps rising, the origin of the $5$--$6$-bit knee.
+The array area follows the column count, $A_{\mathrm{array}}\propto\lceil
+b/\mathrm{cellBit}\rceil$. Programming noise adds in quadrature over the fan-in $F$,
+\begin{equation}
+\sigma_{I_j}/\langle I_j\rangle \;\propto\; \gamma\sqrt{F},
+\label{eq:scale-var}
+\end{equation}
+explaining the steep collapse with $\gamma$ and the recovery
+$\gamma_{\mathrm{eff}}=\gamma/\sqrt{R}$ under $R$-replica redundancy. The cell voltage
+of an $M$-row column under IR-drop scales as
+\begin{equation}
+V_{\mathrm{cell}}/V_{\mathrm{ref}}\;\approx\;
+\big(1+\kappa\,M\,R_{\mathrm{line}}/R_{\mathrm{on}}\big)^{-1},
+\label{eq:scale-ir}
+\end{equation}
+so the on/off ratio and the absolute conductance window matter only through
+$R_{\mathrm{line}}/R_{\mathrm{on}}$.
+
+\subsection{Architecture-level comparison}
+Scheduling the per-layer NeuroSim primitives through the cascaded datapath shortens
+the encoder compute pipeline from \res{recat.Lbase} to \res{recat.Lrecat}~$\mu$s per
+image (\res{recat.speedup}$\times$) and lowers its energy by \res{recat.Esave}\%
+(Figure~\ref{fig:recat}). ADC sharing alone gives \res{recat.adcshare}$\times$ and
+the cascaded arrays alone \res{recat.cascade}$\times$. All configurations share the
+device operating point of Table~\ref{tab:tier1}, so these figures isolate the
+architectural contribution; the ratios changed by at most a few percent when the
+primitives were recomputed with the token-aware description.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=0.92\textwidth]{recat_combined.png}}
+\caption{\textbf{Cascaded datapath comparison, scheduled from the token-aware NeuroSim
+per-layer primitives.} (a)~Per-stage and overall speed-up normalized to the Baseline
+schedule. The cascaded datapath (ReCAT) reaches \res{recat.speedup}$\times$ against
+ReBERT \res{recat.rebert}$\times$ and ReTransformer \res{recat.retrans}$\times$.
+(b)~Energy normalized to the cascaded datapath. (c)~Technique ablation: ADC sharing,
+cascaded arrays, and both. (d)~Signed mapping: PRIME, ISAAC, and offset-binary.}
+\label{fig:recat}
+\end{figure*}
+
+%============================ 5. ARRAY PHYSICS ============================
+\section{Array-Physics Analysis on the Full Test Set}
+\label{sec:fast}
+Every crossbar VMM of the trained network is now evaluated by the engine of
+Section~\ref{sec:engine} on all $10{,}000$ test images (Figure~\ref{fig:fast}). With
+ideal arrays and $8$-bit AD/DA the network reaches \res{acc.ref/ideal_NB8_w8}\%, and
+\res{acc.ref/ideal_NB0_w0}\% without converter quantization, close to the software
+accuracy.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fig_fast.pdf}}
+\caption{\textbf{Array-physics analysis on all $10{,}000$ test images.} (a)~Top-electrode
+voltage map of a $64\times64$ crossbar at $R_{\mathrm{line}}=2\,\Omega$ (MNA).
+(b)~Normalized cell voltage versus line resistance for on/off ratios of $5$ to $100$, mean $\pm$ SD over the cells of random arrays.
+(c)~Relaxation of $16$ conductance levels at $85\,^{\circ}$C (Equation~\eqref{eq:ret}).
+(d)~Accuracy versus line resistance, baseline and mitigated. (e)~Accuracy versus on/off
+ratio under IR-drop. (f)~Accuracy versus retention time at $85$ and $125\,^{\circ}$C.
+(g)~Uniform and spatially random D2D variation. (h)~Stuck-at faults. (i)~Accuracy over
+weight and AD/DA precision. Error bars: Wilson $95\%$ intervals (deterministic points)
+or SD over five chip instances (stochastic points); some are smaller than the markers.}
+\label{fig:fast}
+\end{figure*}
+
+\subsection{IR-drop}
+With exact IR-drop on every weight array, accuracy is unaffected up to
+$R_{\mathrm{line}}=2\,\Omega$ (\res{acc.ir/base/R2.0}\%) and falls to
+\res{acc.ir/base/R5.0}\% at $5\,\Omega$ and \res{acc.ir/base/R8.0}\%
+\res{ci.ir/base/R8.0} at $8\,\Omega$ (Figure~\ref{fig:fast}d). Accuracy rises with the on/off ratio at fixed $\Gmax$ because
+a lower $\Gmin$ reduces the total column current and hence the voltage drop
+(Figure~\ref{fig:fast}e), consistent with Equation~\eqref{eq:scale-ir}.
+
+\subsection{Variation, faults, and converter precision}
+D2D variation degrades accuracy smoothly, to \res{acc.d2d/base/g0.2}\,$\pm$\,\res{sd.d2d/base/g0.2}\%
+at $\gamma=0.2$ over five chips, and spatially random severity is worse than a uniform
+spread of equal mean (Figure~\ref{fig:fast}g). Stuck-at faults are asymmetric: SA1
+cells, which add $\Gmax$ on top of mostly small weights, cost far more than SA0 cells
+(Figure~\ref{fig:fast}h); at the defect rates measured on a ReRAM
+array~\cite{chen2015rramdefect} the baseline falls to \res{acc.saf/base/measured}\%.
+Converter quantization compounds with depth and is irrecoverable below about three bits
+(Figure~\ref{fig:fast}i).
+
+\subsection{Retention: deterministic mean and stochastic dispersion}
+\label{sec:retention}
+At $85\,^{\circ}$C the deterministic relaxation of Equation~\eqref{eq:ret} leaves
+accuracy at \res{acc.ret/base/85C/t1e+04}\% after $10^4$~s and reduces it to
+\res{acc.ret/base/85C/t1e+05}\% after $10^5$~s (Figure~\ref{fig:fast}f). The rewritten $K^{\mathsf T}/V$ buffers hold
+data for one inference and are not drifted; drifting them as well would change the same
+points to \res{acc.retdyn/base/85C/t1e+04} and \res{acc.retdyn/base/85C/t1e+05}\%.
+
+Stochastic retention behaves differently from static D2D variation
+(Figure~\ref{fig:stochret}). Its spread is zero at programming time and grows with
+the drift itself, so for a given activation-energy dispersion $\sigma_{E_a}$ the loss
+appears only once the mean relaxation is under way, and it is concentrated in the
+cells that drift fastest. Time-aware scaling removes the mean but not this spread. At
+$\sigma_{E_a}=0.05$~eV and $10^5$~s the mitigated accuracy is
+\res{acc.stochret/mit/s0.05/t1e+05}\% against
+\res{acc.ret/mit/85C/t1e+05}\% for deterministic drift. The residual loss is the
+quantity a refresh policy must budget for.
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fig_stochret.pdf}}
+\caption{\textbf{Stochastic retention and sensitivity to the device parameters.}
+(a)~Accuracy versus time at $85\,^{\circ}$C for activation-energy dispersions
+$\sigma_{E_a}=0$, $0.03$, $0.05$, and $0.10$~eV, baseline (open) and with time-aware
+scaling (filled), mean $\pm$ SD over three chips. (b)~Accuracy after $10^5$ and
+$10^6$~s at $85\,^{\circ}$C versus $E_a$; the measured values of $1.09$ and
+$1.55$~eV~\cite{perez2019retention,jiang2016tachannel} are marked. (c)~Accuracy after
+one year versus temperature. (d)~Accuracy under IR-drop for three conductance windows.
+(e)~Accuracy under IR-drop for $32\times32$, $64\times64$, and $128\times128$
+crossbars.}
+\label{fig:stochret}
+\end{figure*}
+
+\subsection{Sensitivity to the device parameters}
+\label{sec:sens}
+Because several parameters are assumed rather than measured, we swept each over the
+range reported in the literature (Table~\ref{tab:params}, Figure~\ref{fig:stochret}).
+Retention is the most sensitive. After $10^5$~s at $85\,^{\circ}$C the baseline accuracy
+moves from \res{acc.sensEa/base/Ea1.0/t1e+05}\% at $E_a=1.0$~eV to
+\res{acc.sensEa/base/Ea1.4/t1e+05}\% at $1.4$~eV, and after one year from
+\res{acc.sensT/base/T27C/1yr}\% at $27\,^{\circ}$C to
+\res{acc.sensT/base/T57C/1yr}\% at $57\,^{\circ}$C, so unrefreshed operation at
+$85\,^{\circ}$C requires $E_a\gtrsim1.4$~eV, as measured for Ta-doped
+HfO$_2$~\cite{jiang2016tachannel}. Time-aware scaling restores the accuracy as long as
+the remaining conductance signal is resolvable (\res{acc.sensT/mit/T57C/1yr}\% after
+one year at $57\,^{\circ}$C) but not once the window has collapsed
+(\res{acc.sensT/mit/T85C/1yr}\% at $85\,^{\circ}$C). In this deterministic limit it
+overstates what is achievable, because the stochastic part of the drift is not removed
+(Section~\ref{sec:retention}). The stretch exponent changes the
+timing but not the ranking. IR-drop depends on the conductance window and the array
+size. At $R_{\mathrm{line}}=5\,\Omega$ the measured TaOx/HfOx window of
+$2$--$20\,\mu$S~\cite{yao2020mcnn} gives \res{acc.sensG/base/2-20uS/R5.0}\% against
+\res{acc.sensG/base/20-100uS/R5.0}\% for $20$--$100\,\mu$S, and $128\times128$ arrays
+lose more than $64\times64$ arrays (\res{acc.sensC/base/C128/R5.0} against
+\res{acc.sensC/base/C64/R5.0}\%). The qualitative conclusions, which non-ideality
+dominates and which countermeasure recovers it, are unchanged across these ranges.
+
+%============================ 6. MITIGATION ============================
+\section{Mitigated Design Pipeline}
+\label{sec:mitig}
+We built a \emph{separate} mitigated pipeline that reuses the physics of the analysis
+engine unchanged. Every countermeasure is individually toggleable, and with all
+disabled the pipeline reproduces the baseline arithmetic exactly, so every reported
+gain is attributable to the mitigations alone. Such a deployment-time route is known
+to be viable~\cite{li2024efficient}. The strategies are adopted
+(Table~\ref{tab:mitmap}, Figure~\ref{fig:mitillus}); their integration on the
+transformer and the measurement of their gains and costs are ours.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_mitigation.pdf}
+\caption{\textbf{Mitigation strategies as implemented in the simulation.} (a)~$R$-replica
+redundancy, whose replica currents are summed before one shared ADC read, and
+assignment of known SA1 cells to zero or wrong-polarity weights. (b)~Rows sorted by
+descending weight norm toward the drivers, and a per-tile digital gain $c$ obtained
+from an all-$V_{\mathrm{ref}}$ probe. (c)~Division of the static-array outputs by the
+predicted mean decay. SA0, stuck at $\Gmin$; SA1, stuck at $\Gmax$.}
+\label{fig:mitillus}
+\end{figure*}
+
+\subsection{Implemented countermeasures and their idealizations}
+\emph{IR-drop.} For each $G^{+}/G^{-}$ tile an all-ones probe $V_{\mathrm{ref}}$ is
+driven through the resistive network to form the scalar gain
+\begin{equation}
+c=\frac{\big\lVert (G^{+}-G^{-})^{\!\top} V_{\mathrm{ref}}\big\rVert_1}
+{\big\lVert I^{+}_{\mathrm{IR}}-I^{-}_{\mathrm{IR}}\big\rVert_1},
+\qquad c\in[1,4],
+\label{eq:ircal}
+\end{equation}
+by which the tile output is multiplied, and the tile rows are permuted in descending
+$\ell_2$ norm so that the most influential rows sit nearest the drivers.
+\emph{Variation.} Each weight is programmed into $R=3$ independent replicas whose
+currents are summed on the same bit line and scaled by $1/R$
+($\sigma\!\rightarrow\!\sigma/\sqrt{R}$). \emph{Retention.} The static-array outputs
+are divided by the predicted mean decay of Equation~\eqref{eq:ret}. \emph{Stuck-at
+faults.} SA1 faults are steered onto cells whose weight is zero or unused in that
+polarity, and the replicas dilute isolated faults. \emph{Converters.} The ADC is held
+at the accuracy knee rather than raised.
+
+These countermeasures rest on assumptions that a fabricated chip must provide. The
+calibration gain needs one probe measurement per tile and a stored coefficient. The
+retention scaling assumes that the elapsed time and temperature since programming are
+known, for example from an on-chip timer and sensor, and it corrects only the
+ensemble mean. The SA1 mapping assumes a fault map from post-fabrication test and a
+spare zero-weight or opposite-polarity cell for every faulty position; in the
+simulation an SA1 fault on a used cell is relocated without cost, which makes this
+countermeasure an upper bound. Redundancy is applied to the buffer arrays as well,
+which triples their write energy.
+
+\input{tab_mitmap}
+
+\subsection{Area and energy cost of the mitigations}
+\label{sec:mitcost}
+We priced each countermeasure with the macro-model (Figure~\ref{fig:mittradeoff}).
+\emph{Cell redundancy is the only mitigation with a first-order cost.} Sweeping $R$
+from $1$ to $5$ at $\gamma=0.3$ lifts accuracy from \res{acc.tr.g1}\% to
+\res{acc.tr.g5}\% with diminishing returns beyond $R\approx3$. A NeuroSim run with
+three row replicas per weight increases the chip area by \res{r3.Apct}\%, the read
+energy by \res{r3.Epct}\%, and the latency by \res{r3.Lpct}\%, and the replicas triple
+the buffer write energy. The cost is high because the replicated rows exceed the
+$64$-row sub-array and spill into additional sub-arrays, whose partial sums need their
+own conversions; summing all replicas on one bit line would avoid the extra
+conversions but needs taller sub-arrays, which aggravate IR-drop.
+\emph{The other mitigations are nearly
+free.} Calibration, remapping, retention scaling, and zero-weight mapping add per-tile
+scalars, a timer, or offline placement, well below $1\%$ of area and energy.
+\emph{Knee-point ADC operation is a net saving}: operating at $5$ rather than $8$ bits
+lowers the read energy from \res{ns8.E} to \res{ns.E}~$\mu$J and the area from
+\res{ns8.A} to \res{ns.A}~mm$^2$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_tradeoff.pdf}
+\caption{\textbf{Accuracy--cost trade-off of redundancy (all $10{,}000$ test images,
+mean $\pm$ SD over five chips).} (a)~D2D variation $\gamma=0.3$: accuracy versus the
+number of replicas $R$, with the area and energy increase of the macro-model at $R=3$,
+interpolated linearly for the other $R$.
+(b)~SA1 $2\%$: zero-weight mapping alone, then with $R$ replicas.}
+\label{fig:mittradeoff}
+\end{figure*}
+
+%============================ 7. RESULTS ============================
+\section{Results: Baseline versus Mitigated}
+\label{sec:results}
+Both pipelines are run under matched device conditions on all $10{,}000$ test images
+(Table~\ref{tab:mit}, Figure~\ref{fig:mit}). IR-drop is recovered almost completely:
+at $8\,\Omega$ the calibrated, remapped arrays reach \res{acc.ir/mit/R8.0}\%
+\res{ci.ir/mit/R8.0} from a baseline of \res{acc.ir/base/R8.0}\%, because the mean
+attenuation of a fixed array is deterministic. Retention is recovered to within
+about one point of the drift-free accuracy as long as the drift is deterministic,
+\res{acc.ret/base/85C/t1e+05}\% to \res{acc.ret/mit/85C/t1e+05}\% after $10^5$~s, but
+not its stochastic part (Section~\ref{sec:retention}). Variation and faults are
+recovered only partly. Redundancy lifts \res{acc.d2d/base/g0.2}\% to
+\res{acc.d2d/mit/g0.2}\% at $\gamma=0.2$, and SA1 faults at $2\%$ from
+\res{acc.saf/base/sa1/0.02}\% to \res{acc.saf/mit/sa1/0.02}\%, with the caveat that
+the SA1 mapping is an upper bound. At the measured defect rates the mitigated pipeline
+reaches \res{acc.saf/mit/measured}\%, so faults at that density must be screened or
+retrained around rather than absorbed.
+
+\input{generated/tab_mit}
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fig_mit.pdf}}
+\caption{\textbf{Baseline (red) versus mitigated (green) accuracy on all $10{,}000$ test
+images;} the shaded region is the recovered accuracy and the bars are Wilson $95\%$
+intervals or SD over chips. (a)~IR-drop versus line resistance. (b)~Uniform D2D
+variation with $R=3$. (c)~Spatially random variation. (d)~Retention at $85\,^{\circ}$C
+with time-aware scaling. (e)~Stuck-at faults, SA0 and SA1. (f)~On/off ratio under
+IR-drop at $R_{\mathrm{line}}=3\,\Omega$.}
+\label{fig:mit}
+\end{figure*}
+
+%============================ 8. INTERACTIONS ============================
+\section{Interactions between Non-Idealities}
+\label{sec:interact}
+Isolated sweeps cannot show whether non-idealities compound, so we ran a full $2^5$
+factorial experiment over converter precision ($8$ or $5$ bits), IR-drop ($0$ or
+$5\,\Omega$), D2D variation ($\gamma=0$ or $0.15$), retention ($0$ or $10^5$~s at
+$85\,^{\circ}$C), and SAF ($0$ or $1\%$ SA0 plus $1\%$ SA1), each with and without
+mitigation (Table~\ref{tab:fact}, Figure~\ref{fig:fact}). In the baseline, stuck-at
+faults and retention have the largest main effects (\res{fact.base.SAF} and
+\res{fact.base.RET} points), followed by the converter (\res{fact.base.NB}). The
+two-factor interactions are mostly positive, the strongest being \res{fact.top.base}.
+This is a floor effect: once one non-ideality has driven the accuracy to chance, a
+second cannot lower it further, so the losses are sub-additive and every corner with two
+strong effects sits near $10\%$ (all five present: \res{fact.base.allhigh}\%).
+Mitigation removes the IR-drop effect (\res{fact.mit.IR} points) and shrinks the
+retention effect to \res{fact.mit.RET} points, but faults become the dominant term
+(\res{fact.mit.SAF} points), and retention and faults now interact negatively
+(\res{fact.mit.RETxSAF} points). Time-aware scaling divides every output by the
+predicted decay, which also amplifies the error of stuck cells, whose conductance does
+not decay, so drift compensation and fault handling must be designed together. Removing
+one countermeasure at a time at a stress corner ($R_{\mathrm{line}}=5\,\Omega$,
+$\gamma=0.1$, $10^5$~s at $85\,^{\circ}$C, SA1 $0.2\%$; Figure~\ref{fig:fact}c) ranks
+them by contribution: \res{loo.rank}, the last two within the chip-to-chip spread. Even
+with every countermeasure on, this corner reaches only \res{acc.loo2/none}\% from a
+baseline of \res{acc.loo2/base}\%.
+
+\input{generated/tab_fact}
+
+\begin{figure*}[!t]
+\centerline{\includegraphics[width=1.0\textwidth]{fig_fact.pdf}}
+\caption{\textbf{Factorial interaction study ($2^5$ design, $2{,}000$ test images per run).}
+(a)~Main effects, baseline and mitigated. (b)~Two-factor interactions, baseline (upper
+triangle) and mitigated (lower triangle). (c)~Leave-one-out accuracy at the stress corner ($R_{\mathrm{line}}=5\,\Omega$,
+$\gamma=0.1$, $10^5$~s at $85\,^{\circ}$C, SA1 $0.2\%$) with every countermeasure on and
+with one removed, mean $\pm$ SD over three chips; dashed line, baseline.}
+\label{fig:fact}
+\end{figure*}

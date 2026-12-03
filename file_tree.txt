@@ -1,0 +1,283 @@
+.
+├── REVISION_PLAN.md
+├── SUBMISSION
+│   ├── Reliableformer_AIS_revised.pdf
+│   ├── Reliableformer_LaTeX_source.zip
+│   ├── Reliableformer_SI.pdf
+│   ├── Reliableformer_code_SI.zip
+│   └── Response_to_Reviewers.pdf
+├── code_release
+│   ├── Reliableformer
+│   │   ├── LICENSE.md
+│   │   ├── NeuroSIM
+│   │   ├── NeuroSIM_changes_vs_18289cb.diff
+│   │   ├── README.md
+│   │   ├── cifar
+│   │   ├── fast_analysis.py
+│   │   ├── fast_simulator.py
+│   │   ├── generate_cifar_analysis.sh
+│   │   ├── inference_fast.py
+│   │   ├── inference_mitigated.py
+│   │   ├── inference_transformer.py
+│   │   ├── launch_stageD.sh
+│   │   ├── log
+│   │   ├── manuscript_figures_CIFAR
+│   │   ├── mitigated_analysis.py
+│   │   ├── mitigated_simulator.py
+│   │   ├── models
+│   │   ├── modules
+│   │   ├── neurosim_token_aware.py
+│   │   ├── plot_recat.py
+│   │   ├── plot_style.py
+│   │   ├── plot_sweep.py
+│   │   ├── recat_arch_model.py
+│   │   ├── requirements.txt
+│   │   ├── revision_AISY-26-01629
+│   │   ├── revision_campaign.py
+│   │   ├── rf_engine.py
+│   │   ├── sweep_neurosim.py
+│   │   ├── sweep_results_CIFAR
+│   │   ├── tier1_accuracy.py
+│   │   ├── train_transformer.py
+│   │   └── utee
+│   └── Reliableformer_code_SI.zip
+├── figures
+│   ├── fig_circuits.aux
+│   ├── fig_circuits.log
+│   ├── fig_circuits.pdf
+│   ├── fig_circuits.tex
+│   ├── fig_circuits_crop-1.png
+│   ├── fig_circuits_prev-1.png
+│   ├── fig_framework.aux
+│   ├── fig_framework.log
+│   ├── fig_framework.pdf
+│   ├── fig_framework.tex
+│   ├── fig_framework_prev-1.png
+│   ├── fig_mapping.aux
+│   ├── fig_mapping.log
+│   ├── fig_mapping.pdf
+│   ├── fig_mapping.tex
+│   ├── fig_mapping_prev-1.png
+│   ├── fig_mitigation.aux
+│   ├── fig_mitigation.log
+│   ├── fig_mitigation.pdf
+│   ├── fig_mitigation.tex
+│   └── fig_mitigation_prev-1.png
+├── file_tree.txt
+├── literature
+│   ├── add_dois.py
+│   ├── cited_keys.txt
+│   ├── crossref_check.py
+│   ├── new_refs.txt
+│   ├── new_refs_crossref.jsonl
+│   ├── refs_in.bib
+│   └── refs_with_doi.bib
+├── logs
+│   ├── campaign.log
+│   ├── fact_fix.log
+│   ├── ns_R3.log
+│   ├── ns_adc2_cell2_onoff10.log
+│   ├── ns_adc3_cell2_onoff10.log
+│   ├── ns_adc4_cell2_onoff10.log
+│   ├── ns_adc5.log
+│   ├── ns_adc5_cell1_onoff10.log
+│   ├── ns_adc5_cell2_onoff100.log
+│   ├── ns_adc5_cell2_onoff2.log
+│   ├── ns_adc6_cell2_onoff10.log
+│   ├── ns_adc7_cell2_onoff10.log
+│   ├── ns_adc8_cell2_onoff10.log
+│   ├── ns_sweep.log
+│   ├── ns_write.log
+│   ├── ns_write_dyn.log
+│   ├── ns_write_dyn1.log
+│   ├── tier1_accuracy.log
+│   └── train_seeds.log
+├── manuscript
+│   ├── Fonts
+│   │   ├── Arial
+│   │   ├── Helvetica
+│   │   ├── Lato
+│   │   ├── MinionPro
+│   │   ├── MyriadPro
+│   │   ├── NewcenturySchoolBk
+│   │   ├── Stix
+│   │   └── Univers
+│   ├── LETTERSP.STY
+│   ├── NJDapacite.sty
+│   ├── NJDnatbib.sty
+│   ├── README_release.md
+│   ├── Reliableformer_AIS_original.pdf
+│   ├── Reliableformer_AIS_original.tex
+│   ├── Reliableformer_AIS_revised.aux
+│   ├── Reliableformer_AIS_revised.bbl
+│   ├── Reliableformer_AIS_revised.blg
+│   ├── Reliableformer_AIS_revised.log
+│   ├── Reliableformer_AIS_revised.pag
+│   ├── Reliableformer_AIS_revised.pdf
+│   ├── Reliableformer_AIS_revised.tex
+│   ├── Reliableformer_SI.aux
+│   ├── Reliableformer_SI.log
+│   ├── Reliableformer_SI.out
+│   ├── Reliableformer_SI.pdf
+│   ├── Reliableformer_SI.tex
+│   ├── Response_to_Reviewers.aux
+│   ├── Response_to_Reviewers.log
+│   ├── Response_to_Reviewers.out
+│   ├── Response_to_Reviewers.pdf
+│   ├── Response_to_Reviewers.tex
+│   ├── USG.cls
+│   ├── abstract.tex
+│   ├── algorithm.sty
+│   ├── algorithmicx.sty
+│   ├── amssymb.sty
+│   ├── appendix.sty
+│   ├── generated
+│   │   ├── numbers.tex
+│   │   ├── tabS_all.tex
+│   │   ├── tabS_layers.tex
+│   │   ├── tabS_life.tex
+│   │   ├── tabS_write.tex
+│   │   ├── tab_energy.tex
+│   │   ├── tab_fact.tex
+│   │   ├── tab_mit.tex
+│   │   └── tab_tier1.tex
+│   ├── images
+│   │   ├── 1p.pdf
+│   │   ├── 470174650_2205162459877152_4596130837187356217_n.jpg
+│   │   ├── Facebook_Logo-eps-converted-to.pdf
+│   │   ├── Facebook_Logo.eps
+│   │   ├── LinkedIn_Logo-eps-converted-to.pdf
+│   │   ├── LinkedIn_Logo.eps
+│   │   ├── ORCID_Logo-eps-converted-to.pdf
+│   │   ├── ORCID_Logo.eps
+│   │   ├── Research_badges.eps
+│   │   ├── Twitter_Logo-eps-converted-to.pdf
+│   │   ├── Twitter_Logo.eps
+│   │   ├── Wiley_logo-eps-converted-to.pdf
+│   │   ├── Wiley_logo.eps
+│   │   ├── Wiley_logo.svg
+│   │   ├── allergy-eps-converted-to.pdf
+│   │   ├── allergy.eps
+│   │   ├── bio_ankush_kumar.jpg
+│   │   ├── bio_rupanjan_bhattacharyya.png
+│   │   ├── box.eps
+│   │   ├── fast_adda_precision.png
+│   │   ├── fast_cafm_accuracy.png
+│   │   ├── fast_combined.png
+│   │   ├── fast_throughput_rows.png
+│   │   ├── fig_circuits.pdf
+│   │   ├── fig_fact.pdf
+│   │   ├── fig_fact.png
+│   │   ├── fig_fast.pdf
+│   │   ├── fig_fast.png
+│   │   ├── fig_framework.pdf
+│   │   ├── fig_mapping.pdf
+│   │   ├── fig_mit.pdf
+│   │   ├── fig_mit.png
+│   │   ├── fig_mitigation.pdf
+│   │   ├── fig_stochret.pdf
+│   │   ├── fig_stochret.png
+│   │   ├── fig_sweep.pdf
+│   │   ├── fig_sweep.png
+│   │   ├── fig_tradeoff.pdf
+│   │   ├── fig_tradeoff.png
+│   │   ├── mit_adda_precision.png
+│   │   ├── mit_combined.png
+│   │   ├── mit_tradeoff.png
+│   │   ├── mitigation_strategy_illustration.png
+│   │   ├── openaccess-eps-converted-to.pdf
+│   │   ├── openaccess.eps
+│   │   ├── recat_combined.png
+│   │   ├── reliableformer_framework_updated.png
+│   │   ├── sweep_combined.png
+│   │   ├── toc_graphic.pdf
+│   │   └── toc_graphic.png
+│   ├── manuscript_refs_ais.bib
+│   ├── mk.sh
+│   ├── mla.sty
+│   ├── natbib.sty
+│   ├── refs_revised.bib
+│   ├── sec_discussion.tex
+│   ├── sec_foundations.tex
+│   ├── sec_intro.tex
+│   ├── sec_methods.tex
+│   ├── sec_results.tex
+│   ├── tab_compare.tex
+│   ├── tab_layers.tex
+│   ├── tab_mitmap.tex
+│   ├── tab_ops.tex
+│   ├── tab_params.tex
+│   ├── tab_train.tex
+│   └── wileyNJD-Chicago.bst
+├── results
+│   ├── campaign.jsonl
+│   ├── neurosim_token_aware
+│   │   ├── adc2_cell2_onoff10
+│   │   ├── adc3_cell2_onoff10
+│   │   ├── adc4_cell2_onoff10
+│   │   ├── adc5_cell1_onoff10
+│   │   ├── adc5_cell2_onoff10
+│   │   ├── adc5_cell2_onoff100
+│   │   ├── adc5_cell2_onoff10_R3
+│   │   ├── adc5_cell2_onoff2
+│   │   ├── adc6_cell2_onoff10
+│   │   ├── adc7_cell2_onoff10
+│   │   ├── adc8_cell2_onoff10
+│   │   ├── layers
+│   │   ├── layers_R3
+│   │   ├── write_adc5
+│   │   ├── write_dyn1_adc5
+│   │   └── write_dyn_adc5
+│   ├── recat_token_aware
+│   │   ├── recat_arch_energy.png
+│   │   ├── recat_arch_speedup.png
+│   │   ├── recat_combined.png
+│   │   ├── recat_mapping_scheme.png
+│   │   ├── recat_results.csv
+│   │   └── recat_tech_ablation.png
+│   └── tier1_accuracy.jsonl
+├── revision_campaign.py
+├── revision_campaign.py:Zone.Identifier
+├── scripts
+│   ├── build_release.sh
+│   ├── make_figures.py
+│   ├── make_outputs.py
+│   ├── run_fact_fix.py
+│   ├── run_neurosim_sweep.sh
+│   ├── run_ns_redundancy.sh
+│   ├── test_engine.py
+│   ├── test_fp32.py
+│   └── test_fp32_vs_fp64.py
+└── train_seeds
+    ├── run_seeds.sh
+    ├── seed118
+    │   ├── NeuroSim_Output.csv
+    │   ├── NeuroSim_Results_Each_Epoch
+    │   ├── PythonWrapper_Output.csv
+    │   ├── cifar
+    │   ├── delta_dist.csv
+    │   ├── layer_record
+    │   ├── log
+    │   ├── models
+    │   ├── modules
+    │   ├── train_seed118.log
+    │   ├── train_transformer.py
+    │   ├── utee
+    │   └── weight_dist.csv
+    ├── seed119
+    │   ├── NeuroSim_Output.csv
+    │   ├── NeuroSim_Results_Each_Epoch
+    │   ├── PythonWrapper_Output.csv
+    │   ├── cifar
+    │   ├── delta_dist.csv
+    │   ├── layer_record
+    │   ├── log
+    │   ├── models
+    │   ├── modules
+    │   ├── train_seed119.log
+    │   ├── train_transformer.py
+    │   ├── utee
+    │   └── weight_dist.csv
+    └── seeds_done.txt
+
+65 directories, 216 files

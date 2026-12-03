@@ -1,0 +1,16 @@
+{"label": "nominal", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.0, "seed": 0, "correct": 6804, "n": 10000, "acc": 68.04, "time_s": 452.33718037605286}
+{"label": "vari0.05_s0", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.05, "seed": 0, "correct": 5089, "n": 10000, "acc": 50.89, "time_s": 633.014003276825}
+{"label": "vari0.1_s0", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.1, "seed": 0, "correct": 2256, "n": 10000, "acc": 22.56, "time_s": 622.8152730464935}
+{"label": "vari0.15_s0", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.15, "seed": 0, "correct": 1422, "n": 10000, "acc": 14.22, "time_s": 609.3955314159393}
+{"label": "vari0.2_s0", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.2, "seed": 0, "correct": 1176, "n": 10000, "acc": 11.76, "time_s": 575.3660552501678}
+{"label": "vari0.3_s0", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.3, "seed": 0, "correct": 1046, "n": 10000, "acc": 10.46, "time_s": 616.6065790653229}
+{"label": "vari0.05_s1", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.05, "seed": 1, "correct": 5112, "n": 10000, "acc": 51.12, "time_s": 632.3754515647888}
+{"label": "vari0.1_s1", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.1, "seed": 1, "correct": 2296, "n": 10000, "acc": 22.96, "time_s": 626.6760506629944}
+{"label": "vari0.15_s1", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.15, "seed": 1, "correct": 1470, "n": 10000, "acc": 14.7, "time_s": 628.0245325565338}
+{"label": "vari0.2_s1", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.2, "seed": 1, "correct": 1191, "n": 10000, "acc": 11.91, "time_s": 624.9996883869171}
+{"label": "vari0.3_s1", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.3, "seed": 1, "correct": 1084, "n": 10000, "acc": 10.84, "time_s": 627.4094252586365}
+{"label": "vari0.05_s2", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.05, "seed": 2, "correct": 5105, "n": 10000, "acc": 51.05, "time_s": 624.5080661773682}
+{"label": "vari0.1_s2", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.1, "seed": 2, "correct": 2378, "n": 10000, "acc": 23.78, "time_s": 629.7513618469238}
+{"label": "vari0.15_s2", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.15, "seed": 2, "correct": 1482, "n": 10000, "acc": 14.82, "time_s": 631.1499676704407}
+{"label": "vari0.2_s2", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.2, "seed": 2, "correct": 1214, "n": 10000, "acc": 12.14, "time_s": 629.5315616130829}
+{"label": "vari0.3_s2", "onoff": 10.0, "adc": 5, "cell": 2, "vari": 0.3, "seed": 2, "correct": 1081, "n": 10000, "acc": 10.81, "time_s": 630.7904140949249}

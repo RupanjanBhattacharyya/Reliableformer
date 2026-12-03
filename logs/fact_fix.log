@@ -1,0 +1,62 @@
+fan_in     48, float_limit 0.250000, quant limit 0.25, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+fan_in    384, float_limit 0.088388, quant limit 0.08838834764831845, scale 1.0
+fan_in    192, float_limit 0.125000, quant limit 0.125, scale 1.0
+Loaded checkpoint: log/transformer_cifar10/ADCprecision=8/ablate=True/batch_size=128/c2cVari=0.003/cellBit=2/cutmix=1.0/d2dVari=0.0/decreasing_lr=20,28/detect=0/error_quant=hw_row/fp_sanity=False/grad_clip=1.0/grad_scale=1.0/inference=0/init_bits=16/label_smoothing=0.1/lr=0.0005/max_level=4/mixup=0.8/neurosim_every=10/nonlinearityLTD=1.46/nonlinearityLTP=1.75/onoffratio=10.0/scale_aware_w=True/seed=117/strong_aug=1/subArray=64/t=0.0/tag=/target=0.0/v=0.0/vari=0.0/vit_depth=6/vit_dim=192/vit_dropout=0.1/vit_droppath=0.1/vit_ff=384/vit_heads=6/vit_patch=4/warmup_epochs=10/weight_decay=0.05/wl_activate=8/wl_error=8/wl_grad=8/wl_weight=8/best-190.pth
+[1/23] fact/base/00110           19.35 sd  1.73    93s
+[2/23] fact/mit/00110            76.75 sd  1.65    80s
+[3/23] fact/base/00111           10.35 sd  3.33    77s
+[4/23] fact/mit/00111            13.85 sd  1.21    94s
+[5/23] fact/base/01110           14.90 sd  0.95   123s
+[6/23] fact/mit/01110            74.47 sd  2.28   131s
+[7/23] fact/base/01111           10.57 sd  3.93   123s
+[8/23] fact/mit/01111            11.65 sd  0.95   147s
+[9/23] fact/base/10110           15.32 sd  0.74    74s
+[10/23] fact/mit/10110            42.53 sd  1.36    84s
+[11/23] fact/base/10111           10.28 sd  3.10    77s
+[12/23] fact/mit/10111            13.18 sd  1.36    94s
+[13/23] fact/base/11110           13.75 sd  0.61   124s
+[14/23] fact/mit/11110            44.73 sd  4.48   132s
+[15/23] fact/base/11111           10.65 sd  3.91   123s
+[16/23] fact/mit/11111            11.42 sd  1.14   148s
+[17/23] loo2/base                 11.33 sd  1.93   126s
+[18/23] loo2/none                 31.85 sd  4.68   143s
+[19/23] loo2/redundancy           29.22 sd  7.23   128s
+[20/23] loo2/sens_remap           34.15 sd  3.95   144s
+[21/23] loo2/saf_zero_map         20.05 sd  3.02   142s
+[22/23] loo2/ret_compensate       16.90 sd  0.28   147s
+[23/23] loo2/ir_calibrate         31.32 sd  4.34   139s

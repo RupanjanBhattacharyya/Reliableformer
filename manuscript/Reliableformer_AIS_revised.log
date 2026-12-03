@@ -1,0 +1,2236 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.6.19)  27 NOV 2026 05:30
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**Reliableformer_AIS_revised
+(./Reliableformer_AIS_revised.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./USG.cls
+Document Class: USG 2024/05/07 v6.0 Standard LaTeX document class for Journal
+\job@temptoken=\toks17
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/fleqn.clo
+File: fleqn.clo 2016/12/29 v1.2b Standard LaTeX option (flush left equations)
+\mathindent=\skip48
+Applying: [2015/01/01] Make \[ robust on input line 50.
+LaTeX Info: Redefining \[ on input line 51.
+Already applied: [0000/00/00] Make \[ robust on input line 62.
+Applying: [2015/01/01] Make \] robust on input line 74.
+LaTeX Info: Redefining \] on input line 75.
+Already applied: [0000/00/00] Make \] robust on input line 83.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@section=\count188
+\c@subsection=\count189
+\c@subsubsection=\count190
+\c@paragraph=\count191
+\c@subparagraph=\count192
+\c@figure=\count193
+\c@table=\count194
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/dashrule/dashrule.sty
+Package: dashrule 2013/03/28 v1.3 Dashed rules
+
+(/usr/share/texlive/texmf-dist/tex/latex/ifmtarg/ifmtarg.sty
+Package: ifmtarg 2018/04/16 v1.2b check for an empty argument
+)
+\c@hdr@segments=\count195
+)
+(/usr/share/texlive/texmf-dist/tex/latex/etex-pkg/etex.sty
+Package: etex 2016/08/01 v2.7 eTeX basic definition package (PEB,DPC)
+\et@xins=\count196
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen141
+\Gin@req@width=\dimen142
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
+\c@tracingmulticols=\count197
+
+
+Package multicol Warning: May not work with the twocolumn option on input line 
+143.
+
+\mult@box=\box51
+\multicol@leftmargin=\dimen143
+\c@unbalance=\count198
+\c@collectmore=\count199
+Normal \count register pool exhausted, switching to extended pool.
+\doublecol@number=\count277
+\multicoltolerance=\count278
+\multicolpretolerance=\count279
+\full@width=\dimen144
+\page@free=\dimen145
+\premulticols=\dimen146
+\postmulticols=\dimen147
+\multicolsep=\skip51
+\multicolbaselineskip=\skip52
+\partial@page=\box52
+\last@line=\box53
+\mc@boxedresult=\box54
+\maxbalancingoverflow=\dimen148
+\mult@rightbox=\box55
+\mult@grightbox=\box56
+\mult@firstbox=\box57
+\mult@gfirstbox=\box58
+\@tempa=\box59
+\@tempa=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\c@minrows=\count280
+\c@columnbadness=\count281
+\c@finalcolumnbadness=\count282
+\last@try=\dimen149
+\multicolovershoot=\dimen150
+\multicolundershoot=\dimen151
+\mult@nat@firstbox=\box95
+\colbreak@box=\box96
+\mc@col@check@num=\count283
+) (/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip53
+\multirow@cntb=\count284
+\multirow@dima=\skip54
+\bigstrutjot=\dimen152
+)
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty
+Package: cuted 2021/10/04 v2.0 Mixing onecolumn and twocolumn modes
+\At@ViperColsBreak=\toks19
+\preCutedStrip=\toks20
+\postCutedStrip=\toks21
+\cuted@@tempbox@a=\box97
+\cuted@@tempbox@c=\box98
+\cuted@@tempbox@var=\box99
+\hold@viper=\box100
+\@viper=\box101
+\cuted@@varbox@a=\box102
+\cuted@@varbox@c=\box103
+\cuted@@tempdim@spread=\dimen153
+\cuted@@tempdim@a=\dimen154
+\cuted@@tempdim@b=\dimen155
+\ht@hold@viper=\dimen156
+\ht@viper=\dimen157
+\var@@pagediscards@ht=\dimen158
+\stripsep=\skip55
+\viper@penalty=\count285
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/changepage/changepage.sty
+Package: changepage 2009/10/20 v1.0c check page and change page layout
+\c@cp@cntr=\count286
+\cp@tempcnt=\count287
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count288
+\calc@Bcount=\count289
+\calc@Adimen=\dimen159
+\calc@Bdimen=\dimen160
+\calc@Askip=\skip56
+\calc@Bskip=\skip57
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count290
+\calc@Cskip=\skip58
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count291
+\float@exts=\toks22
+\float@box=\box104
+\@float@everytoks=\toks23
+\@floatcapt=\box105
+)
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/floatpag.sty
+Package: floatpag 2021/10/04 v2.0 Different pagestyles on float pages
+)
+(/usr/share/texlive/texmf-dist/tex/latex/dblfloatfix/dblfloatfix.sty
+Package: dblfloatfix 2012/12/31 v1.0a (JAW)
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/fixltx2e.sty
+Package: fixltx2e 2016/12/29 v2.1a fixes to LaTeX (obsolete)
+Applying: [2015/01/01] Old fixltx2e package on input line 46.
+
+
+Package fixltx2e Warning: fixltx2e is not required with releases after 2015
+(fixltx2e)                All fixes are now in the LaTeX kernel.
+(fixltx2e)                See the latexrelease package for details.
+
+Already applied: [0000/00/00] Old fixltx2e package on input line 53.
+)
+\@dblbotnum=\count292
+\c@dblbotnumber=\count293
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count294
+\rotFPtop=\skip59
+\rotFPbot=\skip60
+\rot@float@box=\box106
+\rot@mess@toks=\toks24
+)
+(/usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box107
+\UL@hyphenbox=\box108
+\UL@skip=\skip61
+\UL@hook=\toks25
+\UL@height=\dimen161
+\UL@pe=\count295
+\UL@pixel=\dimen162
+\ULC@box=\box109
+Package: ulem 2019/11/18
+\ULdepth=\dimen163
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks26
+)
+(/usr/share/texlive/texmf-dist/tex/generic/soul/soul.sty
+Package: soul 2023-06-14 v3.1 Permit use of UTF-8 characters in soul (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/soul/soul-ori.sty
+Package: soul-ori 2023-06-14 v3.1 letterspacing/underlining (mf)
+\SOUL@word=\toks27
+\SOUL@lasttoken=\toks28
+\SOUL@syllable=\toks29
+\SOUL@cmds=\toks30
+\SOUL@buffer=\toks31
+\SOUL@token=\toks32
+\SOUL@syllgoal=\dimen164
+\SOUL@syllwidth=\dimen165
+\SOUL@charkern=\dimen166
+\SOUL@hyphkern=\dimen167
+\SOUL@dimen=\dimen168
+\SOUL@dimeni=\dimen169
+\SOUL@minus=\count296
+\SOUL@comma=\count297
+\SOUL@apo=\count298
+\SOUL@grave=\count299
+\SOUL@spaceskip=\skip62
+\SOUL@ttwidth=\dimen170
+\SOUL@uldp=\dimen171
+\SOUL@ulht=\dimen172
+)
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+))
+(./LETTERSP.STY
+\naturalwidth=\dimen173
+\naturaldepth=\dimen174
+\naturalheight=\dimen175
+\l@tterspacebox=\box110
+\l@tterspacetoks=\toks33
+) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2024/01/07 v24.1 The Babel package
+\babel@savecnt=\count300
+\U@D=\dimen176
+\l@unhyphenated=\language9
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count301
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 11.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-01-20 v7.01h Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count302
+)
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count303
+)
+\@linkdim=\dimen177
+\Hy@linkcounter=\count304
+\Hy@pagecounter=\count305
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count306
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-01-20 v7.01h Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4179.
+Package hyperref Info: Link nesting OFF on input line 4184.
+Package hyperref Info: Hyper index ON on input line 4187.
+Package hyperref Info: Plain pages OFF on input line 4194.
+Package hyperref Info: Backreferencing OFF on input line 4199.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4446.
+\c@Hy@tempcnt=\count307
+LaTeX Info: Redefining \url on input line 4784.
+\XeTeXLinkMargin=\dimen178
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count308
+\Field@Width=\dimen179
+\Fld@charsize=\dimen180
+Package hyperref Info: Hyper figures OFF on input line 6063.
+Package hyperref Info: Link nesting OFF on input line 6068.
+Package hyperref Info: Hyper index ON on input line 6071.
+Package hyperref Info: backreferencing OFF on input line 6078.
+Package hyperref Info: Link coloring OFF on input line 6083.
+Package hyperref Info: Link coloring with OCG OFF on input line 6088.
+Package hyperref Info: PDF/A mode OFF on input line 6093.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count309
+\c@Item=\count310
+\c@Hfootnote=\count311
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-01-20 v7.01h Hyperref driver for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count312
+\c@bookmark@seq@number=\count313
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip63
+)
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 286.
+Package hyperref Info: Option `colorlinks' set `true' on input line 286.
+
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
+)
+\BKM@id=\count314
+))
+(/usr/share/texlive/texmf-dist/tex/latex/subfig/subfig.sty
+Package: subfig 2005/06/28 ver: 1.3 subfig package
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen181
+\captionmargin=\dimen182
+\caption@leftmargin=\dimen183
+\caption@rightmargin=\dimen184
+\caption@width=\dimen185
+\caption@indent=\dimen186
+\caption@parindent=\dimen187
+\caption@hangindent=\dimen188
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count315
+\c@continuedfloat=\count316
+Package caption Info: changepage package is loaded.
+\caption@adjustwidth@hsize=\dimen189
+\caption@adjustwidth@linewidth=\dimen190
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: rotating package is loaded.
+)
+\c@KVtest=\count317
+\sf@farskip=\skip64
+\sf@captopadj=\dimen191
+\sf@capskip=\skip65
+\sf@nearskip=\skip66
+\c@subfigure=\count318
+\c@subfigure@save=\count319
+\c@lofdepth=\count320
+\c@subtable=\count321
+\c@subtable@save=\count322
+\c@lotdepth=\count323
+\sf@top=\skip67
+\sf@bottom=\skip68
+)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/twoopt.sty
+Package: twoopt 2016/05/16 v1.6 Definitions with two optional arguments (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/footmisc/footmisc.sty
+Package: footmisc 2023/07/05 v6.0f a miscellany of footnote facilities
+\FN@temptoken=\toks34
+\footnotemargin=\dimen192
+\@outputbox@depth=\dimen193
+Package footmisc Info: Declaring symbol style bringhurst on input line 696.
+Package footmisc Info: Declaring symbol style chicago on input line 704.
+Package footmisc Info: Declaring symbol style wiley on input line 713.
+Package footmisc Info: Declaring symbol style lamport-robust on input line 724.
+
+Package footmisc Info: Declaring symbol style lamport* on input line 744.
+Package footmisc Info: Declaring symbol style lamport*-robust on input line 765
+.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen194
+\ar@mcellbox=\box111
+\extrarowheight=\dimen195
+\NC@list=\toks35
+\extratabsurround=\skip69
+\backup@length=\skip70
+\ar@cellbox=\box112
+)
+\TX@col@width=\dimen196
+\TX@old@table=\dimen197
+\TX@old@col=\dimen198
+\TX@target=\dimen199
+Normal \dimen register pool exhausted, switching to extended pool.
+\TX@delta=\dimen256
+\TX@cols=\count324
+\TX@ftn=\toks36
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xargs/xargs.sty
+Package: xargs 2008/03/22 v1.1  extended macro definitions  (mpg)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks37
+\XKV@tempa@toks=\toks38
+)
+\XKV@depth=\count325
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+\xargs@max=\count326
+\xargs@toksa=\toks39
+\xargs@toksb=\toks40
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2024/01/10 version 6.2.0 text color boxes
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks41
+\pgfutil@tempdima=\dimen257
+\pgfutil@tempdimb=\dimen258
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box113
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks42
+\pgfkeys@temptoks=\toks43
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks44
+))
+\pgf@x=\dimen259
+\pgf@y=\dimen260
+\pgf@xa=\dimen261
+\pgf@ya=\dimen262
+\pgf@xb=\dimen263
+\pgf@yb=\dimen264
+\pgf@xc=\dimen265
+\pgf@yc=\dimen266
+\pgf@xd=\dimen267
+\pgf@yd=\dimen268
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count327
+\c@pgf@countb=\count328
+\c@pgf@countc=\count329
+\c@pgf@countd=\count330
+\t@pgf@toka=\toks45
+\t@pgf@tokb=\toks46
+\t@pgf@tokc=\toks47
+\pgf@sys@id@count=\count331
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count332
+\pgfsyssoftpath@bigbuffer@items=\count333
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen269
+\pgfmath@count=\count334
+\pgfmath@box=\box114
+\pgfmath@toks=\toks48
+\pgfmath@stack@operand=\toks49
+\pgfmath@stack@operation=\toks50
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count335
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen270
+\pgf@picmaxx=\dimen271
+\pgf@picminy=\dimen272
+\pgf@picmaxy=\dimen273
+\pgf@pathminx=\dimen274
+\pgf@pathmaxx=\dimen275
+\pgf@pathminy=\dimen276
+\pgf@pathmaxy=\dimen277
+\pgf@xx=\dimen278
+\pgf@xy=\dimen279
+\pgf@yx=\dimen280
+\pgf@yy=\dimen281
+\pgf@zx=\dimen282
+\pgf@zy=\dimen283
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen284
+\pgf@path@lasty=\dimen285
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen286
+\pgf@shorten@start@additional=\dimen287
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box115
+\pgf@hbox=\box116
+\pgf@layerbox@main=\box117
+\pgf@picture@serial@count=\count336
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen288
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen289
+\pgf@pt@y=\dimen290
+\pgf@pt@temp=\dimen291
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen292
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen293
+\pgf@sys@shading@range@num=\count337
+\pgf@shadingcount=\count338
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box118
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box119
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen294
+\pgf@nodesepend=\dimen295
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2023-11-06 v1.5v LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks51
+\verbatim@line=\toks52
+\verbatim@in@stream=\read4
+)
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+)
+\@envbody=\toks53
+)
+\tcb@titlebox=\box120
+\tcb@upperbox=\box121
+\tcb@lowerbox=\box122
+\tcb@phantombox=\box123
+\c@tcbbreakpart=\count339
+\c@tcblayer=\count340
+\c@tcolorbox@number=\count341
+\l__tcobox_tmpa_box=\box124
+\l__tcobox_tmpa_dim=\dimen296
+\tcb@temp=\box125
+\tcb@temp=\box126
+\tcb@temp=\box127
+\tcb@temp=\box128
+)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box129
+\sift@deathcycles=\count342
+\@vwid@loff=\dimen297
+\@vwid@roff=\dimen298
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/dcolumn.sty
+Package: dcolumn 2023/07/08 v1.06 decimal alignment package (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/home/rupanjan/texmf/tex/latex/stix2-type1/stix2.sty
+Package: stix2 2021/01/14 v2.0.2-latex STIX Two fonts support package
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+LaTeX Font Info:    Changing ? sub-encoding to TS1/0 on input line 78.
+)
+Now handling font encoding LS1 ...
+... no UTF-8 mapping file for font encoding LS1
+Now handling font encoding LS2 ...
+... no UTF-8 mapping file for font encoding LS2
+LaTeX Font Info:    Redeclaring symbol font `letters' on input line 78.
+LaTeX Font Info:    Encoding `OML' has changed to `LS1' for symbol font
+(Font)              `letters' in the math version `normal' on input line 78.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> LS1/stix2/m/it on input line 78.
+LaTeX Font Info:    Encoding `OML' has changed to `LS1' for symbol font
+(Font)              `letters' in the math version `bold' on input line 78.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> LS1/stix2/m/it on input line 78.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 79.
+LaTeX Font Info:    Encoding `OT1' has changed to `LS1' for symbol font
+(Font)              `operators' in the math version `normal' on input line 79.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> LS1/stix2/m/n on input line 79.
+LaTeX Font Info:    Encoding `OT1' has changed to `LS1' for symbol font
+(Font)              `operators' in the math version `bold' on input line 79.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> LS1/stix2/m/n on input line 79.
+\symbold-operators=\mathgroup4
+LaTeX Font Info:    Redeclaring symbol font `symbols' on input line 81.
+LaTeX Font Info:    Encoding `OMS' has changed to `LS1' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 81.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> LS1/stix2scr/m/n on input line 81.
+LaTeX Font Info:    Encoding `OMS' has changed to `LS1' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 81.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> LS1/stix2scr/m/n on input line 81.
+\symsymbols2=\mathgroup5
+\symsymbols3=\mathgroup6
+\symsymbols4=\mathgroup7
+\symintegrals=\mathgroup8
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 86.
+LaTeX Font Info:    Encoding `OMX' has changed to `LS2' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 8
+6.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> LS2/stix2ex/m/n on input line 86.
+LaTeX Font Info:    Encoding `OMX' has changed to `LS2' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 86.
+
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> LS2/stix2ex/m/n on input line 86.
+\symarrows1=\mathgroup9
+\symarrows2=\mathgroup10
+\symarrows3=\mathgroup11
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  LS1/stix2/m/it --> LS1/stix2/b/it on input line 90.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  LS1/stix2/m/n --> LS1/stix2/b/n on input line 91.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  LS1/stix2scr/m/n --> LS1/stix2scr/b/n on input line 92.
+
+LaTeX Font Info:    Overwriting symbol font `symbols2' in version `bold'
+(Font)                  LS1/stix2frak/m/n --> LS1/stix2frak/b/n on input line 9
+3.
+LaTeX Font Info:    Overwriting symbol font `symbols3' in version `bold'
+(Font)                  LS1/stix2bb/m/n --> LS1/stix2bb/b/n on input line 94.
+LaTeX Font Info:    Overwriting symbol font `symbols4' in version `bold'
+(Font)                  LS1/stix2bb/m/it --> LS1/stix2bb/b/it on input line 95.
+
+LaTeX Font Info:    Overwriting symbol font `integrals' in version `bold'
+(Font)                  LS2/stix2cal/m/n --> LS2/stix2cal/b/n on input line 96.
+
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  LS2/stix2ex/m/n --> LS2/stix2ex/b/n on input line 97.
+LaTeX Font Info:    Overwriting symbol font `arrows1' in version `bold'
+(Font)                  LS1/stix2sf/m/n --> LS1/stix2sf/b/n on input line 98.
+LaTeX Font Info:    Overwriting symbol font `arrows2' in version `bold'
+(Font)                  LS1/stix2sf/m/it --> LS1/stix2sf/b/it on input line 99.
+
+LaTeX Font Info:    Overwriting symbol font `arrows3' in version `bold'
+(Font)                  LS2/stix2tt/m/n --> LS2/stix2tt/b/n on input line 100.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 101.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 107.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 109.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 226.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 697.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 698.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 699.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 700.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 701.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 702.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 703.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 704.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 706.
+LaTeX Font Info:    Redeclaring math accent \check on input line 707.
+LaTeX Font Info:    Redeclaring math accent \vec on input line 715.
+LaTeX Font Info:    Redeclaring math accent \widehat on input line 727.
+LaTeX Font Info:    Redeclaring math accent \widetilde on input line 728.
+LaTeX Info: Redefining \vdots on input line 1517.
+LaTeX Info: Redefining \cdots on input line 1521.
+LaTeX Font Info:    Redeclaring math symbol \mathsterling on input line 1977.
+LaTeX Info: Redefining \not on input line 2141.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2023/03/13 v3.1a Micro-typographical refinements (RS)
+\MT@toks=\toks54
+\MT@tempbox=\box130
+\MT@count=\count343
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1059.
+LaTeX Info: Redefining \leftprotrusion on input line 1060.
+\MT@prot@toks=\toks55
+LaTeX Info: Redefining \rightprotrusion on input line 1078.
+LaTeX Info: Redefining \textls on input line 1368.
+\MT@outer@kern=\dimen299
+LaTeX Info: Redefining \textmicrotypecontext on input line 1988.
+\MT@listname@count=\count344
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2023/03/13 v3.1a Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 902.
+LaTeX Info: Redefining \lslig on input line 902.
+\MT@outer@space=\skip71
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2023/03/13 v3.1a microtype main configuration file (RS)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count345
+\Gm@cntv=\count346
+\c@Gm@tempcnt=\count347
+\Gm@bindingoffset=\dimen300
+\Gm@wd@mp=\dimen301
+\Gm@odd@mp=\dimen302
+\Gm@even@mp=\dimen303
+\Gm@layoutwidth=\dimen304
+\Gm@layoutheight=\dimen305
+\Gm@layouthoffset=\dimen306
+\Gm@layoutvoffset=\dimen307
+\Gm@dimlist=\toks56
+)
+\parindentvalue=\dimen308
+\pageheight=\dimen309
+\rulecount=\count348
+\leftcolrulepos=\dimen310
+\rightcolrulepos=\dimen311
+\artopleftskipdim=\dimen312
+\@xmlpage=\write4
+\c@spagecounter=\count349
+\c@lpagecounter=\count350
+LaTeX Info: Redefining \rm on input line 688.
+LaTeX Info: Redefining \sf on input line 689.
+LaTeX Info: Redefining \tt on input line 690.
+LaTeX Info: Redefining \bf on input line 691.
+LaTeX Info: Redefining \it on input line 692.
+LaTeX Info: Redefining \em on input line 693.
+LaTeX Info: Redefining \sl on input line 694.
+LaTeX Info: Redefining \sc on input line 695.
+LaTeX Info: Redefining \cal on input line 696.
+LaTeX Info: Redefining \mit on input line 697.
+\corrauthcount=\count351
+\authfncnt=\count352
+\authfnTmpCnt=\count353
+\aufootnotemark=\box131
+\authmarkbox=\box132
+\c@affn=\count354
+\addcount=\count355
+\c@lastauthor=\count356
+\emailcount=\count357
+\foot@titlepage@raise@skip=\skip72
+\lastauthorcnt=\count358
+\JELinfocount=\count359
+\commaJELinfocount=\count360
+\JELinfotempcount=\count361
+\tempJELinfocount=\count362
+\abs@boxa=\box133
+\abs@boxb=\box134
+\abs@boxc=\box135
+\abs@dima=\dimen313
+\abs@dimb=\dimen314
+\abs@dimc=\dimen315
+\adjtitleskip=\skip73
+
+(/usr/share/texlive/texmf-dist/tex/latex/tikzpagenodes/tikzpagenodes.sty
+Package: tikzpagenodes 2012/09/16 v1.1 Special PGF/TikZ nodes for areas of the 
+page
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen316
+\pgffor@skip=\dimen317
+\pgffor@stack=\toks57
+\pgffor@toks=\toks58
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count363
+\pgfplotmarksize=\dimen318
+)
+\tikz@lastx=\dimen319
+\tikz@lasty=\dimen320
+\tikz@lastxsaved=\dimen321
+\tikz@lastysaved=\dimen322
+\tikz@lastmovetox=\dimen323
+\tikz@lastmovetoy=\dimen324
+\tikzleveldistance=\dimen325
+\tikzsiblingdistance=\dimen326
+\tikz@figbox=\box136
+\tikz@figbox@bg=\box137
+\tikz@tempbox=\box138
+\tikz@tempbox@bg=\box139
+\tikztreelevel=\count364
+\tikznumberofchildren=\count365
+\tikznumberofcurrentchild=\count366
+\tikz@fig@count=\count367
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count368
+\pgfmatrixcurrentcolumn=\count369
+\pgf@matrix@numberofcolumns=\count370
+)
+\tikz@expandcount=\count371
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count372
+LaTeX Info: Redefining \checkoddpage on input line 45.
+))
+\c@chapter=\count373
+\secruleskip=\skip74
+\rhverticalsep=\skip75
+
+(./NJDnatbib.sty
+Package: NJDnatbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip76
+\bibsep=\skip77
+LaTeX Info: Redefining \cite on input line 700.
+\c@NAT@ctr=\count374
+)
+\c@scheme=\count375
+
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen327
+\lightrulewidth=\dimen328
+\cmidrulewidth=\dimen329
+\belowrulesep=\dimen330
+\belowbottomsep=\dimen331
+\aboverulesep=\dimen332
+\abovetopsep=\dimen333
+\cmidrulesep=\dimen334
+\cmidrulekern=\dimen335
+\defaultaddspace=\dimen336
+\@cmidla=\count376
+\@cmidlb=\count377
+\@aboverulesep=\dimen337
+\@belowrulesep=\dimen338
+\@thisruleclass=\count378
+\@lastruleclass=\count379
+\@thisrulewidth=\dimen339
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip78
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks59
+\ex@=\dimen340
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen341
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count380
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count381
+\leftroot@=\count382
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count383
+\DOTSCASE@=\count384
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+\Mathstrutbox@=\box140
+\strutbox@=\box141
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen342
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count385
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+\c@MaxMatrixCols=\count386
+\dotsspace@=\muskip17
+\c@parentequation=\count387
+\dspbrk@lvl=\count388
+\tag@help=\toks60
+\row@=\count389
+\column@=\count390
+\maxfields@=\count391
+\andhelp@=\toks61
+\eqnshift@=\dimen343
+\alignsep@=\dimen344
+\tagshift@=\dimen345
+\tagwidth@=\dimen346
+\totwidth@=\dimen347
+\lineht@=\dimen348
+\@envbody=\toks62
+\multlinegap=\skip79
+\multlinetaggap=\skip80
+\mathdisplay@stack=\toks63
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks64
+\thm@bodyfont=\toks65
+\thm@headfont=\toks66
+\thm@notefont=\toks67
+\thm@headpunct=\toks68
+\thm@preskip=\skip81
+\thm@postskip=\skip82
+\thm@headsep=\skip83
+\dth@everypar=\toks69
+)
+(/usr/share/texlive/texmf-dist/tex/latex/boites/boites.sty
+File: boites.sty 
+Package: boites 2013/11/21 v1.1 Colored, framed and breakable across pages boxe
+s
+\bk@bxb=\box142
+\bk@bxa=\box143
+\bk@lcnt=\count392
+) (./amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup12
+\symAMSb=\mathgroup13
+)
+
+Package amssymb Warning: The 'amssymb' package is redundant when you are using 
+the 'stix' package, so I'm not going to load amssymb.
+
+)
+\c@theorem=\count393
+\c@construction=\count394
+\c@estimate=\count395
+\c@lemma=\count396
+\c@corollary=\count397
+\c@result=\count398
+\c@algth=\count399
+\c@proposition=\count400
+\c@hypothesis=\count401
+\c@experiment=\count402
+\c@LWrule=\count403
+\c@procedure=\count404
+\c@assertion=\count405
+\c@axiom=\count406
+\c@conjecture=\count407
+\c@criterion=\count408
+\c@reduction=\count409
+\c@sublemma=\count410
+\c@case=\count411
+\c@remark=\count412
+\c@notation=\count413
+\c@answer=\count414
+\c@base=\count415
+\c@claim=\count416
+\c@ccomment=\count417
+\c@subproof=\count418
+\c@conclusion=\count419
+\c@observation=\count420
+\c@subcase=\count421
+\c@step=\count422
+\c@summary=\count423
+\c@definition=\count424
+\c@condition=\count425
+\c@property=\count426
+\c@problem=\count427
+\c@fact=\count428
+\c@assumption=\count429
+\c@eexample=\count430
+\c@model=\count431
+\c@affirmation=\count432
+\c@application=\count433
+\c@convention=\count434
+\c@discussion=\count435
+\c@exercise=\count436
+\c@question=\count437
+\c@scholium=\count438
+\c@terminology=\count439
+\c@printcitcnt=\count440
+\c@@pps=\count441
+\c@@ppsavesec=\count442
+\c@@ppsaveapp=\count443
+\labelwidthi=\dimen349
+\labelwidthii=\dimen350
+\labelwidthiii=\dimen351
+\labelwidthiv=\dimen352
+\@maxlistdepth=\count444
+ (./algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+\@float@every@algorithm=\toks70
+\c@algorithm=\count445
+) (./algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count446
+\c@ALG@rem=\count447
+\c@ALG@nested=\count448
+\ALG@tlm=\skip84
+\ALG@thistlm=\skip85
+\c@ALG@Lnr=\count449
+\c@ALG@blocknr=\count450
+\c@ALG@storecount=\count451
+\c@ALG@tmpcounter=\count452
+\ALG@tmplength=\skip86
+) (/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count453
+\lst@gtempboxa=\box144
+\lst@token=\toks71
+\lst@length=\count454
+\lst@currlwidth=\dimen353
+\lst@column=\count455
+\lst@pos=\count456
+\lst@lostspace=\dimen354
+\lst@width=\dimen355
+\lst@newlines=\count457
+\lst@lineno=\count458
+\lst@maxwidth=\dimen356
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count459
+\lst@skipnumbers=\count460
+\lst@framebox=\box145
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/alltt.sty
+Package: alltt 2021/01/29 v2.0g defines alltt environment
+)
+\jnlcitationbox=\box146
+\jnlcithsize=\dimen357
+
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen358
+\WF@size=\dimen359
+\c@WF@wrappedlines=\count461
+\WF@box=\box147
+\WF@everypar=\toks72
+Package: wrapfig 2003/01/31  v 3.6
+)
+\wraplines=\count462
+\@authorfigbox=\box148
+\@authorfigboxdim=\skip87
+\biofigadjskip=\skip88
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/afterpage.sty
+Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
+\AP@output=\toks73
+\AP@partial=\box149
+\AP@footins=\box150
+))
+(/usr/share/texlive/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty
+Package: anyfontsize 2007/11/22 anyfontsize.sty by pts
+)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
+\everycr=\toks74
+\minrowclearance=\skip89
+\rownum=\count463
+)
+(/usr/share/texlive/texmf-dist/tex/latex/steinmetz/steinmetz.sty
+Package: steinmetz 2009/06/14 v1.0 Steinmetz symbol for electrotechnics
+
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.sty
+Package: pict2e 2020/09/30 v0.4b Improved picture commands (HjG,RN,JT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.cfg
+File: pict2e.cfg 2016/02/05 v0.1u pict2e configuration for teTeX/TeXLive
+)
+Package pict2e Info: Driver file: pdftex.def on input line 112.
+Package pict2e Info: Driver file for pict2e: p2e-pdftex.def on input line 114.
+
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/p2e-pdftex.def
+File: p2e-pdftex.def 2016/02/05 v0.1u Driver-dependant file (RN,HjG,JT)
+)
+\pIIe@GRAPH=\toks75
+\@arclen=\dimen360
+\@arcrad=\dimen361
+\pIIe@tempdima=\dimen362
+\pIIe@tempdimb=\dimen363
+\pIIe@tempdimc=\dimen364
+\pIIe@tempdimd=\dimen365
+\pIIe@tempdime=\dimen366
+\pIIe@tempdimf=\dimen367
+)
+\stm@phasebox=\box151
+\stm@phasedp=\skip90
+\stm@phaseht=\skip91
+\stm@phasetot=\skip92
+\stm@phasewd=\skip93
+)
+(/usr/share/texlive/texmf-dist/tex/latex/needspace/needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip94
+\LTright=\skip95
+\LTpre=\skip96
+\LTpost=\skip97
+\LTchunksize=\count464
+\LTcapwidth=\dimen368
+\LT@head=\box152
+\LT@firsthead=\box153
+\LT@foot=\box154
+\LT@lastfoot=\box155
+\LT@gbox=\box156
+\LT@cols=\count465
+\LT@rows=\count466
+\c@LT@tables=\count467
+\c@LT@chunks=\count468
+\LT@p@ftn=\toks76
+)
+(./generated/numbers.tex)
+LaTeX Font Info:    Trying to load font information for T1+stix2 on input line 
+96.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/t1stix2.fd
+File: t1stix2.fd 2018/04/02 v2.0.0-latex stix2 T1 font definitions
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count469
+\l__pdf_internal_box=\box157
+)
+
+LaTeX Warning: Unused global option(s):
+    [ASNA,twocolumn].
+
+(./Reliableformer_AIS_revised.aux)
+\openout1 = `Reliableformer_AIS_revised.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 96.
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for LS1/stix2/m/n on input line 96.
+LaTeX Font Info:    Trying to load font information for LS1+stix2 on input line
+ 96.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls1stix2.fd
+File: ls1stix2.fd 2018/04/02 v2.0.0-latex stix2 LS1 font definitions
+)
+LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    Checking defaults for LS2/stix2/m/n on input line 96.
+LaTeX Font Info:    Trying to load font information for LS2+stix2 on input line
+ 96.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls2stix2.fd
+File: ls2stix2.fd 2018/04/02 v2.0.0-latex stix2 LS2 font definitions
+)
+LaTeX Font Info:    ... okay on input line 96.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count470
+\scratchdimen=\dimen369
+\scratchbox=\box158
+\nofMPsegments=\count471
+\nofMParguments=\count472
+\everyMPshowfont=\toks77
+\MPscratchCnt=\count473
+\MPscratchDim=\dimen370
+\MPnumerator=\count474
+\makeMPintoPDFobject=\count475
+\everyMPtoPDFconversion=\toks78
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 96.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: subfig package v1.3 is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: wrapfig package is loaded.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Info: Redefining \microtypecontext on input line 96.
+Package microtype Info: Applying patch `item' on input line 96.
+Package microtype Info: Applying patch `toc' on input line 96.
+Package microtype Info: Applying patch `eqnum' on input line 96.
+Package microtype Info: Applying patch `footnote' on input line 96.
+Package microtype Info: Applying patch `verbatim' on input line 96.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: No font expansion.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(45.5244pt, 506.45908pt, 45.5244pt)
+* v-part:(T,H,B)=(34.1433pt, 665.7945pt, 85.35826pt)
+* \paperwidth=597.50787pt
+* \paperheight=785.29605pt
+* \textwidth=506.45908pt
+* \textheight=665.7945pt
+* \oddsidemargin=-26.74559pt
+* \evensidemargin=-26.74559pt
+* \topmargin=-38.1267pt
+* \headheight=0.0pt
+* \headsep=0.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=121.0pt
+* \marginparsep=11.0pt
+* \columnsep=17.07164pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumntrue
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Info: Command `\dddot' is already robust on input line 96.
+LaTeX Info: Command `\ddddot' is already robust on input line 96.
+\c@lstlisting=\count476
+Package epstopdf Info: Source file: <./images/Wiley_logo.eps>
+(epstopdf)                    date: 2026-11-26 10:37:55
+(epstopdf)                    size: 413570 bytes
+(epstopdf)             Output file: <./images/Wiley_logo-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-11-26 10:37:55
+(epstopdf)                    size: 10191 bytes
+(epstopdf)             Command: <repstopdf --outfile=./images/Wiley_logo-eps-co
+nverted-to.pdf ./images/Wiley_logo.eps>
+(epstopdf)             \includegraphics on input line 120.
+Package epstopdf Info: Output file is already uptodate.
+
+
+pdfTeX warning: pdflatex (file ./images/Wiley_logo-eps-converted-to.pdf): PDF i
+nclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<./images/Wiley_logo-eps-converted-to.pdf, id=7, 611.28375pt x 127.47626pt>
+File: ./images/Wiley_logo-eps-converted-to.pdf Graphic file (type pdf)
+<use ./images/Wiley_logo-eps-converted-to.pdf>
+Package pdftex.def Info: ./images/Wiley_logo-eps-converted-to.pdf  used on inpu
+t line 120.
+(pdftex.def)             Requested size: 75.3998pt x 15.72246pt.
+LaTeX Font Info:    Trying to load font information for LS1+stix2scr on input l
+ine 120.
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls1stix2scr.fd
+File: ls1stix2scr.fd 2018/04/02 v2.0.0-latex stix2 script LS1 font definitions
+)
+LaTeX Font Info:    Trying to load font information for LS2+stix2ex on input li
+ne 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls2stix2ex.fd
+File: ls2stix2ex.fd 2018/04/02 v2.0.0-latex stix2 extentions LS2 font definitio
+ns
+)
+LaTeX Font Info:    Trying to load font information for LS1+stix2frak on input 
+line 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls1stix2frak.fd
+File: ls1stix2frak.fd 2018/04/02 v2.0.0-latex stix2 fraktur LS1 font definition
+s
+)
+LaTeX Font Info:    Trying to load font information for LS1+stix2bb on input li
+ne 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls1stix2bb.fd
+File: ls1stix2bb.fd 2018/04/02 v2.0.0-latex stix2 blackboard LS1 font definitio
+ns
+)
+LaTeX Font Info:    Trying to load font information for LS2+stix2cal on input l
+ine 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls2stix2cal.fd
+File: ls2stix2cal.fd 2018/04/02 v2.0.0-latex stix2 calligraphic LS2 font defini
+tions
+)
+LaTeX Font Info:    Trying to load font information for LS1+stix2sf on input li
+ne 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls1stix2sf.fd
+File: ls1stix2sf.fd 2018/04/02 v2.0.0-latex stix2 sans-serif LS1 font definitio
+ns
+)
+LaTeX Font Info:    Trying to load font information for LS2+stix2tt on input li
+ne 120.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ls2stix2tt.fd
+File: ls2stix2tt.fd 2018/04/02 v2.0.0-latex stix2 typewriter LS2 font definitio
+ns
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 120
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 120
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 120.
+ (./abstract.tex)
+<./images/fig_framework.pdf, id=9, 510.9519pt x 239.57103pt>
+File: ./images/fig_framework.pdf Graphic file (type pdf)
+<use ./images/fig_framework.pdf>
+Package pdftex.def Info: ./images/fig_framework.pdf  used on input line 124.
+(pdftex.def)             Requested size: 496.32773pt x 232.71992pt.
+(./sec_intro.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 28.
+
+
+Underfull \hbox (badness 2189) in paragraph at lines 18--35
+[]\T1/stix2/m/n/9.03374 Prior work cov-ers this problem only in parts. Transfor
+mer-
+ []
+
+
+Underfull \hbox (badness 1546) in paragraph at lines 18--35
+\T1/stix2/m/n/9.03374 em-u-la-tion, but its per-ovskite units are chem-i-cally 
+and ther-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[][] 
+ []
+
+
+Overfull \vbox (49.76738pt too high) has occurred while \output is active []
+
+LaTeX Font Info:    Trying to load font information for TS1+stix2 on input line
+ 36.
+
+(/home/rupanjan/texmf/tex/latex/stix2-type1/ts1stix2.fd
+File: ts1stix2.fd 2018/04/02 v2.0.0-latex stix2 TS1 font definitions
+)
+Package microtype Info: Character `textflorin ' is missing
+(microtype)             in font `TS1/stix2/m/n/6.25'.
+(microtype)             Ignoring protrusion settings for this character.
+ [1{/home/rupanjan/.texlive2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+home/rupanjan/texmf/fonts/enc/dvips/stix2-type1/stix2-t1.enc}{/home/rupanjan/te
+xmf/fonts/enc/dvips/stix2-type1/stix2-mathex.enc}{/home/rupanjan/texmf/fonts/en
+c/dvips/stix2-type1/stix2-mathrm.enc}
+
+\openout4 = `Reliableformer_AIS_revised.pag'.
+
+
+{/home/rupanjan/texmf/fonts/enc/dvips/stix2-type1/stix2-ts1.enc} <./images/Wile
+y_logo-eps-converted-to.pdf>]
+Underfull \hbox (badness 1584) in paragraph at lines 36--45
+\T1/stix2/m/n/9.03374 trained net-work. We call the re-sult-ing frame-work \T1/
+stix2/b/n/9.03374 Re-li-able-
+ []
+
+
+Underfull \hbox (badness 1389) in paragraph at lines 48--52
+ []\T1/stix2/b/n/9.03374 Token-aware map-ping of a com-plete ViT onto the
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 48--52
+ \T1/stix2/b/n/9.03374 cas-caded cross-bar dat-a-p-ath \T1/stix2/m/n/9.03374 in
+ DNN$\LS1/stix2/m/n/9.03374 +$\T1/stix2/m/n/9.03374 NeuroSim V2.1,
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+)
+(./sec_foundations.tex
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[2{/home/rupanjan/texmf/fonts/enc/dvips/stix2-type1/stix2-mathit.enc}{/home/rup
+anjan/texmf/fonts/enc/dvips/stix2-type1/stix2-mathsf.enc}{/home/rupanjan/texmf/
+fonts/enc/dvips/stix2-type1/stix2-mathscr.enc} <./images/fig_framework.pdf>])
+(./sec_methods.tex
+Underfull \hbox (badness 1038) in paragraph at lines 5--5
+ \T1/stix2/b/n/10 3.1 | []|  Toolchain, sim-u-la-tor ver-sion, and mod-i-fi-ca-
+
+ []
+
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 8
+.
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \hbox (badness 4217) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 The cir-cuit es-ti-mates use DNN$\LS1/stix2/m/n/9.03374 +
+$\T1/stix2/m/n/9.03374 NeuroSim V2.1 [[]] from
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 the pub-lic repos-i-tory [][]$https : / / github . com / 
+neurosim / DNN _
+ []
+
+
+Underfull \hbox (badness 1406) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 ary 2024), in its \T1/cmtt/m/n/9 Training_pytorch \T1/sti
+x2/m/n/9.03374 vari-ant. The C++ core
+ []
+
+
+Underfull \hbox (badness 3701) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 is com-piled with g++ 13.3 (\T1/cmtt/m/n/9 -O3 -fopenmp\T
+1/stix2/m/n/9.03374 ). All hard-ware
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 num-bers in this ar-ti-cle are ob-tained in in-fer-ence m
+ode
+ []
+
+
+Underfull \hbox (badness 6625) in paragraph at lines 7--19
+\T1/cmtt/m/n/9 = 2\T1/stix2/m/n/9.03374 , \T1/cmtt/m/n/9 accesstype = 1\T1/stix
+2/m/n/9.03374 ) with con-ven-tional weight map-ping
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 7--19
+\T1/stix2/m/n/9.03374 pli-fiers as ADCs (\T1/cmtt/m/n/9 SARADC = false\T1/stix2
+/m/n/9.03374 ), layer-by-layer ex-e-cu-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--37
+\T1/stix2/m/n/9.03374 (\T1/cmtt/m/n/9 models/ViT_CIFAR.py\T1/stix2/m/n/9.03374 
+, \T1/cmtt/m/n/9 models/quantized_attention.py\T1/stix2/m/n/9.03374 ),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--37
+\T1/stix2/m/n/9.03374 the token-aware layer writer (\T1/cmtt/m/n/9 neurosim_tok
+en_aware.py\T1/stix2/m/n/9.03374 ),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--37
+\T1/stix2/m/n/9.03374 and changed the quan-tiz-ers (\T1/cmtt/m/n/9 utee/wage_qu
+antizer.py\T1/stix2/m/n/9.03374 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--37
+\T1/stix2/m/n/9.03374 (\T1/cmtt/m/n/9 cifar/dataset.py\T1/stix2/m/n/9.03374 ). 
+The com-plete diff against com-mit
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 38--38
+ \T1/stix2/b/n/10 3.2 | []|  Map-ping the trans-former onto the macro-
+ []
+
+<./images/fig_mapping.pdf, id=197, 637.80084pt x 228.7496pt>
+File: ./images/fig_mapping.pdf Graphic file (type pdf)
+<use ./images/fig_mapping.pdf>
+Package pdftex.def Info: ./images/fig_mapping.pdf  used on input line 69.
+(pdftex.def)             Requested size: 496.32773pt x 178.01208pt.
+(./tab_ops.tex
+Underfull \hbox (badness 1194) in paragraph at lines 12--12
+[]|\T1/stix2/m/n/8 Patch em-bed-ding, $\LS1/stix2/m/it/8 W[]$\T1/stix2/m/n/8 , 
+$\LS1/stix2/m/it/8 W[]$\T1/stix2/m/n/8 , $\LS1/stix2/m/it/8 W[]$\T1/stix2/m/n/8
+ , $\LS1/stix2/m/it/8 W[]$\T1/stix2/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/stix2/m/n/8 Analog cross-bar, static
+ []
+
+
+Underfull \hbox (badness 4846) in paragraph at lines 14--14
+[]|\T1/stix2/m/n/8 Analog cross-bar, rewrit-
+ []
+
+
+Underfull \hbox (badness 1931) in paragraph at lines 22--22
+[]|\T1/stix2/m/n/8 Replica sum-ma-tion ($\LS1/stix2/m/it/8 R$\T1/stix2/m/n/8 -r
+eplica re-dun-
+ []
+
+
+Underfull \hbox (badness 4132) in paragraph at lines 22--22
+[]|\T1/stix2/m/n/8 Analog cur-rent sum-ma-
+ []
+
+
+Overfull \hbox (0.67908pt too wide) in paragraph at lines 8--26
+ [][] 
+ []
+
+) (./tab_layers.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[3]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[4 <./images/fig_mapping.pdf>] (./tab_params.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 180--185
+\T1/stix2/m/n/9.03374 The net-work is trained from scratch in Py-Torch with
+ []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[5{/home/rupanjan/texmf/fonts/enc/dvips/stix2-type1/stix2-mathcal.enc}{/home/ru
+panjan/texmf/fonts/enc/dvips/stix2-type1/stix2-mathbb.enc}] (./tab_train.tex
+Underfull \hbox (badness 10000) detected at line 3
+[]
+ []
+
+
+Underfull \hbox (badness 6559) in paragraph at lines 19--20
+[]|\T1/stix2/m/n/8 85.39% (seed 117, epoch 190), fi-nal epoch
+ []
+
+)) (./sec_results.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[6] (./generated/tab_tier1.tex) (./generated/tab_energy.tex)
+<./images/fig_sweep.pdf, id=382, 525.07863pt x 306.25684pt>
+File: ./images/fig_sweep.pdf Graphic file (type pdf)
+<use ./images/fig_sweep.pdf>
+Package pdftex.def Info: ./images/fig_sweep.pdf  used on input line 37.
+(pdftex.def)             Requested size: 506.45908pt x 295.40515pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<./images/recat_combined.png, id=390, 1589.2173pt x 700.7781pt>
+File: ./images/recat_combined.png Graphic file (type png)
+<use ./images/recat_combined.png>
+Package pdftex.def Info: ./images/recat_combined.png  used on input line 101.
+(pdftex.def)             Requested size: 465.94142pt x 205.45528pt.
+<./images/fig_fast.pdf, id=394, 512.71326pt x 443.61967pt>
+File: ./images/fig_fast.pdf Graphic file (type pdf)
+<use ./images/fig_fast.pdf>
+Package pdftex.def Info: ./images/fig_fast.pdf  used on input line 121.
+(pdftex.def)             Requested size: 506.45908pt x 438.22362pt.
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[7]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[8 <./images/fig_sweep.pdf>]
+<./images/fig_stochret.pdf, id=459, 522.12086pt x 135.26765pt>
+File: ./images/fig_stochret.pdf Graphic file (type pdf)
+<use ./images/fig_stochret.pdf>
+Package pdftex.def Info: ./images/fig_stochret.pdf  used on input line 171.
+(pdftex.def)             Requested size: 506.45908pt x 131.21565pt.
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[9 <./images/recat_combined.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<./images/fig_mitigation.pdf, id=481, 505.39915pt x 239.75774pt>
+File: ./images/fig_mitigation.pdf Graphic file (type pdf)
+<use ./images/fig_mitigation.pdf>
+Package pdftex.def Info: ./images/fig_mitigation.pdf  used on input line 221.
+(pdftex.def)             Requested size: 496.32773pt x 235.46217pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[10 <./images/fig_fast.pdf>] (./tab_mitmap.tex
+Underfull \hbox (badness 10000) detected at line 4
+[]
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[11 <./images/fig_stochret.pdf> <./images/fig_mitigation.pdf>])
+Underfull \hbox (badness 1484) in paragraph at lines 264--280
+\T1/stix2/m/it/9.03374 Cell re-dun-dancy is the only mit-i-ga-tion with a first
+-order cost.
+ []
+
+<./images/fig_tradeoff.pdf, id=659, 419.49748pt x 153.53442pt>
+File: ./images/fig_tradeoff.pdf Graphic file (type pdf)
+<use ./images/fig_tradeoff.pdf>
+Package pdftex.def Info: ./images/fig_tradeoff.pdf  used on input line 283.
+(pdftex.def)             Requested size: 455.81007pt x 166.83379pt.
+(./generated/tab_mit.tex
+Package microtype Info: Character `textflorin ' is missing
+(microtype)             in font `TS1/stix2/m/n/8'.
+(microtype)             Ignoring protrusion settings for this character.
+)
+<./images/fig_mit.pdf, id=664, 511.32721pt x 275.23206pt>
+File: ./images/fig_mit.pdf Graphic file (type pdf)
+<use ./images/fig_mit.pdf>
+Package pdftex.def Info: ./images/fig_mit.pdf  used on input line 313.
+(pdftex.def)             Requested size: 506.45908pt x 272.61496pt.
+ (./generated/tab_fact.tex)
+<./images/fig_fact.pdf, id=668, 511.77763pt x 161.63794pt>
+File: ./images/fig_fact.pdf Graphic file (type pdf)
+<use ./images/fig_fact.pdf>
+Package pdftex.def Info: ./images/fig_fact.pdf  used on input line 352.
+(pdftex.def)             Requested size: 506.45908pt x 159.9653pt.
+) (./sec_discussion.tex
+(./tab_compare.tex
+Overfull \hbox (2.15965pt too wide) in paragraph at lines 19--19
+[]|\T1/stix2/m/n/8 ReTransformer [[]]|  
+ []
+
+)
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[12]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[13 <./images/fig_tradeoff.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[14 <./images/fig_mit.pdf> <./images/fig_fact.pdf>])
+Underfull \hbox (badness 2165) in paragraph at lines 129--140
+\T1/stix2/m/n/9.03374 six-block, multi-head ViT trained with an 8-bit dat-a-p-a
+th is
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--156
+\T1/stix2/m/n/9.03374 The code, pa-ram-e-ter files, ran-dom seeds, trained chec
+k-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--156
+\T1/stix2/m/n/9.03374 point, pro-cessed re-sults, and the scripts that re-gen-e
+r-ate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--156
+\T1/stix2/m/n/9.03374 ev-ery figure and table are openly avail-able at [][]$htt
+ps :
+ []
+
+<./images/toc_graphic.pdf, id=838, 312.98033pt x 56.90552pt>
+File: ./images/toc_graphic.pdf Graphic file (type pdf)
+<use ./images/toc_graphic.pdf>
+Package pdftex.def Info: ./images/toc_graphic.pdf  used on input line 170.
+(pdftex.def)             Requested size: 312.98909pt x 56.90796pt.
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[15] (./Reliableformer_AIS_revised.bbl
+Underfull \hbox (badness 3229) in paragraph at lines 62--66
+[]\T1/stix2/m/n/8.5 X. Yang, B. Yan, H. Li, and Y. Chen. 2020.  ``Re-Trans-
+ []
+
+
+Underfull \hbox (badness 2197) in paragraph at lines 85--90
+[]\T1/stix2/m/n/8.5 F. Tu, Z. Wu, Y. Wang, et al.   ``TranCIM: Full-Digital
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[16]
+Underfull \hbox (badness 1400) in paragraph at lines 122--126
+\T1/stix2/m/n/8.5 in-memory ar-chi-tec-ture for neu-ral net-work com-pu-ta-tion
+ in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 160--164
+[]\T1/stix2/m/n/8.5 X. Peng, S. Huang, Y. Luo, X. Sun, and S. Yu. 2019.
+ []
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 160--164
+\T1/stix2/m/n/8.5 ``DNN+NeuroSim: An end-to-end bench-mark-ing frame-work
+ []
+
+
+Underfull \hbox (badness 6608) in paragraph at lines 160--164
+\T1/stix2/m/n/8.5 for compute-in-memory ac-cel-er-a-tors with ver-sa-tile de-vi
+ce
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 221--226
+[]\T1/stix2/m/n/8.5 S. N. Truong.   ``Memristor-CMOS hy-brid neu-ron cir-cuit
+ []
+
+
+Underfull \hbox (badness 3019) in paragraph at lines 229--233
+\T1/stix2/m/n/8.5 in-duced ac-cu-racy degra-da-tion in deep neu-ral net-works.'
+' ,
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 2435) in paragraph at lines 298--302
+[]\T1/stix2/m/n/8.5 D. Jok-sas, L. Muñoz-González, E. Lupu, and A. Mehonic.
+ []
+
+LaTeX Font Info:    Calculating math sizes for size <8.5> on input line 330.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[17 <./images/toc_graphic.pdf>]
+Underfull \hbox (badness 2368) in paragraph at lines 411--416
+[]\T1/stix2/m/n/8.5 M. Hiz-zani, M.-J. Yang, A. Heittmann, G. H. Hutchin-son,
+ []
+
+
+Underfull \hbox (badness 1184) in paragraph at lines 419--423
+\T1/stix2/m/n/8.5 Ar-chi-tec-tures for Ac-cel-er-at-ing Large Lan-guage Model I
+n-fer-
+ []
+
+)
+<./images/bio_rupanjan_bhattacharyya.png, id=876, 830.10126pt x 1066.98625pt>
+File: ./images/bio_rupanjan_bhattacharyya.png Graphic file (type png)
+<use ./images/bio_rupanjan_bhattacharyya.png>
+Package pdftex.def Info: ./images/bio_rupanjan_bhattacharyya.png  used on input
+ line 190.
+(pdftex.def)             Requested size: 63.69598pt x 82.50981pt.
+File: ./images/bio_rupanjan_bhattacharyya.png Graphic file (type png)
+<use ./images/bio_rupanjan_bhattacharyya.png>
+Package pdftex.def Info: ./images/bio_rupanjan_bhattacharyya.png  used on input
+ line 190.
+(pdftex.def)             Requested size: 63.69598pt x 82.50981pt.
+
+Underfull \hbox (badness 2205) in paragraph at lines 190--190
+\T1/stix2/m/n/9.03374 memory and neu-ro-mor-phic com-put-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<./images/bio_ankush_kumar.jpg, id=879, 677.53125pt x 752.8125pt>
+File: ./images/bio_ankush_kumar.jpg Graphic file (type jpg)
+<use ./images/bio_ankush_kumar.jpg>
+Package pdftex.def Info: ./images/bio_ankush_kumar.jpg  used on input line 205.
+
+(pdftex.def)             Requested size: 65.44131pt x 72.71257pt.
+File: ./images/bio_ankush_kumar.jpg Graphic file (type jpg)
+<use ./images/bio_ankush_kumar.jpg>
+Package pdftex.def Info: ./images/bio_ankush_kumar.jpg  used on input line 205.
+
+(pdftex.def)             Requested size: 65.44131pt x 72.71257pt.
+
+Underfull \hbox (badness 2846) in paragraph at lines 205--205
+\T1/stix2/m/n/9.03374 ogy, In-dian In-sti-tute of Tech-nol-ogy
+ []
+
+
+Underfull \hbox (badness 1668) in paragraph at lines 205--205
+\T1/stix2/m/n/9.03374 Roor-kee, In-dia, where he leads the
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 205--205
+\T1/stix2/m/n/9.03374 Nano-Intelligence Lab. His re-search
+ []
+
+
+Overfull \hbox (261.76537pt too wide) has occurred while \output is active
+[]| 
+ []
+
+[18 <./images/bio_rupanjan_bhattacharyya.png> <./images/bio_ankush_kumar.jpg>]
+(./Reliableformer_AIS_revised.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 38427 strings out of 476106
+ 697564 string characters out of 5793933
+ 1983975 words of memory out of 5000000
+ 59573 multiletter control sequences out of 15000+600000
+ 809252 words of font info for 274 fonts, out of 8000000 for 9000
+ 85 hyphenation exceptions out of 8191
+ 98i,14n,101p,1495b,700s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/rupanjan/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.
+602pk></home/rupanjan/texmf/fonts/type1/public/stix2-type1/STIX2Math.pfb></home
+/rupanjan/texmf/fonts/type1/public/stix2-type1/STIX2Text-Bold.pfb></home/rupanj
+an/texmf/fonts/type1/public/stix2-type1/STIX2Text-BoldItalic.pfb></home/rupanja
+n/texmf/fonts/type1/public/stix2-type1/STIX2Text-Italic.pfb></home/rupanjan/tex
+mf/fonts/type1/public/stix2-type1/STIX2Text-Regular.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/urw/helvetic/uhvro8a.pfb>
+Output written on Reliableformer_AIS_revised.pdf (18 pages, 3225273 bytes).
+PDF statistics:
+ 1137 PDF objects out of 1200 (max. 8388607)
+ 825 compressed objects within 9 object streams
+ 138 named destinations out of 1000 (max. 500000)
+ 12667 words of extra memory for PDF output out of 14400 (max. 10000000)
+

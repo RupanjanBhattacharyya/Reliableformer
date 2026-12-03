@@ -1,0 +1,2445 @@
+------------------------------ FloorPlan --------------------------------
+
+Tile and PE size are optimized to maximize memory utilization ( = memory mapped by synapse / total memory on chip)
+
+Desired Conventional Mapped Tile Storage Size: 512x512
+Desired Conventional PE Storage Size: 256x256
+User-defined SubArray Size: 64x64
+
+----------------- # of tile used for each layer -----------------
+layer1: 2
+layer2: 4
+layer3: 4
+layer4: 4
+layer5: 1
+layer6: 1
+layer7: 4
+layer8: 6
+layer9: 6
+layer10: 4
+layer11: 4
+layer12: 4
+layer13: 1
+layer14: 1
+layer15: 4
+layer16: 6
+layer17: 6
+layer18: 4
+layer19: 4
+layer20: 4
+layer21: 1
+layer22: 1
+layer23: 4
+layer24: 6
+layer25: 6
+layer26: 4
+layer27: 4
+layer28: 4
+layer29: 1
+layer30: 1
+layer31: 4
+layer32: 6
+layer33: 6
+layer34: 4
+layer35: 4
+layer36: 4
+layer37: 1
+layer38: 1
+layer39: 4
+layer40: 6
+layer41: 6
+layer42: 4
+layer43: 4
+layer44: 4
+layer45: 1
+layer46: 1
+layer47: 4
+layer48: 6
+layer49: 6
+layer50: 1
+
+----------------- Speed-up of each layer ------------------
+layer1: 2
+layer2: 1
+layer3: 1
+layer4: 1
+layer5: 8
+layer6: 8
+layer7: 1
+layer8: 1
+layer9: 1
+layer10: 1
+layer11: 1
+layer12: 1
+layer13: 8
+layer14: 8
+layer15: 1
+layer16: 1
+layer17: 1
+layer18: 1
+layer19: 1
+layer20: 1
+layer21: 8
+layer22: 8
+layer23: 1
+layer24: 1
+layer25: 1
+layer26: 1
+layer27: 1
+layer28: 1
+layer29: 8
+layer30: 8
+layer31: 1
+layer32: 1
+layer33: 1
+layer34: 1
+layer35: 1
+layer36: 1
+layer37: 8
+layer38: 8
+layer39: 1
+layer40: 1
+layer41: 1
+layer42: 1
+layer43: 1
+layer44: 1
+layer45: 8
+layer46: 8
+layer47: 1
+layer48: 1
+layer49: 1
+layer50: 16
+
+----------------- Utilization of each layer ------------------
+layer1: 0.421875
+layer2: 0.421875
+layer3: 0.421875
+layer4: 0.421875
+layer5: 0.75
+layer6: 0.75
+layer7: 0.421875
+layer8: 0.5625
+layer9: 0.5625
+layer10: 0.421875
+layer11: 0.421875
+layer12: 0.421875
+layer13: 0.75
+layer14: 0.75
+layer15: 0.421875
+layer16: 0.5625
+layer17: 0.5625
+layer18: 0.421875
+layer19: 0.421875
+layer20: 0.421875
+layer21: 0.75
+layer22: 0.75
+layer23: 0.421875
+layer24: 0.5625
+layer25: 0.5625
+layer26: 0.421875
+layer27: 0.421875
+layer28: 0.421875
+layer29: 0.75
+layer30: 0.75
+layer31: 0.421875
+layer32: 0.5625
+layer33: 0.5625
+layer34: 0.421875
+layer35: 0.421875
+layer36: 0.421875
+layer37: 0.75
+layer38: 0.75
+layer39: 0.421875
+layer40: 0.5625
+layer41: 0.5625
+layer42: 0.421875
+layer43: 0.421875
+layer44: 0.421875
+layer45: 0.75
+layer46: 0.75
+layer47: 0.421875
+layer48: 0.5625
+layer49: 0.5625
+layer50: 0.46875
+Memory Utilization of Whole Chip: 49.8975 % 
+
+---------------------------- FloorPlan Done ------------------------------
+
+
+
+-------------------------------------- Hardware Performance --------------------------------------
+-------------------- Estimation of Layer 1 ----------------------
+layer1's readLatency of Forward is: 47163.4ns
+layer1's readDynamicEnergy of Forward is: 454077pJ
+layer1's readLatency of Activation Gradient is: 0ns
+layer1's readDynamicEnergy of Activation Gradient is: 0pJ
+layer1's readLatency of Weight Gradient is: 0ns
+layer1's readDynamicEnergy of Weight Gradient is: 0pJ
+layer1's writeLatency of Weight Update is: 0ns
+layer1's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer1's PEAK readLatency of Forward is: 4434.01ns
+layer1's PEAK readDynamicEnergy of Forward is: 301829pJ
+layer1's PEAK readLatency of Activation Gradient is: 0ns
+layer1's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer1's PEAK readLatency of Weight Gradient is: 0ns
+layer1's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer1's PEAK writeLatency of Weight Update is: 0ns
+layer1's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer1's leakagePower is: 5.21128uW
+layer1's leakageEnergy is: 22243.2pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 2586.25ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 892.072ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 955.696ns
+----------- Buffer buffer latency is: 17881.5ns
+----------- Interconnect latency is: 24847.8ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 184480pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 86135.4pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 31213.1pJ
+----------- Buffer readDynamicEnergy is: 4816.99pJ
+----------- Interconnect readDynamicEnergy is: 145434pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 2 ----------------------
+layer2's readLatency of Forward is: 68743.8ns
+layer2's readDynamicEnergy of Forward is: 1.75695e+06pJ
+layer2's readLatency of Activation Gradient is: 0ns
+layer2's readDynamicEnergy of Activation Gradient is: 0pJ
+layer2's readLatency of Weight Gradient is: 0ns
+layer2's readDynamicEnergy of Weight Gradient is: 0pJ
+layer2's writeLatency of Weight Update is: 0ns
+layer2's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer2's PEAK readLatency of Forward is: 10028.5ns
+layer2's PEAK readDynamicEnergy of Forward is: 1.36364e+06pJ
+layer2's PEAK readLatency of Activation Gradient is: 0ns
+layer2's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer2's PEAK readLatency of Weight Gradient is: 0ns
+layer2's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer2's PEAK writeLatency of Weight Update is: 0ns
+layer2's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer2's leakagePower is: 9.82936uW
+layer2's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 837271pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136150pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 3 ----------------------
+layer3's readLatency of Forward is: 68743.8ns
+layer3's readDynamicEnergy of Forward is: 1.75719e+06pJ
+layer3's readLatency of Activation Gradient is: 0ns
+layer3's readDynamicEnergy of Activation Gradient is: 0pJ
+layer3's readLatency of Weight Gradient is: 0ns
+layer3's readDynamicEnergy of Weight Gradient is: 0pJ
+layer3's writeLatency of Weight Update is: 0ns
+layer3's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer3's PEAK readLatency of Forward is: 10028.5ns
+layer3's PEAK readDynamicEnergy of Forward is: 1.36388e+06pJ
+layer3's PEAK readLatency of Activation Gradient is: 0ns
+layer3's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer3's PEAK readLatency of Weight Gradient is: 0ns
+layer3's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer3's PEAK writeLatency of Weight Update is: 0ns
+layer3's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer3's leakagePower is: 9.82936uW
+layer3's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 837512pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136150pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 4 ----------------------
+layer4's readLatency of Forward is: 68743.8ns
+layer4's readDynamicEnergy of Forward is: 1.7572e+06pJ
+layer4's readLatency of Activation Gradient is: 0ns
+layer4's readDynamicEnergy of Activation Gradient is: 0pJ
+layer4's readLatency of Weight Gradient is: 0ns
+layer4's readDynamicEnergy of Weight Gradient is: 0pJ
+layer4's writeLatency of Weight Update is: 0ns
+layer4's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer4's PEAK readLatency of Forward is: 10028.5ns
+layer4's PEAK readDynamicEnergy of Forward is: 1.36389e+06pJ
+layer4's PEAK readLatency of Activation Gradient is: 0ns
+layer4's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer4's PEAK readLatency of Weight Gradient is: 0ns
+layer4's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer4's PEAK writeLatency of Weight Update is: 0ns
+layer4's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer4's leakagePower is: 9.82936uW
+layer4's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 837526pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136150pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 5 ----------------------
+layer5's readLatency of Forward is: 220280ns
+layer5's readDynamicEnergy of Forward is: 816771pJ
+layer5's readLatency of Activation Gradient is: 0ns
+layer5's readDynamicEnergy of Activation Gradient is: 0pJ
+layer5's readLatency of Weight Gradient is: 0ns
+layer5's readDynamicEnergy of Weight Gradient is: 0pJ
+layer5's writeLatency of Weight Update is: 0ns
+layer5's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer5's PEAK readLatency of Forward is: 6479.42ns
+layer5's PEAK readDynamicEnergy of Forward is: 415606pJ
+layer5's PEAK readLatency of Activation Gradient is: 0ns
+layer5's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer5's PEAK readLatency of Weight Gradient is: 0ns
+layer5's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer5's PEAK writeLatency of Weight Update is: 0ns
+layer5's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer5's leakagePower is: 2.62956uW
+layer5's leakageEnergy is: 105422pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.71ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 243334pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41420.9pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 6 ----------------------
+layer6's readLatency of Forward is: 296598ns
+layer6's readDynamicEnergy of Forward is: 793986pJ
+layer6's readLatency of Activation Gradient is: 0ns
+layer6's readDynamicEnergy of Activation Gradient is: 0pJ
+layer6's readLatency of Weight Gradient is: 0ns
+layer6's readDynamicEnergy of Weight Gradient is: 0pJ
+layer6's writeLatency of Weight Update is: 0ns
+layer6's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer6's PEAK readLatency of Forward is: 6613.21ns
+layer6's PEAK readDynamicEnergy of Forward is: 260920pJ
+layer6's PEAK readLatency of Activation Gradient is: 0ns
+layer6's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer6's PEAK readLatency of Weight Gradient is: 0ns
+layer6's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer6's PEAK writeLatency of Weight Update is: 0ns
+layer6's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer6's leakagePower is: 2.62956uW
+layer6's leakageEnergy is: 141946pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3879.96ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 134695pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28086.8pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 7 ----------------------
+layer7's readLatency of Forward is: 68743.8ns
+layer7's readDynamicEnergy of Forward is: 1.75394e+06pJ
+layer7's readLatency of Activation Gradient is: 0ns
+layer7's readDynamicEnergy of Activation Gradient is: 0pJ
+layer7's readLatency of Weight Gradient is: 0ns
+layer7's readDynamicEnergy of Weight Gradient is: 0pJ
+layer7's writeLatency of Weight Update is: 0ns
+layer7's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer7's PEAK readLatency of Forward is: 10028.5ns
+layer7's PEAK readDynamicEnergy of Forward is: 1.36063e+06pJ
+layer7's PEAK readLatency of Activation Gradient is: 0ns
+layer7's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer7's PEAK readLatency of Weight Gradient is: 0ns
+layer7's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer7's PEAK writeLatency of Weight Update is: 0ns
+layer7's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer7's leakagePower is: 9.82936uW
+layer7's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 834644pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 135771pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 8 ----------------------
+layer8's readLatency of Forward is: 64901.8ns
+layer8's readDynamicEnergy of Forward is: 2.58805e+06pJ
+layer8's readLatency of Activation Gradient is: 0ns
+layer8's readDynamicEnergy of Activation Gradient is: 0pJ
+layer8's readLatency of Weight Gradient is: 0ns
+layer8's readDynamicEnergy of Weight Gradient is: 0pJ
+layer8's writeLatency of Weight Update is: 0ns
+layer8's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer8's PEAK readLatency of Forward is: 11985ns
+layer8's PEAK readDynamicEnergy of Forward is: 2.05636e+06pJ
+layer8's PEAK readLatency of Activation Gradient is: 0ns
+layer8's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer8's PEAK readLatency of Weight Gradient is: 0ns
+layer8's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer8's PEAK writeLatency of Weight Update is: 0ns
+layer8's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer8's leakagePower is: 14.744uW
+layer8's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.2621e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 205116pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 9 ----------------------
+layer9's readLatency of Forward is: 75701.9ns
+layer9's readDynamicEnergy of Forward is: 3.46526e+06pJ
+layer9's readLatency of Activation Gradient is: 0ns
+layer9's readDynamicEnergy of Activation Gradient is: 0pJ
+layer9's readLatency of Weight Gradient is: 0ns
+layer9's readDynamicEnergy of Weight Gradient is: 0pJ
+layer9's writeLatency of Weight Update is: 0ns
+layer9's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer9's PEAK readLatency of Forward is: 11014.7ns
+layer9's PEAK readDynamicEnergy of Forward is: 2.78773e+06pJ
+layer9's PEAK readLatency of Activation Gradient is: 0ns
+layer9's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer9's PEAK readLatency of Weight Gradient is: 0ns
+layer9's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer9's PEAK writeLatency of Weight Update is: 0ns
+layer9's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer9's leakagePower is: 15.7774uW
+layer9's leakageEnergy is: 35234.1pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5172.79ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.7283e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 279035pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 10 ----------------------
+layer10's readLatency of Forward is: 68743.8ns
+layer10's readDynamicEnergy of Forward is: 1.76099e+06pJ
+layer10's readLatency of Activation Gradient is: 0ns
+layer10's readDynamicEnergy of Activation Gradient is: 0pJ
+layer10's readLatency of Weight Gradient is: 0ns
+layer10's readDynamicEnergy of Weight Gradient is: 0pJ
+layer10's writeLatency of Weight Update is: 0ns
+layer10's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer10's PEAK readLatency of Forward is: 10028.5ns
+layer10's PEAK readDynamicEnergy of Forward is: 1.36768e+06pJ
+layer10's PEAK readLatency of Activation Gradient is: 0ns
+layer10's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer10's PEAK readLatency of Weight Gradient is: 0ns
+layer10's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer10's PEAK writeLatency of Weight Update is: 0ns
+layer10's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer10's leakagePower is: 9.82936uW
+layer10's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 840880pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136585pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 11 ----------------------
+layer11's readLatency of Forward is: 68743.8ns
+layer11's readDynamicEnergy of Forward is: 1.76083e+06pJ
+layer11's readLatency of Activation Gradient is: 0ns
+layer11's readDynamicEnergy of Activation Gradient is: 0pJ
+layer11's readLatency of Weight Gradient is: 0ns
+layer11's readDynamicEnergy of Weight Gradient is: 0pJ
+layer11's writeLatency of Weight Update is: 0ns
+layer11's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer11's PEAK readLatency of Forward is: 10028.5ns
+layer11's PEAK readDynamicEnergy of Forward is: 1.36752e+06pJ
+layer11's PEAK readLatency of Activation Gradient is: 0ns
+layer11's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer11's PEAK readLatency of Weight Gradient is: 0ns
+layer11's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer11's PEAK writeLatency of Weight Update is: 0ns
+layer11's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer11's leakagePower is: 9.82936uW
+layer11's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 840717pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136585pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 12 ----------------------
+layer12's readLatency of Forward is: 68743.8ns
+layer12's readDynamicEnergy of Forward is: 1.76095e+06pJ
+layer12's readLatency of Activation Gradient is: 0ns
+layer12's readDynamicEnergy of Activation Gradient is: 0pJ
+layer12's readLatency of Weight Gradient is: 0ns
+layer12's readDynamicEnergy of Weight Gradient is: 0pJ
+layer12's writeLatency of Weight Update is: 0ns
+layer12's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer12's PEAK readLatency of Forward is: 10028.5ns
+layer12's PEAK readDynamicEnergy of Forward is: 1.36764e+06pJ
+layer12's PEAK readLatency of Activation Gradient is: 0ns
+layer12's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer12's PEAK readLatency of Weight Gradient is: 0ns
+layer12's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer12's PEAK writeLatency of Weight Update is: 0ns
+layer12's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer12's leakagePower is: 9.82936uW
+layer12's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 840836pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136585pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 13 ----------------------
+layer13's readLatency of Forward is: 220280ns
+layer13's readDynamicEnergy of Forward is: 814845pJ
+layer13's readLatency of Activation Gradient is: 0ns
+layer13's readDynamicEnergy of Activation Gradient is: 0pJ
+layer13's readLatency of Weight Gradient is: 0ns
+layer13's readDynamicEnergy of Weight Gradient is: 0pJ
+layer13's writeLatency of Weight Update is: 0ns
+layer13's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer13's PEAK readLatency of Forward is: 6479.2ns
+layer13's PEAK readDynamicEnergy of Forward is: 413679pJ
+layer13's PEAK readLatency of Activation Gradient is: 0ns
+layer13's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer13's PEAK readLatency of Weight Gradient is: 0ns
+layer13's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer13's PEAK writeLatency of Weight Update is: 0ns
+layer13's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer13's leakagePower is: 2.62956uW
+layer13's leakageEnergy is: 105421pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.49ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 241696pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41132.5pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 14 ----------------------
+layer14's readLatency of Forward is: 296599ns
+layer14's readDynamicEnergy of Forward is: 807019pJ
+layer14's readLatency of Activation Gradient is: 0ns
+layer14's readDynamicEnergy of Activation Gradient is: 0pJ
+layer14's readLatency of Weight Gradient is: 0ns
+layer14's readDynamicEnergy of Weight Gradient is: 0pJ
+layer14's writeLatency of Weight Update is: 0ns
+layer14's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer14's PEAK readLatency of Forward is: 6614.76ns
+layer14's PEAK readDynamicEnergy of Forward is: 273952pJ
+layer14's PEAK readLatency of Activation Gradient is: 0ns
+layer14's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer14's PEAK readLatency of Weight Gradient is: 0ns
+layer14's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer14's PEAK writeLatency of Weight Update is: 0ns
+layer14's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer14's leakagePower is: 2.62956uW
+layer14's leakageEnergy is: 141947pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.5ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 147203pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28611.6pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 15 ----------------------
+layer15's readLatency of Forward is: 68744.3ns
+layer15's readDynamicEnergy of Forward is: 1.76079e+06pJ
+layer15's readLatency of Activation Gradient is: 0ns
+layer15's readDynamicEnergy of Activation Gradient is: 0pJ
+layer15's readLatency of Weight Gradient is: 0ns
+layer15's readDynamicEnergy of Weight Gradient is: 0pJ
+layer15's writeLatency of Weight Update is: 0ns
+layer15's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer15's PEAK readLatency of Forward is: 10029ns
+layer15's PEAK readDynamicEnergy of Forward is: 1.36748e+06pJ
+layer15's PEAK readLatency of Activation Gradient is: 0ns
+layer15's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer15's PEAK readLatency of Weight Gradient is: 0ns
+layer15's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer15's PEAK writeLatency of Weight Update is: 0ns
+layer15's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer15's leakagePower is: 9.82936uW
+layer15's leakageEnergy is: 30238.1pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5172.15ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 840640pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136626pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 16 ----------------------
+layer16's readLatency of Forward is: 64901.8ns
+layer16's readDynamicEnergy of Forward is: 2.58355e+06pJ
+layer16's readLatency of Activation Gradient is: 0ns
+layer16's readDynamicEnergy of Activation Gradient is: 0pJ
+layer16's readLatency of Weight Gradient is: 0ns
+layer16's readDynamicEnergy of Weight Gradient is: 0pJ
+layer16's writeLatency of Weight Update is: 0ns
+layer16's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer16's PEAK readLatency of Forward is: 11985ns
+layer16's PEAK readDynamicEnergy of Forward is: 2.05186e+06pJ
+layer16's PEAK readLatency of Activation Gradient is: 0ns
+layer16's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer16's PEAK readLatency of Weight Gradient is: 0ns
+layer16's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer16's PEAK writeLatency of Weight Update is: 0ns
+layer16's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer16's leakagePower is: 14.744uW
+layer16's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.25813e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 204585pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 17 ----------------------
+layer17's readLatency of Forward is: 75701ns
+layer17's readDynamicEnergy of Forward is: 3.4593e+06pJ
+layer17's readLatency of Activation Gradient is: 0ns
+layer17's readDynamicEnergy of Activation Gradient is: 0pJ
+layer17's readLatency of Weight Gradient is: 0ns
+layer17's readDynamicEnergy of Weight Gradient is: 0pJ
+layer17's writeLatency of Weight Update is: 0ns
+layer17's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer17's PEAK readLatency of Forward is: 11013.7ns
+layer17's PEAK readDynamicEnergy of Forward is: 2.78178e+06pJ
+layer17's PEAK readLatency of Activation Gradient is: 0ns
+layer17's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer17's PEAK readLatency of Weight Gradient is: 0ns
+layer17's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer17's PEAK writeLatency of Weight Update is: 0ns
+layer17's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer17's leakagePower is: 15.7774uW
+layer17's leakageEnergy is: 35233.7pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.8ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.72302e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 278362pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 18 ----------------------
+layer18's readLatency of Forward is: 68743.8ns
+layer18's readDynamicEnergy of Forward is: 1.75893e+06pJ
+layer18's readLatency of Activation Gradient is: 0ns
+layer18's readDynamicEnergy of Activation Gradient is: 0pJ
+layer18's readLatency of Weight Gradient is: 0ns
+layer18's readDynamicEnergy of Weight Gradient is: 0pJ
+layer18's writeLatency of Weight Update is: 0ns
+layer18's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer18's PEAK readLatency of Forward is: 10028.5ns
+layer18's PEAK readDynamicEnergy of Forward is: 1.36562e+06pJ
+layer18's PEAK readLatency of Activation Gradient is: 0ns
+layer18's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer18's PEAK readLatency of Weight Gradient is: 0ns
+layer18's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer18's PEAK writeLatency of Weight Update is: 0ns
+layer18's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer18's leakagePower is: 9.82936uW
+layer18's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839044pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136362pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 19 ----------------------
+layer19's readLatency of Forward is: 68743.8ns
+layer19's readDynamicEnergy of Forward is: 1.75897e+06pJ
+layer19's readLatency of Activation Gradient is: 0ns
+layer19's readDynamicEnergy of Activation Gradient is: 0pJ
+layer19's readLatency of Weight Gradient is: 0ns
+layer19's readDynamicEnergy of Weight Gradient is: 0pJ
+layer19's writeLatency of Weight Update is: 0ns
+layer19's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer19's PEAK readLatency of Forward is: 10028.5ns
+layer19's PEAK readDynamicEnergy of Forward is: 1.36566e+06pJ
+layer19's PEAK readLatency of Activation Gradient is: 0ns
+layer19's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer19's PEAK readLatency of Weight Gradient is: 0ns
+layer19's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer19's PEAK writeLatency of Weight Update is: 0ns
+layer19's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer19's leakagePower is: 9.82936uW
+layer19's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839079pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136362pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 20 ----------------------
+layer20's readLatency of Forward is: 68743.8ns
+layer20's readDynamicEnergy of Forward is: 1.759e+06pJ
+layer20's readLatency of Activation Gradient is: 0ns
+layer20's readDynamicEnergy of Activation Gradient is: 0pJ
+layer20's readLatency of Weight Gradient is: 0ns
+layer20's readDynamicEnergy of Weight Gradient is: 0pJ
+layer20's writeLatency of Weight Update is: 0ns
+layer20's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer20's PEAK readLatency of Forward is: 10028.5ns
+layer20's PEAK readDynamicEnergy of Forward is: 1.36569e+06pJ
+layer20's PEAK readLatency of Activation Gradient is: 0ns
+layer20's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer20's PEAK readLatency of Weight Gradient is: 0ns
+layer20's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer20's PEAK writeLatency of Weight Update is: 0ns
+layer20's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer20's leakagePower is: 9.82936uW
+layer20's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839114pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136362pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 21 ----------------------
+layer21's readLatency of Forward is: 220280ns
+layer21's readDynamicEnergy of Forward is: 814647pJ
+layer21's readLatency of Activation Gradient is: 0ns
+layer21's readDynamicEnergy of Activation Gradient is: 0pJ
+layer21's readLatency of Weight Gradient is: 0ns
+layer21's readDynamicEnergy of Weight Gradient is: 0pJ
+layer21's writeLatency of Weight Update is: 0ns
+layer21's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer21's PEAK readLatency of Forward is: 6479.2ns
+layer21's PEAK readDynamicEnergy of Forward is: 413482pJ
+layer21's PEAK readLatency of Activation Gradient is: 0ns
+layer21's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer21's PEAK readLatency of Weight Gradient is: 0ns
+layer21's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer21's PEAK writeLatency of Weight Update is: 0ns
+layer21's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer21's leakagePower is: 2.62956uW
+layer21's leakageEnergy is: 105421pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.49ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 241299pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41332.5pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 22 ----------------------
+layer22's readLatency of Forward is: 296599ns
+layer22's readDynamicEnergy of Forward is: 804094pJ
+layer22's readLatency of Activation Gradient is: 0ns
+layer22's readDynamicEnergy of Activation Gradient is: 0pJ
+layer22's readLatency of Weight Gradient is: 0ns
+layer22's readDynamicEnergy of Weight Gradient is: 0pJ
+layer22's writeLatency of Weight Update is: 0ns
+layer22's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer22's PEAK readLatency of Forward is: 6614.96ns
+layer22's PEAK readDynamicEnergy of Forward is: 271027pJ
+layer22's PEAK readLatency of Activation Gradient is: 0ns
+layer22's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer22's PEAK readLatency of Weight Gradient is: 0ns
+layer22's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer22's PEAK writeLatency of Weight Update is: 0ns
+layer22's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer22's leakagePower is: 2.62956uW
+layer22's leakageEnergy is: 141947pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.71ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 144410pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28479pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 23 ----------------------
+layer23's readLatency of Forward is: 68743.8ns
+layer23's readDynamicEnergy of Forward is: 1.75676e+06pJ
+layer23's readLatency of Activation Gradient is: 0ns
+layer23's readDynamicEnergy of Activation Gradient is: 0pJ
+layer23's readLatency of Weight Gradient is: 0ns
+layer23's readDynamicEnergy of Weight Gradient is: 0pJ
+layer23's writeLatency of Weight Update is: 0ns
+layer23's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer23's PEAK readLatency of Forward is: 10028.5ns
+layer23's PEAK readDynamicEnergy of Forward is: 1.36345e+06pJ
+layer23's PEAK readLatency of Activation Gradient is: 0ns
+layer23's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer23's PEAK readLatency of Weight Gradient is: 0ns
+layer23's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer23's PEAK writeLatency of Weight Update is: 0ns
+layer23's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer23's leakagePower is: 9.82936uW
+layer23's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 837119pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136113pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 24 ----------------------
+layer24's readLatency of Forward is: 64901.8ns
+layer24's readDynamicEnergy of Forward is: 2.58354e+06pJ
+layer24's readLatency of Activation Gradient is: 0ns
+layer24's readDynamicEnergy of Activation Gradient is: 0pJ
+layer24's readLatency of Weight Gradient is: 0ns
+layer24's readDynamicEnergy of Weight Gradient is: 0pJ
+layer24's writeLatency of Weight Update is: 0ns
+layer24's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer24's PEAK readLatency of Forward is: 11985ns
+layer24's PEAK readDynamicEnergy of Forward is: 2.05184e+06pJ
+layer24's PEAK readLatency of Activation Gradient is: 0ns
+layer24's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer24's PEAK readLatency of Weight Gradient is: 0ns
+layer24's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer24's PEAK writeLatency of Weight Update is: 0ns
+layer24's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer24's leakagePower is: 14.744uW
+layer24's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.2581e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 204603pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 25 ----------------------
+layer25's readLatency of Forward is: 75701.9ns
+layer25's readDynamicEnergy of Forward is: 3.45718e+06pJ
+layer25's readLatency of Activation Gradient is: 0ns
+layer25's readDynamicEnergy of Activation Gradient is: 0pJ
+layer25's readLatency of Weight Gradient is: 0ns
+layer25's readDynamicEnergy of Weight Gradient is: 0pJ
+layer25's writeLatency of Weight Update is: 0ns
+layer25's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer25's PEAK readLatency of Forward is: 11014.7ns
+layer25's PEAK readDynamicEnergy of Forward is: 2.77966e+06pJ
+layer25's PEAK readLatency of Activation Gradient is: 0ns
+layer25's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer25's PEAK readLatency of Weight Gradient is: 0ns
+layer25's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer25's PEAK writeLatency of Weight Update is: 0ns
+layer25's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer25's leakagePower is: 15.7774uW
+layer25's leakageEnergy is: 35234.1pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5172.79ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.72116e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 278106pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 26 ----------------------
+layer26's readLatency of Forward is: 68744ns
+layer26's readDynamicEnergy of Forward is: 1.759e+06pJ
+layer26's readLatency of Activation Gradient is: 0ns
+layer26's readDynamicEnergy of Activation Gradient is: 0pJ
+layer26's readLatency of Weight Gradient is: 0ns
+layer26's readDynamicEnergy of Weight Gradient is: 0pJ
+layer26's writeLatency of Weight Update is: 0ns
+layer26's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer26's PEAK readLatency of Forward is: 10028.7ns
+layer26's PEAK readDynamicEnergy of Forward is: 1.36569e+06pJ
+layer26's PEAK readLatency of Activation Gradient is: 0ns
+layer26's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer26's PEAK readLatency of Weight Gradient is: 0ns
+layer26's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer26's PEAK writeLatency of Weight Update is: 0ns
+layer26's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer26's leakagePower is: 9.82936uW
+layer26's leakageEnergy is: 30238pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.87ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839062pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136415pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 27 ----------------------
+layer27's readLatency of Forward is: 68743.8ns
+layer27's readDynamicEnergy of Forward is: 1.75934e+06pJ
+layer27's readLatency of Activation Gradient is: 0ns
+layer27's readDynamicEnergy of Activation Gradient is: 0pJ
+layer27's readLatency of Weight Gradient is: 0ns
+layer27's readDynamicEnergy of Weight Gradient is: 0pJ
+layer27's writeLatency of Weight Update is: 0ns
+layer27's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer27's PEAK readLatency of Forward is: 10028.5ns
+layer27's PEAK readDynamicEnergy of Forward is: 1.36603e+06pJ
+layer27's PEAK readLatency of Activation Gradient is: 0ns
+layer27's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer27's PEAK readLatency of Weight Gradient is: 0ns
+layer27's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer27's PEAK writeLatency of Weight Update is: 0ns
+layer27's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer27's leakagePower is: 9.82936uW
+layer27's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839396pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136415pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 28 ----------------------
+layer28's readLatency of Forward is: 68743.8ns
+layer28's readDynamicEnergy of Forward is: 1.75933e+06pJ
+layer28's readLatency of Activation Gradient is: 0ns
+layer28's readDynamicEnergy of Activation Gradient is: 0pJ
+layer28's readLatency of Weight Gradient is: 0ns
+layer28's readDynamicEnergy of Weight Gradient is: 0pJ
+layer28's writeLatency of Weight Update is: 0ns
+layer28's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer28's PEAK readLatency of Forward is: 10028.5ns
+layer28's PEAK readDynamicEnergy of Forward is: 1.36602e+06pJ
+layer28's PEAK readLatency of Activation Gradient is: 0ns
+layer28's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer28's PEAK readLatency of Weight Gradient is: 0ns
+layer28's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer28's PEAK writeLatency of Weight Update is: 0ns
+layer28's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer28's leakagePower is: 9.82936uW
+layer28's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839384pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136415pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 29 ----------------------
+layer29's readLatency of Forward is: 220279ns
+layer29's readDynamicEnergy of Forward is: 818336pJ
+layer29's readLatency of Activation Gradient is: 0ns
+layer29's readDynamicEnergy of Activation Gradient is: 0pJ
+layer29's readLatency of Weight Gradient is: 0ns
+layer29's readDynamicEnergy of Weight Gradient is: 0pJ
+layer29's writeLatency of Weight Update is: 0ns
+layer29's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer29's PEAK readLatency of Forward is: 6478.7ns
+layer29's PEAK readDynamicEnergy of Forward is: 417170pJ
+layer29's PEAK readLatency of Activation Gradient is: 0ns
+layer29's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer29's PEAK readLatency of Weight Gradient is: 0ns
+layer29's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer29's PEAK writeLatency of Weight Update is: 0ns
+layer29's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer29's leakagePower is: 2.62956uW
+layer29's leakageEnergy is: 105421pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3880.99ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 244706pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41613.9pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 30 ----------------------
+layer30's readLatency of Forward is: 296600ns
+layer30's readDynamicEnergy of Forward is: 800880pJ
+layer30's readLatency of Activation Gradient is: 0ns
+layer30's readDynamicEnergy of Activation Gradient is: 0pJ
+layer30's readLatency of Weight Gradient is: 0ns
+layer30's readDynamicEnergy of Weight Gradient is: 0pJ
+layer30's writeLatency of Weight Update is: 0ns
+layer30's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer30's PEAK readLatency of Forward is: 6615.18ns
+layer30's PEAK readDynamicEnergy of Forward is: 267814pJ
+layer30's PEAK readLatency of Activation Gradient is: 0ns
+layer30's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer30's PEAK readLatency of Weight Gradient is: 0ns
+layer30's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer30's PEAK writeLatency of Weight Update is: 0ns
+layer30's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer30's leakagePower is: 2.62956uW
+layer30's leakageEnergy is: 141947pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.92ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 141361pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28315.4pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 31 ----------------------
+layer31's readLatency of Forward is: 68743.8ns
+layer31's readDynamicEnergy of Forward is: 1.75992e+06pJ
+layer31's readLatency of Activation Gradient is: 0ns
+layer31's readDynamicEnergy of Activation Gradient is: 0pJ
+layer31's readLatency of Weight Gradient is: 0ns
+layer31's readDynamicEnergy of Weight Gradient is: 0pJ
+layer31's writeLatency of Weight Update is: 0ns
+layer31's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer31's PEAK readLatency of Forward is: 10028.5ns
+layer31's PEAK readDynamicEnergy of Forward is: 1.36661e+06pJ
+layer31's PEAK readLatency of Activation Gradient is: 0ns
+layer31's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer31's PEAK readLatency of Weight Gradient is: 0ns
+layer31's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer31's PEAK writeLatency of Weight Update is: 0ns
+layer31's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer31's leakagePower is: 9.82936uW
+layer31's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839902pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136496pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 32 ----------------------
+layer32's readLatency of Forward is: 64901.8ns
+layer32's readDynamicEnergy of Forward is: 2.58451e+06pJ
+layer32's readLatency of Activation Gradient is: 0ns
+layer32's readDynamicEnergy of Activation Gradient is: 0pJ
+layer32's readLatency of Weight Gradient is: 0ns
+layer32's readDynamicEnergy of Weight Gradient is: 0pJ
+layer32's writeLatency of Weight Update is: 0ns
+layer32's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer32's PEAK readLatency of Forward is: 11985ns
+layer32's PEAK readDynamicEnergy of Forward is: 2.05281e+06pJ
+layer32's PEAK readLatency of Activation Gradient is: 0ns
+layer32's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer32's PEAK readLatency of Weight Gradient is: 0ns
+layer32's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer32's PEAK writeLatency of Weight Update is: 0ns
+layer32's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer32's leakagePower is: 14.744uW
+layer32's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.25889e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 204776pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 33 ----------------------
+layer33's readLatency of Forward is: 75700.9ns
+layer33's readDynamicEnergy of Forward is: 3.46065e+06pJ
+layer33's readLatency of Activation Gradient is: 0ns
+layer33's readDynamicEnergy of Activation Gradient is: 0pJ
+layer33's readLatency of Weight Gradient is: 0ns
+layer33's readDynamicEnergy of Weight Gradient is: 0pJ
+layer33's writeLatency of Weight Update is: 0ns
+layer33's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer33's PEAK readLatency of Forward is: 11014.9ns
+layer33's PEAK readDynamicEnergy of Forward is: 2.78313e+06pJ
+layer33's PEAK readLatency of Activation Gradient is: 0ns
+layer33's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer33's PEAK readLatency of Weight Gradient is: 0ns
+layer33's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer33's PEAK writeLatency of Weight Update is: 0ns
+layer33's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer33's leakagePower is: 15.7774uW
+layer33's leakageEnergy is: 35233.6pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5173ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.72419e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 278541pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 34 ----------------------
+layer34's readLatency of Forward is: 68743.8ns
+layer34's readDynamicEnergy of Forward is: 1.75561e+06pJ
+layer34's readLatency of Activation Gradient is: 0ns
+layer34's readDynamicEnergy of Activation Gradient is: 0pJ
+layer34's readLatency of Weight Gradient is: 0ns
+layer34's readDynamicEnergy of Weight Gradient is: 0pJ
+layer34's writeLatency of Weight Update is: 0ns
+layer34's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer34's PEAK readLatency of Forward is: 10028.5ns
+layer34's PEAK readDynamicEnergy of Forward is: 1.3623e+06pJ
+layer34's PEAK readLatency of Activation Gradient is: 0ns
+layer34's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer34's PEAK readLatency of Weight Gradient is: 0ns
+layer34's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer34's PEAK writeLatency of Weight Update is: 0ns
+layer34's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer34's leakagePower is: 9.82936uW
+layer34's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 836096pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 135985pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 35 ----------------------
+layer35's readLatency of Forward is: 68743.8ns
+layer35's readDynamicEnergy of Forward is: 1.75543e+06pJ
+layer35's readLatency of Activation Gradient is: 0ns
+layer35's readDynamicEnergy of Activation Gradient is: 0pJ
+layer35's readLatency of Weight Gradient is: 0ns
+layer35's readDynamicEnergy of Weight Gradient is: 0pJ
+layer35's writeLatency of Weight Update is: 0ns
+layer35's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer35's PEAK readLatency of Forward is: 10028.6ns
+layer35's PEAK readDynamicEnergy of Forward is: 1.36212e+06pJ
+layer35's PEAK readLatency of Activation Gradient is: 0ns
+layer35's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer35's PEAK readLatency of Weight Gradient is: 0ns
+layer35's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer35's PEAK writeLatency of Weight Update is: 0ns
+layer35's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer35's leakagePower is: 9.82936uW
+layer35's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.81ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 835920pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 135985pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 36 ----------------------
+layer36's readLatency of Forward is: 68743.8ns
+layer36's readDynamicEnergy of Forward is: 1.75577e+06pJ
+layer36's readLatency of Activation Gradient is: 0ns
+layer36's readDynamicEnergy of Activation Gradient is: 0pJ
+layer36's readLatency of Weight Gradient is: 0ns
+layer36's readDynamicEnergy of Weight Gradient is: 0pJ
+layer36's writeLatency of Weight Update is: 0ns
+layer36's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer36's PEAK readLatency of Forward is: 10028.5ns
+layer36's PEAK readDynamicEnergy of Forward is: 1.36247e+06pJ
+layer36's PEAK readLatency of Activation Gradient is: 0ns
+layer36's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer36's PEAK readLatency of Weight Gradient is: 0ns
+layer36's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer36's PEAK writeLatency of Weight Update is: 0ns
+layer36's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer36's leakagePower is: 9.82936uW
+layer36's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 836263pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 135985pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 37 ----------------------
+layer37's readLatency of Forward is: 220280ns
+layer37's readDynamicEnergy of Forward is: 814847pJ
+layer37's readLatency of Activation Gradient is: 0ns
+layer37's readDynamicEnergy of Activation Gradient is: 0pJ
+layer37's readLatency of Weight Gradient is: 0ns
+layer37's readDynamicEnergy of Weight Gradient is: 0pJ
+layer37's writeLatency of Weight Update is: 0ns
+layer37's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer37's PEAK readLatency of Forward is: 6479.44ns
+layer37's PEAK readDynamicEnergy of Forward is: 413681pJ
+layer37's PEAK readLatency of Activation Gradient is: 0ns
+layer37's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer37's PEAK readLatency of Weight Gradient is: 0ns
+layer37's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer37's PEAK writeLatency of Weight Update is: 0ns
+layer37's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer37's leakagePower is: 2.62956uW
+layer37's leakageEnergy is: 105422pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.73ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 241459pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41371.9pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 38 ----------------------
+layer38's readLatency of Forward is: 296599ns
+layer38's readDynamicEnergy of Forward is: 802714pJ
+layer38's readLatency of Activation Gradient is: 0ns
+layer38's readDynamicEnergy of Activation Gradient is: 0pJ
+layer38's readLatency of Weight Gradient is: 0ns
+layer38's readDynamicEnergy of Weight Gradient is: 0pJ
+layer38's writeLatency of Weight Update is: 0ns
+layer38's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer38's PEAK readLatency of Forward is: 6614.55ns
+layer38's PEAK readDynamicEnergy of Forward is: 269647pJ
+layer38's PEAK readLatency of Activation Gradient is: 0ns
+layer38's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer38's PEAK readLatency of Weight Gradient is: 0ns
+layer38's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer38's PEAK writeLatency of Weight Update is: 0ns
+layer38's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer38's leakagePower is: 2.62956uW
+layer38's leakageEnergy is: 141946pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.29ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 142997pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28512.9pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 39 ----------------------
+layer39's readLatency of Forward is: 68744.9ns
+layer39's readDynamicEnergy of Forward is: 1.76371e+06pJ
+layer39's readLatency of Activation Gradient is: 0ns
+layer39's readDynamicEnergy of Activation Gradient is: 0pJ
+layer39's readLatency of Weight Gradient is: 0ns
+layer39's readDynamicEnergy of Weight Gradient is: 0pJ
+layer39's writeLatency of Weight Update is: 0ns
+layer39's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer39's PEAK readLatency of Forward is: 10029.6ns
+layer39's PEAK readDynamicEnergy of Forward is: 1.3704e+06pJ
+layer39's PEAK readLatency of Activation Gradient is: 0ns
+layer39's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer39's PEAK readLatency of Weight Gradient is: 0ns
+layer39's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer39's PEAK writeLatency of Weight Update is: 0ns
+layer39's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer39's leakagePower is: 9.82936uW
+layer39's leakageEnergy is: 30238.4pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5172.75ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 843247pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136938pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 40 ----------------------
+layer40's readLatency of Forward is: 64901.8ns
+layer40's readDynamicEnergy of Forward is: 2.58263e+06pJ
+layer40's readLatency of Activation Gradient is: 0ns
+layer40's readDynamicEnergy of Activation Gradient is: 0pJ
+layer40's readLatency of Weight Gradient is: 0ns
+layer40's readDynamicEnergy of Weight Gradient is: 0pJ
+layer40's writeLatency of Weight Update is: 0ns
+layer40's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer40's PEAK readLatency of Forward is: 11985ns
+layer40's PEAK readDynamicEnergy of Forward is: 2.05093e+06pJ
+layer40's PEAK readLatency of Activation Gradient is: 0ns
+layer40's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer40's PEAK readLatency of Weight Gradient is: 0ns
+layer40's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer40's PEAK writeLatency of Weight Update is: 0ns
+layer40's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer40's leakagePower is: 14.744uW
+layer40's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.25726e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 204529pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 41 ----------------------
+layer41's readLatency of Forward is: 75701ns
+layer41's readDynamicEnergy of Forward is: 3.44506e+06pJ
+layer41's readLatency of Activation Gradient is: 0ns
+layer41's readDynamicEnergy of Activation Gradient is: 0pJ
+layer41's readLatency of Weight Gradient is: 0ns
+layer41's readDynamicEnergy of Weight Gradient is: 0pJ
+layer41's writeLatency of Weight Update is: 0ns
+layer41's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer41's PEAK readLatency of Forward is: 11013.8ns
+layer41's PEAK readDynamicEnergy of Forward is: 2.76754e+06pJ
+layer41's PEAK readLatency of Activation Gradient is: 0ns
+layer41's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer41's PEAK readLatency of Weight Gradient is: 0ns
+layer41's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer41's PEAK writeLatency of Weight Update is: 0ns
+layer41's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer41's leakagePower is: 15.7774uW
+layer41's leakageEnergy is: 35233.7pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.86ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.71042e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 276719pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 42 ----------------------
+layer42's readLatency of Forward is: 68743.9ns
+layer42's readDynamicEnergy of Forward is: 1.75951e+06pJ
+layer42's readLatency of Activation Gradient is: 0ns
+layer42's readDynamicEnergy of Activation Gradient is: 0pJ
+layer42's readLatency of Weight Gradient is: 0ns
+layer42's readDynamicEnergy of Weight Gradient is: 0pJ
+layer42's writeLatency of Weight Update is: 0ns
+layer42's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer42's PEAK readLatency of Forward is: 10028.5ns
+layer42's PEAK readDynamicEnergy of Forward is: 1.3662e+06pJ
+layer42's PEAK readLatency of Activation Gradient is: 0ns
+layer42's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer42's PEAK readLatency of Weight Gradient is: 0ns
+layer42's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer42's PEAK writeLatency of Weight Update is: 0ns
+layer42's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer42's leakagePower is: 9.82936uW
+layer42's leakageEnergy is: 30238pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.74ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839515pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136470pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 43 ----------------------
+layer43's readLatency of Forward is: 68743.8ns
+layer43's readDynamicEnergy of Forward is: 1.75967e+06pJ
+layer43's readLatency of Activation Gradient is: 0ns
+layer43's readDynamicEnergy of Activation Gradient is: 0pJ
+layer43's readLatency of Weight Gradient is: 0ns
+layer43's readDynamicEnergy of Weight Gradient is: 0pJ
+layer43's writeLatency of Weight Update is: 0ns
+layer43's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer43's PEAK readLatency of Forward is: 10028.5ns
+layer43's PEAK readDynamicEnergy of Forward is: 1.36636e+06pJ
+layer43's PEAK readLatency of Activation Gradient is: 0ns
+layer43's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer43's PEAK readLatency of Weight Gradient is: 0ns
+layer43's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer43's PEAK writeLatency of Weight Update is: 0ns
+layer43's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer43's leakagePower is: 9.82936uW
+layer43's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839674pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136470pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 44 ----------------------
+layer44's readLatency of Forward is: 68743.8ns
+layer44's readDynamicEnergy of Forward is: 1.75988e+06pJ
+layer44's readLatency of Activation Gradient is: 0ns
+layer44's readDynamicEnergy of Activation Gradient is: 0pJ
+layer44's readLatency of Weight Gradient is: 0ns
+layer44's readDynamicEnergy of Weight Gradient is: 0pJ
+layer44's writeLatency of Weight Update is: 0ns
+layer44's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer44's PEAK readLatency of Forward is: 10028.5ns
+layer44's PEAK readDynamicEnergy of Forward is: 1.36657e+06pJ
+layer44's PEAK readLatency of Activation Gradient is: 0ns
+layer44's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer44's PEAK readLatency of Weight Gradient is: 0ns
+layer44's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer44's PEAK writeLatency of Weight Update is: 0ns
+layer44's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer44's leakagePower is: 9.82936uW
+layer44's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 839881pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 136470pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 45 ----------------------
+layer45's readLatency of Forward is: 220280ns
+layer45's readDynamicEnergy of Forward is: 816838pJ
+layer45's readLatency of Activation Gradient is: 0ns
+layer45's readDynamicEnergy of Activation Gradient is: 0pJ
+layer45's readLatency of Weight Gradient is: 0ns
+layer45's readDynamicEnergy of Weight Gradient is: 0pJ
+layer45's writeLatency of Weight Update is: 0ns
+layer45's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer45's PEAK readLatency of Forward is: 6479.64ns
+layer45's PEAK readDynamicEnergy of Forward is: 415672pJ
+layer45's PEAK readLatency of Activation Gradient is: 0ns
+layer45's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer45's PEAK readLatency of Weight Gradient is: 0ns
+layer45's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer45's PEAK writeLatency of Weight Update is: 0ns
+layer45's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer45's leakagePower is: 2.62956uW
+layer45's leakageEnergy is: 105422pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3881.93ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1125.77ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1471.94ns
+----------- Buffer buffer latency is: 76048.8ns
+----------- Interconnect latency is: 137752ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 243440pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 130850pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41382.2pJ
+----------- Buffer readDynamicEnergy is: 7324.04pJ
+----------- Interconnect readDynamicEnergy is: 391845pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 46 ----------------------
+layer46's readLatency of Forward is: 296598ns
+layer46's readDynamicEnergy of Forward is: 798632pJ
+layer46's readLatency of Activation Gradient is: 0ns
+layer46's readDynamicEnergy of Activation Gradient is: 0pJ
+layer46's readLatency of Weight Gradient is: 0ns
+layer46's readDynamicEnergy of Weight Gradient is: 0pJ
+layer46's writeLatency of Weight Update is: 0ns
+layer46's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer46's PEAK readLatency of Forward is: 6613.84ns
+layer46's PEAK readDynamicEnergy of Forward is: 265565pJ
+layer46's PEAK readLatency of Activation Gradient is: 0ns
+layer46's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer46's PEAK readLatency of Weight Gradient is: 0ns
+layer46's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer46's PEAK writeLatency of Weight Update is: 0ns
+layer46's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer46's leakagePower is: 2.62956uW
+layer46's leakageEnergy is: 141946pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 3880.59ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1338.11ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1395.14ns
+----------- Buffer buffer latency is: 98292.4ns
+----------- Interconnect latency is: 191692ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 138812pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 98137.7pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 28616.1pJ
+----------- Buffer readDynamicEnergy is: 8433.16pJ
+----------- Interconnect readDynamicEnergy is: 522637pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 47 ----------------------
+layer47's readLatency of Forward is: 68743.8ns
+layer47's readDynamicEnergy of Forward is: 1.75454e+06pJ
+layer47's readLatency of Activation Gradient is: 0ns
+layer47's readDynamicEnergy of Activation Gradient is: 0pJ
+layer47's readLatency of Weight Gradient is: 0ns
+layer47's readDynamicEnergy of Weight Gradient is: 0pJ
+layer47's writeLatency of Weight Update is: 0ns
+layer47's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer47's PEAK readLatency of Forward is: 10028.5ns
+layer47's PEAK readDynamicEnergy of Forward is: 1.36123e+06pJ
+layer47's PEAK readLatency of Activation Gradient is: 0ns
+layer47's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer47's PEAK readLatency of Weight Gradient is: 0ns
+layer47's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer47's PEAK writeLatency of Weight Update is: 0ns
+layer47's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer47's leakagePower is: 9.82936uW
+layer47's leakageEnergy is: 30237.9pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 3022.21ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 29603.7ns
+----------- Interconnect latency is: 29111.6ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 835170pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 390217pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 135842pJ
+----------- Buffer readDynamicEnergy is: 17905pJ
+----------- Interconnect readDynamicEnergy is: 373408pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 48 ----------------------
+layer48's readLatency of Forward is: 64901.8ns
+layer48's readDynamicEnergy of Forward is: 2.58526e+06pJ
+layer48's readLatency of Activation Gradient is: 0ns
+layer48's readDynamicEnergy of Activation Gradient is: 0pJ
+layer48's readLatency of Weight Gradient is: 0ns
+layer48's readDynamicEnergy of Weight Gradient is: 0pJ
+layer48's writeLatency of Weight Update is: 0ns
+layer48's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer48's PEAK readLatency of Forward is: 11985ns
+layer48's PEAK readDynamicEnergy of Forward is: 2.05356e+06pJ
+layer48's PEAK readLatency of Activation Gradient is: 0ns
+layer48's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer48's PEAK readLatency of Weight Gradient is: 0ns
+layer48's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer48's PEAK writeLatency of Weight Update is: 0ns
+layer48's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer48's leakagePower is: 14.744uW
+layer48's leakageEnergy is: 28229pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4901.94ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1911.39ns
+----------- Buffer buffer latency is: 28347ns
+----------- Interconnect latency is: 24569.7ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.25961e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 589143pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 204806pJ
+----------- Buffer readDynamicEnergy is: 27992.8pJ
+----------- Interconnect readDynamicEnergy is: 501706pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 49 ----------------------
+layer49's readLatency of Forward is: 75700.8ns
+layer49's readDynamicEnergy of Forward is: 3.44546e+06pJ
+layer49's readLatency of Activation Gradient is: 0ns
+layer49's readDynamicEnergy of Activation Gradient is: 0pJ
+layer49's readLatency of Weight Gradient is: 0ns
+layer49's readDynamicEnergy of Weight Gradient is: 0pJ
+layer49's writeLatency of Weight Update is: 0ns
+layer49's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer49's PEAK readLatency of Forward is: 11013.6ns
+layer49's PEAK readDynamicEnergy of Forward is: 2.76793e+06pJ
+layer49's PEAK readLatency of Activation Gradient is: 0ns
+layer49's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer49's PEAK readLatency of Weight Gradient is: 0ns
+layer49's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer49's PEAK writeLatency of Weight Update is: 0ns
+layer49's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer49's leakagePower is: 15.7774uW
+layer49's leakageEnergy is: 35233.6pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5171.68ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 4007.32ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 1834.59ns
+----------- Buffer buffer latency is: 31033.7ns
+----------- Interconnect latency is: 33653.5ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 1.71075e+06pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 780396pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 276787pJ
+----------- Buffer readDynamicEnergy is: 30990.5pJ
+----------- Interconnect readDynamicEnergy is: 644535pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+-------------------- Estimation of Layer 50 ----------------------
+layer50's readLatency of Forward is: 688.728ns
+layer50's readDynamicEnergy of Forward is: 3801.54pJ
+layer50's readLatency of Activation Gradient is: 0ns
+layer50's readDynamicEnergy of Activation Gradient is: 0pJ
+layer50's readLatency of Weight Gradient is: 0ns
+layer50's readDynamicEnergy of Weight Gradient is: 0pJ
+layer50's writeLatency of Weight Update is: 0ns
+layer50's writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer50's PEAK readLatency of Forward is: 8.90939ns
+layer50's PEAK readDynamicEnergy of Forward is: 349.89pJ
+layer50's PEAK readLatency of Activation Gradient is: 0ns
+layer50's PEAK readDynamicEnergy of Activation Gradient is: 0pJ
+layer50's PEAK readLatency of Weight Gradient is: 0ns
+layer50's PEAK readDynamicEnergy of Weight Gradient is: 0pJ
+layer50's PEAK writeLatency of Weight Update is: 0ns
+layer50's PEAK writeDynamicEnergy of Weight Update is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+layer50's leakagePower is: 2.62956uW
+layer50's leakageEnergy is: 329.612pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 5.05047ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 1.74233ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 2.11659ns
+----------- Buffer buffer latency is: 224.066ns
+----------- Interconnect latency is: 455.719ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 0.0336842ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 180.779pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 127.783pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 41.3278pJ
+----------- Buffer readDynamicEnergy is: 233.054pJ
+----------- Interconnect readDynamicEnergy is: 1221.8pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer Energy is : 1996.8pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+------------------------------ Summary --------------------------------
+
+ChipArea : 1.08982e+08um^2
+Chip total CIM (Forward+Activation Gradient) array : 785979um^2
+Total IC Area on chip (Global and Tile/PE local): 1.84367e+07um^2
+Total ADC (or S/As and precharger for SRAM) Area on chip : 5.35657e+07um^2
+Total Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) on chip : 2.04908e+07um^2
+Other Peripheries (e.g. decoders, mux, switchmatrix, buffers, pooling and activation units) : 1.57025e+07um^2
+Weight Gradient Calculation : 0um^2
+
+-----------------------------------Chip layer-by-layer Estimation---------------------------------
+Chip readLatency of Forward (per epoch) is: 5.6426e+06ns
+Chip readDynamicEnergy of Forward (per epoch) is: 8.86061e+07pJ
+Chip readLatency of Activation Gradient (per epoch) is: 0ns
+Chip readDynamicEnergy of Activation Gradient (per epoch) is: 0pJ
+Chip readLatency of Weight Gradient (per epoch) is: 0ns
+Chip readDynamicEnergy of Weight Gradient (per epoch) is: 0pJ
+Chip writeLatency of Weight Update (per epoch) is: 0ns
+Chip writeDynamicEnergy of Weight Update (per epoch) is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Chip total Latency (per epoch) is: 5.6426e+06ns
+Chip total Energy (per epoch) is: 8.86061e+07pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Chip PEAK readLatency of Forward (per epoch) is: 461686ns
+Chip PEAK readDynamicEnergy of Forward (per epoch) is: 6.61503e+07pJ
+Chip PEAK readLatency of Activation Gradient (per epoch) is: 0ns
+Chip PEAK readDynamicEnergy of Activation Gradient (per epoch) is: 0pJ
+Chip PEAK readLatency of Weight Gradient (per epoch) is: 0ns
+Chip PEAK readDynamicEnergy of Weight Gradient (per epoch) is: 0pJ
+Chip PEAK writeLatency of Weight Update (per epoch) is: 0ns
+Chip PEAK writeDynamicEnergy of Weight Update (per epoch) is: 0pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Chip PEAK total Latency (per epoch) is: 461686ns
+Chip PEAK total Energy (per epoch) is: 6.61503e+07pJ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Chip leakage Energy is: 2.61327e+06pJ
+Chip leakage Power is: 458.429uW
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+----------- ADC (or S/As and precharger for SRAM) readLatency is : 235354ns
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readLatency is : 141666ns
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readLatency is : 84666.5ns
+----------- Buffer readLatency is: 2.13093e+06ns
+----------- Interconnect readLatency is: 3.04998e+06ns
+----------- Weight Gradient Calculation readLatency is : 0ns
+----------- Weight Update writeLatency is : 0ns
+----------- DRAM data transfer Latency is : 1.68421ns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------- ADC (or S/As and precharger for SRAM) readDynamicEnergy is : 4.04899e+07pJ
+----------- Accumulation Circuits (subarray level: adders, shiftAdds; PE/Tile/Global level: accumulation units) readDynamicEnergy is : 1.90426e+07pJ
+----------- Synaptic Array w/o ADC (Forward + Activate Gradient) readDynamicEnergy is : 6.61778e+06pJ
+----------- Buffer readDynamicEnergy is: 883214pJ
+----------- Interconnect readDynamicEnergy is: 2.14728e+07pJ
+----------- Weight Gradient Calculation readDynamicEnergy is : 0pJ
+----------- Weight Update writeDynamicEnergy is : 0pJ
+----------- DRAM data transfer DynamicEnergy is : 99840pJ
+
+************************ Breakdown of Latency and Dynamic Energy *************************
+
+
+-----------------------------------Chip layer-by-layer Performance---------------------------------
+Energy Efficiency TOPS/W: 8.1084
+Throughput TOPS: 0.131082
+Throughput FPS: 177.223
+--------------------------------------------------------------------------
+Peak Energy Efficiency TOPS/W: 11.1812
+Peak Throughput TOPS: 1.60205
+Peak Throughput FPS: 2165.97
+-------------------------------------- Hardware Performance Done --------------------------------------
+
+------------------------------ Simulation Performance --------------------------------
+Total Run-time of NeuroSim: 690 seconds
+------------------------------ Simulation Performance --------------------------------
+

@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\caption{Endurance-limited lifetime of a buffer cell rewritten once per inference (dedicated
+arrays per block and head). Time-sharing one array set across the $6$ blocks and the
+two MatMuls divides every entry by $12$. min, minutes; h, hours; d, days; y, years.}
+\label{tab:S_life}
+\begin{tabular}{lrrrrr}
+\toprule
+Endurance (cycles) & \multicolumn{5}{c}{Inferences per second}\\
+ & 1 & 10 & 100 & 1000 & 10000\\
+\midrule
+$10^{6}$ & 12~d & 28~h & 3~h & 17~min & 2~min\\
+$10^{8}$ & 3~y & 116~d & 12~d & 28~h & 3~h\\
+$10^{10}$ & 317~y & 32~y & 3~y & 116~d & 12~d\\
+$10^{12}$ & 31688~y & 3169~y & 317~y & 32~y & 3~y\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\caption{Effects of the five non-idealities in the $2^5$ factorial experiment
+(accuracy points). A main effect is the mean accuracy at the high level minus that at
+the low level, averaged over the other factors; a two-factor interaction is half the
+difference between the effect of one factor at the high and low levels of the other.
+$2{,}000$ test images per run, three chip seeds for stochastic runs.}
+\label{tab:fact}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Effect & Baseline & Mitigated\\
+\midrule
+ADC/DAC $8\rightarrow5$ bit & -9.1 & -21.6\\
+IR-drop $R_{\mathrm{line}}=5\,\Omega$ & -3.0 & 0.0\\
+D2D $\gamma=0.15$ & -3.4 & -2.1\\
+Retention $10^5$\,s, 85\,\textdegree C & -20.2 & -11.2\\
+SAF $1\%+1\%$ & -21.0 & -36.9\\
+\addlinespace[2pt]
+NB $\times$ IR & 0.7 & 1.9\\
+NB $\times$ D2D & 2.3 & 2.6\\
+NB $\times$ RET & 7.6 & 3.4\\
+NB $\times$ SAF & 8.5 & 13.6\\
+IR $\times$ D2D & -0.1 & -0.6\\
+IR $\times$ RET & 1.5 & 0.1\\
+IR $\times$ SAF & 3.2 & -0.3\\
+D2D $\times$ RET & 4.2 & 0.9\\
+D2D $\times$ SAF & 2.7 & -0.0\\
+RET $\times$ SAF & 15.3 & -11.0\\
+\bottomrule
+\end{tabular}
+\end{table}

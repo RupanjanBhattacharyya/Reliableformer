@@ -1,0 +1,81 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+\definecolor{cin}{HTML}{4A4A4A}
+\definecolor{cns}{HTML}{1F5A96}
+\definecolor{cfa}{HTML}{B5402B}
+\definecolor{cmi}{HTML}{2E7D32}
+\definecolor{cout}{HTML}{C98A00}
+\tikzset{
+  box/.style={draw, rounded corners=3pt, align=left, font=\scriptsize, line width=0.7pt,
+              inner sep=4pt, text width=#1},
+  box/.default=40mm,
+  hdr/.style={font=\footnotesize\bfseries, align=left, anchor=south west},
+  ar/.style={-{Stealth[length=2.4mm]}, line width=0.7pt},
+}
+\begin{document}
+\begin{tikzpicture}
+% ---------------------------------------------------------------- inputs
+\node[box=47mm, draw=cin, fill=cin!5] (model) at (0,0) {%
+\textbf{Trained network}\\[1pt]
+ViT, 6 blocks, 6 heads, $d_{\mathrm{model}}{=}192$, 64 tokens\\
+8-bit weights (4 $\times$ 2-bit cells), 8-bit activations\\
+8-bit forward and backward datapath (QAT)\\
+CIFAR-10, 3 training seeds};
+\node[box=47mm, draw=cin, fill=cin!5, below=4mm of model] (dev) {%
+\textbf{Device and circuit parameters}\\[1pt]
+TaOx/HfOx 1T1R, 64$\times$64 tiles, $G$ window,\\
+on/off, $R_{\mathrm{line}}$, $\gamma$, SAF rates, $E_a$, $\tau_0$, $\beta$, $T$,\\
+ADC/DAC bits, 32 nm periphery (Table~2)};
+\node[hdr] at (model.north west) {(a) Inputs};
+% ---------------------------------------------------------------- engines
+\node[box=53mm, draw=cns, fill=cns!6, right=11mm of model.north east, anchor=north west] (ns) {%
+\textbf{(b) Circuit macro-model}\\[1pt]
+DNN+NeuroSim V2.1, inference mode\\
+token-aware layer list: 64 vectors per linear layer,\\
+$6\times64$ per attention MatMul, 50 layers\\
+$\rightarrow$ area, latency, energy per image,\\
+\phantom{$\rightarrow$} component breakdown};
+\node[box=53mm, draw=cns, fill=cns!6, below=3mm of ns] (wr) {%
+\textbf{(c) Dynamic-buffer write model}\\[1pt]
+$K^{\mathsf T}$, $V$ rewritten per input (NeuroSim write model)\\
+$\rightarrow$ writes, write energy and latency per image,\\
+\phantom{$\rightarrow$} endurance-limited lifetime};
+\node[box=53mm, draw=cfa, fill=cfa!6, below=3mm of wr] (fa) {%
+\textbf{(d) Array-physics engine}\\[1pt]
+exact MNA IR-drop (per-tile transfer matrices),\\
+D2D variation, stochastic retention, SAF, AD/DA,\\
+frozen per chip instance, fresh noise per buffer write\\
+$\rightarrow$ accuracy on all 10\,000 test images};
+% ---------------------------------------------------------------- mitigation
+\node[box=47mm, draw=cmi, fill=cmi!6, right=11mm of fa.north east, anchor=north west] (mi) {%
+\textbf{(e) Separate mitigated pipeline}\\[1pt]
+same physics, each countermeasure toggleable:\\
+row remap $+$ IR calibration gain,\\
+$R$-replica redundancy, zero-weight SA1 map,\\
+time-aware retention scaling, knee-point ADC};
+% ---------------------------------------------------------------- outputs
+\node[box=47mm, draw=cout, fill=cout!8, right=11mm of ns.north east, anchor=north west] (out) {%
+\textbf{(f) Outputs}\\[1pt]
+accuracy: mean $\pm$ SD over chip seeds,\\
+Wilson 95\% CI over test images\\
+cost: area, energy, latency per image\\
+sensitivity, factorial interaction study\\
+design principles (P1--P7)};
+% ---------------------------------------------------------------- arrows
+\draw[ar] (model.east) -- ++(5mm,0) |- (ns.west);
+\draw[ar] (model.east) -- ++(5mm,0) |- (fa.west);
+\draw[ar] (dev.east) -- ++(5mm,0) |- (wr.west);
+\draw[ar] (dev.east) -- ++(5mm,0) |- (fa.west);
+\draw[ar] (ns.east) -- (out.west);
+\draw[ar] (wr.east) -- ++(4mm,0) |- ($(out.west)+(0,-3mm)$);
+\draw[ar] (fa.east) -- (mi.west);
+\draw[ar] (fa.east) ++(0,0.25) -- ++(4mm,0) |- ($(out.west)+(0,-6mm)$);
+\draw[ar] (mi.north) -- (mi.north |- out.south);
+\node[font=\scriptsize\itshape, align=center, text width=40mm] at ($(mi.south)+(0,-4mm)$) {with every mitigation off, (e) reproduces (d) exactly};
+\end{tikzpicture}
+\end{document}

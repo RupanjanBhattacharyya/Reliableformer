@@ -1,0 +1,97 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage[siunitx, american]{circuitikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+\definecolor{cstat}{HTML}{1F5A96}
+\definecolor{cdyn}{HTML}{B5402B}
+\definecolor{cmix}{HTML}{C98A00}
+\definecolor{cdig}{HTML}{2E7D32}
+\tikzset{
+  blk/.style={draw, rounded corners=2pt, font=\scriptsize, align=center, line width=0.6pt, inner sep=2pt},
+  ttl/.style={font=\footnotesize\bfseries, anchor=west},
+  note/.style={font=\scriptsize, align=left, anchor=north west},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+}
+\ctikzset{resistors/scale=0.55, tripoles/mos style/arrows, transistors/scale=0.7}
+\begin{document}
+\begin{circuitikz}[font=\scriptsize]
+% ====================================================== (a) 1T1R static tile
+\node[ttl] at (-0.6,1.2) {(a) Static-weight tile (XB-A / XB-T), 64$\times$64 1T1R};
+% two rows x three columns of 1T1R cells
+\foreach \r in {0,1} {
+  \foreach \c in {0,1,2} {
+    \coordinate (bl\r\c) at (\c*2.0+1.4, -\r*1.6);
+    \draw (bl\r\c) to[memristor, l_={\tiny $G_{ij}$}] ++(0,-0.75) coordinate (m\r\c);
+    \draw (m\r\c) -- ++(0,-0.05) node[nmos, anchor=D, scale=0.75] (t\r\c) {};
+    \draw (t\r\c.S) -- ++(0,-0.1) -- ++(0.55,0) coordinate (sl\r\c);
+  }
+  % word line (gate) and input/bit line
+  \draw[cstat, line width=0.8pt] (0.2,-\r*1.6) node[left, black]{\tiny BL$_{\r}$} -- (6.1,-\r*1.6);
+  \draw[black!60] (0.2,-\r*1.6-1.05) node[left, black]{\tiny WL$_{\r}$} -- (t\r2.G -| 6.1,-\r*1.6-1.05);
+  \foreach \c in {0,1,2} \draw[black!60] (t\r\c.G) -- (t\r\c.G |- 0,-\r*1.6-1.05);
+}
+\foreach \c in {0,1,2} {\draw[line width=0.8pt] (sl0\c) -- (sl1\c |- 0,-3.4) coordinate (sb\c);}
+% row driver
+\node[blk, draw=cmix, fill=cmix!12, minimum height=2.3cm, text width=1.15cm] (drv) at (-1.45,-0.75) {DAC /\\row driver\\[1pt]8-bit input,\\bit-serial,\\$V_{\mathrm{read}}$ pulses};
+\draw[ar] (drv.east |- 0,0) -- (0.05,0);
+\draw[ar] (drv.east |- 0,-1.6) -- (0.05,-1.6);
+% column mux + sense amp
+\node[blk, draw=cmix, fill=cmix!12, minimum width=5.0cm] (mux) at (3.4,-3.85) {column MUX, 8 columns : 1 converter};
+\foreach \c in {0,1,2} \draw[ar] (sb\c) -- (sb\c |- mux.north);
+\node[blk, draw=cmix, fill=cmix!12, minimum width=5.0cm] (adc) at (3.4,-4.55) {current-mode multi-level sense amplifier (ADC), 5--8 bit};
+\node[blk, draw=cdig, fill=cdig!10, minimum width=5.0cm] (sa) at (3.4,-5.25) {shift-and-add: 4 bit slices $\times$ 8 input bits $\rightarrow$ partial sum};
+\draw[ar] (mux) -- (adc); \draw[ar] (adc) -- (sa);
+\node[note, text width=4.7cm] at (6.9,0.95) {
+\textbf{Macro-model values (Param.cpp)}\\[1pt]
+$R_{\mathrm{on}}{=}100$\,k$\Omega$, $R_{\mathrm{off}}{=}1$\,M$\Omega$ (on/off 10)\\
+2-bit cell, 4 cells per 8-bit weight\\
+$V_{\mathrm{read}}{=}0.3$\,V, read pulse 7.2\,ns\\
+access transistor: $V_G{=}1.1$\,V, $R_{\mathrm{acc}}{=}15$\,k$\Omega$\\
+cell 4F$\times$4F; wire 40\,nm, 13.3\,$\Omega/\mu$m\\
+$\Rightarrow\approx1.7\,\Omega$ per cell pitch\\
+32\,nm LSTP periphery, $V_{DD}{=}0.9$\,V\\
+clock 1.25\,GHz, 300\,K\\[2pt]
+\textbf{Array-physics (FAST) values}\\[1pt]
+$G{\in}[20,100]\,\mu$S, $V_{\mathrm{ref}}{=}0.3$\,V\\
+$R_{\mathrm{line}}{=}0.1$--$8\,\Omega$ per segment\\
+differential $G^{+}/G^{-}$ pair per weight};
+% ====================================================== (b) offset-binary / differential encoding
+\begin{scope}[yshift=-6.4cm]
+\node[ttl] at (-0.6,0.3) {(b) Weight encoding};
+\node[blk, draw=cstat, fill=cstat!8, text width=5.6cm] at (2.6,-0.5) {Macro-model: $w\in[-1,1]$ mapped to non-negative levels; 8-bit code split into four 2-bit slices on adjacent columns; signed result recovered with one offset (dummy) column (offset-binary, Eq.~2).};
+\node[blk, draw=cstat, fill=cstat!8, text width=5.6cm] at (2.6,-2.0) {Array-physics engine: $G^{+}{=}G_{\min}{+}w(G_{\max}{-}G_{\min})$ for $w{>}0$, $G^{-}$ likewise for $w{<}0$; output $\propto I^{+}-I^{-}$; $2^{8}$ zero-aligned levels.};
+\end{scope}
+% ====================================================== (c) dynamic buffer with TIA write
+\begin{scope}[xshift=12.2cm]
+\node[ttl] at (-0.6,1.2) {(c) Dynamic buffer (XB-B) with TIA write path};
+\node[blk, draw=cstat, fill=cstat!10, minimum width=2.2cm, minimum height=1.3cm] (xbt) at (0.6,-0.3) {XB-T\\$X W_k$, $X W_v$\\column currents};
+\draw (2.2,-0.3) node[op amp, scale=0.55, anchor=-] (tia) {};
+\draw[ar] (xbt.east) -- (tia.-);
+\draw (tia.-) -- ++(0,0.6) to[R, l={\tiny $R_f$}] ($(tia.out)+(0,0.85)$) -- (tia.out);
+\draw (tia.+) -- ++(0,-0.3) node[ground, scale=0.6]{};
+\node[blk, draw=cmix, fill=cmix!12, text width=1.45cm] (wd) at (4.95,-0.3) {write driver\\$V_{\mathrm{w}}{=}1.0$\,V,\\7.2\,ns pulse,\\$\le3$ pulses};
+\draw[ar] (tia.out) -- (wd.west);
+\node[blk, draw=cdyn, fill=cdyn!10, minimum width=2.1cm, minimum height=1.3cm] (xbb) at (4.95,-2.35) {XB-B\\$K^{\mathsf T}$ ($32{\times}64$) or\\$V$ ($64{\times}32$) per head};
+\draw[ar] (wd) -- (xbb);
+\node[blk, draw=cmix, fill=cmix!12] (qin) at (1.4,-2.35) {DAC: $Q$ or $A$\\(8-bit, bit-serial)};
+\draw[ar] (qin) -- (xbb);
+\node[blk, draw=cmix, fill=cmix!12] (adcb) at (4.95,-3.75) {shared ADC (8 col.\,:\,1)};
+\draw[ar] (xbb) -- (adcb);
+\node[note, text width=6.2cm] at (-0.6,-4.3) {No ADC between XB-T and XB-B (cascaded write). Each input rewrites $6\times(2048{+}2048)$ weights per block, i.e.\ $4\times$ as many 2-bit cells; write timing follows the ReCAT/CASCADE row write of 25\,ns per 2-bit slice. Rewrites set the endurance requirement (Section~3.3).};
+\end{scope}
+% ====================================================== (d) softmax interface + calibration/redundancy
+\begin{scope}[xshift=12.2cm, yshift=-6.4cm]
+\node[ttl] at (-0.6,0.3) {(d) Digital softmax interface and correction registers};
+\node[blk, draw=cmix, fill=cmix!12] (c1) at (0.3,-0.55) {ADC codes\\$QK^{\mathsf T}$};
+\node[blk, draw=cdig, fill=cdig!10] (c2) at (2.05,-0.55) {$\div\sqrt{d_k}$,\\row max};
+\node[blk, draw=cdig, fill=cdig!10] (c3) at (3.75,-0.55) {exp\\8-bit LUT};
+\node[blk, draw=cdig, fill=cdig!10] (c4) at (5.45,-0.55) {sum,\\divide};
+\node[blk, draw=cmix, fill=cmix!12] (c5) at (7.1,-0.55) {8-bit $A$\\to DAC};
+\draw[ar] (c1)--(c2); \draw[ar] (c2)--(c3); \draw[ar] (c3)--(c4); \draw[ar] (c4)--(c5);
+\node[blk, draw=cdig, fill=cdig!10, text width=6.9cm] at (3.7,-1.75) {per-tile registers: IR-drop gain $c$, retention factor $1/\hat d(t,T)$, applied to the digital partial sums; redundancy sums $R$ replica columns in current before the shared converter; SA1 fault map stored off-array (assumed ideal).};
+\end{scope}
+\end{circuitikz}
+\end{document}

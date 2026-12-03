@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Baseline versus mitigated accuracy (\%) on all $10{,}000$ test images. Stochastic
+points give the mean $\pm$ SD over five chip instances; the Wilson $95\%$ interval of a
+single point is about $\pm0.8$ points. Mitigated: $R=3$, all countermeasures on.
+Ideal arrays with 8-bit AD/DA: 83.2\%.}
+\label{tab:mit}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Non-ideality & Point & Baseline & Mitigated & $\Delta$\\
+\midrule
+IR-drop & $R_{\mathrm{line}}=2\,\Omega$ & 82.9 & 82.8 & -0.0\\
+ & $R_{\mathrm{line}}=5\,\Omega$ & 75.8 & 81.3 & +5.5\\
+ & $R_{\mathrm{line}}=8\,\Omega$ & 57.8 & 78.6 & +20.8\\
+On/off under IR-drop & $2\times$, $3\,\Omega$ & 70.7 & 80.2 & +9.6\\
+ & $100\times$, $3\,\Omega$ & 83.5 & 83.6 & +0.0\\
+D2D variation & $\gamma=0.1$ & 74.7\,$\pm$\,2.1 & 80.2\,$\pm$\,1.3 & +5.5\\
+ & $\gamma=0.2$ & 49.4\,$\pm$\,6.3 & 71.0\,$\pm$\,4.0 & +21.6\\
+ & $\gamma=0.3$ & 26.6\,$\pm$\,5.5 & 54.2\,$\pm$\,8.2 & +27.5\\
+Random per-cell $\gamma$ & $\bar\gamma=0.15$ & 54.5\,$\pm$\,6.0 & 72.4\,$\pm$\,3.1 & +17.9\\
+ & $\bar\gamma=0.3$ & 22.5\,$\pm$\,1.1 & 44.0\,$\pm$\,8.6 & +21.5\\
+Retention, 85\,\textdegree C & $10^4$\,s & 78.3 & 83.2 & +4.9\\
+ & $10^5$\,s & 20.1 & 83.2 & +63.2\\
+ & $10^6$\,s & 10.6 & 83.2 & +72.6\\
+Stochastic retention & $\sigma_{E_a}=0.05$\,eV, $10^5$\,s & 16.8\,$\pm$\,1.8 & 32.7\,$\pm$\,7.4 & +15.9\\
+Stuck-at faults & SA1 $1\%$ & 19.9\,$\pm$\,3.5 & 47.1\,$\pm$\,7.2 & +27.2\\
+ & SA1 $2\%$ & 14.2\,$\pm$\,3.1 & 23.1\,$\pm$\,3.0 & +8.8\\
+ & SA0 $5\%$ & 79.6\,$\pm$\,1.1 & 82.4\,$\pm$\,0.6 & +2.8\\
+ & measured$^{\mathrm{a)}}$ & 10.7\,$\pm$\,1.9 & 11.0\,$\pm$\,2.3 & +0.4\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item[$^{\mathrm{a)}}$] SA0 $1.75\%$ and SA1 $9.04\%$, the defect rates measured on a ReRAM array~\cite{chen2015rramdefect}.
+\end{tablenotes}
+\end{table}

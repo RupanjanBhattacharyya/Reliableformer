@@ -1,0 +1,29 @@
+\begin{table}[h]
+\centering
+\caption{Rewrite cost of the attention buffers from the NeuroSim weight-update model.
+The buffers are reprogrammed from the contents produced by one test image to those of the
+next; NeuroSim counts the pulses of every cell from its old and new level and reports
+per-epoch figures in training-estimation mode, which are divided here by its $300$
+updates per epoch. Head-0 array per layer; the six heads of a block are written in
+parallel arrays. Batch size $1$ stalls the NeuroSim training estimator, so its default
+batch of $200$ was kept; the write figures do not depend on it.}
+\label{tab:S_write}
+\begin{tabular}{lrrr}
+\toprule
+Buffer & Latency ($\mu$s) & Energy, 1 head (nJ) & Energy, 6 heads (nJ)\\
+\midrule
+B1 $K^{{\mathsf T}}$ & 17.65 & 61.0 & 366.2\\
+B1 $V$ & 51.23 & 263.9 & 1583.5\\
+B2 $K^{{\mathsf T}}$ & 21.88 & 73.2 & 438.9\\
+B2 $V$ & 80.49 & 389.3 & 2336.1\\
+B3 $K^{{\mathsf T}}$ & 18.96 & 50.0 & 299.8\\
+B3 $V$ & 111.96 & 493.0 & 2958.0\\
+B4 $K^{{\mathsf T}}$ & 19.64 & 61.0 & 366.2\\
+B4 $V$ & 104.13 & 443.1 & 2658.5\\
+B5 $K^{{\mathsf T}}$ & 21.06 & 64.5 & 386.8\\
+B5 $V$ & 97.92 & 407.7 & 2446.4\\
+B6 $K^{{\mathsf T}}$ & 16.89 & 69.1 & 414.8\\
+B6 $V$ & 87.70 & 474.1 & 2844.3\\
+\bottomrule
+\end{tabular}
+\end{table}

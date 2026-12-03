@@ -1,0 +1,326 @@
+\relax 
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand\BKM@entry[2]{}
+\bibstyle{wileyNJD-Chicago}
+\BKM@entry{id=1,open,dest={446F632D5374617274},srcline={120}}{5C3337365C3337375C303030525C303030655C3030306C5C303030695C303030615C303030625C3030306C5C303030655C303030665C3030306F5C303030725C3030306D5C303030655C303030725C3030303A5C3030305C3034305C303030415C3030305C3034305C303030445C303030655C303030765C303030695C303030635C303030655C3030302D5C303030745C3030306F5C3030302D5C303030535C303030795C303030735C303030745C303030655C3030306D5C3030305C3034305C303030535C303030695C3030306D5C303030755C3030306C5C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030465C303030725C303030615C3030306D5C303030655C303030775C3030306F5C303030725C3030306B5C3030305C3034305C303030665C3030306F5C303030725C3030305C3034305C303030525C303030655C3030306C5C303030695C303030615C303030625C3030306C5C303030655C3030305C3034305C3030304D5C303030655C3030306D5C303030725C303030695C303030735C303030745C3030306F5C303030725C3030302D5C303030435C303030725C3030306F5C303030735C303030735C303030625C303030615C303030725C3030305C3034305C303030545C303030725C303030615C3030306E5C303030735C303030665C3030306F5C303030725C3030306D5C303030655C303030725C3030305C3034305C303030415C303030635C303030635C303030655C3030306C5C303030655C303030725C303030615C303030745C3030306F5C303030725C30303073}
+\BKM@entry{id=2,open,dest={446F632D5374617274},srcline={120}}{5C3337365C3337375C303030415C303030625C303030735C303030745C303030725C303030615C303030635C30303074}
+\BKM@entry{id=3,open,dest={73656374696F6E2E31},srcline={2}}{5C3337365C3337375C303030495C3030306E5C303030745C303030725C3030306F5C303030645C303030755C303030635C303030745C303030695C3030306F5C3030306E}
+\citation{vaswani2017}
+\citation{bettayeb2024,xu2024recat,huang2024memristor}
+\citation{sun2026datainsitu}
+\citation{du2025mixedmode}
+\citation{chiappalone2026twins}
+\citation{bettayeb2024,xu2024recat,wang2021retransformer,zhou2022rebert,sridharan2023xformer}
+\citation{tu2023trancim}
+\citation{leroux2025gaincell}
+\citation{spoon2021transformer,li2024efficient}
+\citation{shafiee2016isaac,chi2016prime,yao2020mcnn,zhao2024lightcim,xu2026perturbation}
+\citation{chen2018neurosim,peng2019dnnneurosim}
+\citation{zhan2025perovskite}
+\citation{kim2023ionmigration}
+\citation{hua2026pdneuram,li2026oxygenreservoir}
+\oddpage@label{1}{1}
+\pgfsyspdfmark {pgfid1}{2983487}{49227547}
+\@writefile{toc}{\contentsline {chapter}{Reliableformer: A Device-to-System Simulation Framework for Reliable Memristor-Crossbar Transformer Accelerators}{1}{Doc-Start}\protected@file@percent }
+\Newlabel{1}{1}
+\Newlabel{2}{2}
+\@writefile{toc}{\contentsline {section}{Abstract}{1}{Doc-Start}\protected@file@percent }
+\providecommand \oddpage@label [2]{}
+\babel@aux{english}{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\BKM@entry{id=4,open,dest={73656374696F6E2E32},srcline={2}}{5C3337365C3337375C303030415C303030645C3030306F5C303030705C303030745C303030655C303030645C3030305C3034305C303030465C3030306F5C303030755C3030306E5C303030645C303030615C303030745C303030695C3030306F5C3030306E5C30303073}
+\BKM@entry{id=5,open,dest={73756273656374696F6E2E322E31},srcline={5}}{5C3337365C3337375C303030535C303030655C3030306C5C303030665C3030302D5C303030615C303030745C303030745C303030655C3030306E5C303030745C303030695C3030306F5C3030306E5C3030305C3034305C3030306F5C3030306E5C3030305C3034305C303030525C303030655C303030525C303030415C3030304D5C3030305C3034305C303030635C303030725C3030306F5C303030735C303030735C303030625C303030615C303030725C30303073}
+\citation{vaswani2017}
+\citation{xu2024recat}
+\citation{chen2018neurosim,shafiee2016isaac}
+\BKM@entry{id=6,open,dest={73756273656374696F6E2E322E32},srcline={23}}{5C3337365C3337375C303030435C303030615C303030735C303030635C303030615C303030645C303030655C303030645C3030305C3034305C303030615C303030745C303030745C303030655C3030306E5C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030645C303030615C303030745C303030615C303030705C303030615C303030745C30303068}
+\citation{yao2020mcnn}
+\citation{xu2024recat}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {Reliableformer workflow.} (a)~The trained 8-bit ViT and the device and circuit parameters feed (b)~the token-aware DNN$+$NeuroSim macro-model for area, latency, and energy per image, (c)~the write model of the attention buffers, and (d)~the array-physics engine for accuracy under device non-idealities. (e)~The separate mitigated pipeline reuses the physics of (d) with toggleable countermeasures. (f)~Outputs with their statistics. All results are simulations; no hardware is fabricated in this work.}}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:framework}{{1}{2}{\textbf {Reliableformer workflow.} (a)~The trained 8-bit ViT and the device and circuit parameters feed (b)~the token-aware DNN$+$NeuroSim macro-model for area, latency, and energy per image, (c)~the write model of the attention buffers, and (d)~the array-physics engine for accuracy under device non-idealities. (e)~The separate mitigated pipeline reuses the physics of (d) with toggleable countermeasures. (f)~Outputs with their statistics. All results are simulations; no hardware is fabricated in this work}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Adopted Foundations}{2}{section.2}\protected@file@percent }
+\newlabel{sec:bg}{{2}{2}{}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Self-attention on ReRAM crossbars}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:mvm}{{1}{2}{}{equation.2.1}{}}
+\BKM@entry{id=7,open,dest={73756273656374696F6E2E322E33},srcline={38}}{5C3337365C3337375C303030435C303030695C303030725C303030635C303030755C303030695C303030745C3030305C3034305C3030306D5C303030615C303030635C303030725C3030306F5C3030302D5C3030306D5C3030306F5C303030645C303030655C3030306C5C3030302C5C3030305C3034305C303030615C303030725C303030725C303030615C303030795C3030305C3034305C303030705C303030685C303030795C303030735C303030695C303030635C303030735C3030302C5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030635C3030306F5C303030755C3030306E5C303030745C303030655C303030725C3030306D5C303030655C303030615C303030735C303030755C303030725C303030655C30303073}
+\citation{chen2018neurosim,peng2019dnnneurosim}
+\citation{jiang2025fast}
+\citation{ye2023afm}
+\citation{ham2019compensating,truong2021hybridneuron,chaudhuri2019xchangr}
+\citation{liu2020faulttolerance,xia2019saf,chen2020sparsify}
+\citation{lin2022drift,esmanhotto2022multilevel}
+\citation{kim2022extreme}
+\citation{vo2026meliso}
+\citation{joksas2022nonideality,joksas2025nonideality,zhou2020noisymachines}
+\citation{rasch2023aihwkit}
+\BKM@entry{id=8,open,dest={73656374696F6E2E33},srcline={2}}{5C3337365C3337375C303030535C303030695C3030306D5C303030755C3030306C5C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C3030304D5C303030655C303030745C303030685C3030306F5C303030645C3030306F5C3030306C5C3030306F5C303030675C303030795C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030525C303030655C303030705C303030725C3030306F5C303030645C303030755C303030635C303030695C303030625C303030695C3030306C5C303030695C303030745C30303079}
+\BKM@entry{id=9,open,dest={73756273656374696F6E2E332E31},srcline={5}}{5C3337365C3337375C303030545C3030306F5C3030306F5C3030306C5C303030635C303030685C303030615C303030695C3030306E5C3030302C5C3030305C3034305C303030735C303030695C3030306D5C303030755C3030306C5C303030615C303030745C3030306F5C303030725C3030305C3034305C303030765C303030655C303030725C303030735C303030695C3030306F5C3030306E5C3030302C5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C3030306D5C3030306F5C303030645C303030695C303030665C303030695C303030635C303030615C303030745C303030695C3030306F5C3030306E5C30303073}
+\citation{peng2019dnnneurosim}
+\BKM@entry{id=10,open,dest={73756273656374696F6E2E332E32},srcline={38}}{5C3337365C3337375C3030304D5C303030615C303030705C303030705C303030695C3030306E5C303030675C3030305C3034305C303030745C303030685C303030655C3030305C3034305C303030745C303030725C303030615C3030306E5C303030735C303030665C3030306F5C303030725C3030306D5C303030655C303030725C3030305C3034305C3030306F5C3030306E5C303030745C3030306F5C3030305C3034305C303030745C303030685C303030655C3030305C3034305C3030306D5C303030615C303030635C303030725C3030306F5C3030302D5C3030306D5C3030306F5C303030645C303030655C3030306C}
+\BKM@entry{id=11,open,dest={73756273656374696F6E2E332E33},srcline={83}}{5C3337365C3337375C303030445C303030795C3030306E5C303030615C3030306D5C303030695C303030635C3030305C3034305C303030615C303030745C303030745C303030655C3030306E5C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030615C303030725C303030725C303030615C303030795C30303073}
+\citation{xu2024recat}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Cascaded attention datapath}{3}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:offset}{{2}{3}{}{equation.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Circuit macro-model, array physics, and countermeasures}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Simulation Methodology and Reproducibility}{3}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Toolchain, simulator version, and modifications}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:toolchain}{{3.1}{3}{}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Mapping the transformer onto the macro-model}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:mapping}{{3.2}{3}{}{subsection.3.2}{}}
+\citation{xu2024recat,chou2019cascade}
+\citation{chen2012hfoendurance}
+\citation{lee2011taox}
+\citation{leroux2025gaincell,tu2023trancim}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Operation-level mapping of the ViT onto the cascaded crossbar datapath.} Each block shows the operation, the array that executes it, the matrix size, and the number of $64\times 64$ tiles. Colors give the implementation class of Table~\ref {tab:ops}. Residual skip paths are digital and are not drawn. XB-A, read-through arrays; XB-T, transform arrays; XB-B, buffer arrays rewritten for every input; TIA, transimpedance amplifier; APU, attention-processing unit; LUT, look-up table.}}{4}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:mapping}{{2}{4}{\textbf {Operation-level mapping of the ViT onto the cascaded crossbar datapath.} Each block shows the operation, the array that executes it, the matrix size, and the number of $64\times 64$ tiles. Colors give the implementation class of Table~\ref {tab:ops}. Residual skip paths are digital and are not drawn. XB-A, read-through arrays; XB-T, transform arrays; XB-B, buffer arrays rewritten for every input; TIA, transimpedance amplifier; APU, attention-processing unit; LUT, look-up table}{figure.caption.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Implementation class of every operation and what the two simulators model. Cost: NS, DNN$+$NeuroSim macro-model; Est., separate estimate (Section~\ref {sec:sweep}); none, not modeled. Physics: non-idealities applied by the array-physics engine.}}{4}{table.caption.3}\protected@file@percent }
+\newlabel{tab:ops}{{1}{4}{Implementation class of every operation and what the two simulators model. Cost: NS, DNN$+$NeuroSim macro-model; Est., separate estimate (Section~\ref {sec:sweep}); none, not modeled. Physics: non-idealities applied by the array-physics engine}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Dynamic attention arrays}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:dynamic}{{3.3}{4}{}{subsection.3.3}{}}
+\BKM@entry{id=12,open,dest={73756273656374696F6E2E332E34},srcline={118}}{5C3337365C3337375C303030445C303030655C303030765C303030695C303030635C303030655C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030635C303030695C303030725C303030635C303030755C303030695C303030745C3030305C3034305C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C30303073}
+\citation{jiang2025fast}
+\citation{yao2020mcnn}
+\citation{yao2020mcnn,hua2026pdneuram}
+\citation{peng2019dnnneurosim}
+\citation{xu2024recat}
+\citation{jiang2025fast,yao2020mcnn}
+\citation{bettayeb2024}
+\citation{mercedgrafals2016,yao2020mcnn}
+\citation{xu2024recat}
+\citation{xu2024recat,jiang2025fast}
+\citation{peng2019dnnneurosim,xu2024recat}
+\citation{jiang2025fast}
+\citation{chou2019cascade,xu2024recat}
+\citation{peng2019dnnneurosim,jiang2025fast}
+\citation{peng2019dnnneurosim}
+\citation{perez2019retention,jiang2016tachannel,maldonado2025drift}
+\citation{jiang2025fast,milo2021programverify}
+\citation{chen2015rramdefect}
+\citation{chen2012hfoendurance,lee2011taox}
+\citation{peng2019dnnneurosim}
+\citation{horowitz2014energy}
+\BKM@entry{id=13,open,dest={73756273656374696F6E2E332E35},srcline={132}}{5C3337365C3337375C303030415C303030725C303030725C303030615C303030795C3030302D5C303030705C303030685C303030795C303030735C303030695C303030635C303030735C3030305C3034305C303030655C3030306E5C303030675C303030695C3030306E5C30303065}
+\citation{jiang2025fast}
+\citation{maldonado2025drift,milano2025ou}
+\BKM@entry{id=14,open,dest={73756273656374696F6E2E332E36},srcline={178}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C3030302C5C3030305C3034305C303030695C3030306E5C303030665C303030655C303030725C303030655C3030306E5C303030635C303030655C3030302C5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030735C303030745C303030615C303030745C303030695C303030735C303030745C303030695C303030635C30303073}
+\citation{joksas2022nonideality,joksas2025nonideality}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Macro-model layers of the ViT. Rows 2--9 repeat for each of the $L=6$ blocks, giving $1+6\times 8+1=50$ layers. Vectors: input vectors per image.}}{5}{table.caption.4}\protected@file@percent }
+\newlabel{tab:layers}{{2}{5}{Macro-model layers of the ViT. Rows 2--9 repeat for each of the $L=6$ blocks, giving $1+6\times 8+1=50$ layers. Vectors: input vectors per image}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Device and circuit parameters}{5}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:params}{{3.4}{5}{}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Array-physics engine}{5}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:engine}{{3.5}{5}{}{subsection.3.5}{}}
+\newlabel{eq:ret}{{3}{5}{}{equation.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Training, inference, and statistics}{5}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:quant}{{3.6}{5}{}{subsection.3.6}{}}
+\newlabel{eq:scaleaware}{{4}{5}{}{equation.3.4}{}}
+\newlabel{eq:errquant}{{5}{5}{}{equation.3.5}{}}
+\BKM@entry{id=15,open,dest={73756273656374696F6E2E332E37},srcline={225}}{5C3337365C3337375C303030525C303030655C303030705C303030725C3030306F5C303030645C303030755C303030635C303030695C303030625C303030695C3030306C5C303030695C303030745C30303079}
+\BKM@entry{id=16,open,dest={73656374696F6E2E34},srcline={2}}{5C3337365C3337375C303030545C303030695C303030655C303030725C3030302D5C303030315C3030305C3034305C303030445C303030655C303030765C303030695C303030635C303030655C3030305C3034305C303030535C303030775C303030655C303030655C303030705C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030435C3030306F5C303030735C303030745C3030305C3034305C303030705C303030655C303030725C3030305C3034305C303030495C3030306D5C303030615C303030675C30303065}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Device, circuit, and simulation parameters. MM, circuit macro-model (DNN$+$NeuroSim); AP, array-physics engine. Status: M, measured value from the cited device literature; R, value of the cited simulator or architecture; A, assumed and swept over the stated range.}}{6}{table.caption.5}\protected@file@percent }
+\newlabel{tab:params}{{3}{6}{Device, circuit, and simulation parameters. MM, circuit macro-model (DNN$+$NeuroSim); AP, array-physics engine. Status: M, measured value from the cited device literature; R, value of the cited simulator or architecture; A, assumed and swept over the stated range}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Reproducibility}{6}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:repro}{{3.7}{6}{}{subsection.3.7}{}}
+\BKM@entry{id=17,open,dest={73756273656374696F6E2E342E31},srcline={21}}{5C3337365C3337375C303030545C303030685C303030655C3030305C3034305C303030415C303030445C303030435C3030305C3034305C303030645C3030306F5C3030306D5C303030695C3030306E5C303030615C303030745C303030655C303030735C3030305C3034305C303030615C303030635C303030635C303030755C303030725C303030615C303030635C303030795C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030635C3030306F5C303030735C30303074}
+\citation{zhao2024lightcim,zhan2025perovskite,leroux2025gaincell}
+\citation{horowitz2014energy}
+\citation{horowitz2014energy}
+\BKM@entry{id=18,open,dest={73756273656374696F6E2E342E32},srcline={48}}{5C3337365C3337375C303030435C303030655C3030306C5C3030306C5C3030305C3034305C303030705C303030725C303030655C303030635C303030695C303030735C303030695C3030306F5C3030306E5C3030302C5C3030305C3034305C3030306F5C3030306E5C3030302F5C3030306F5C303030665C303030665C3030305C3034305C303030725C303030615C303030745C303030695C3030306F5C3030302C5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030765C303030615C303030725C303030695C303030615C303030745C303030695C3030306F5C3030306E}
+\citation{bhattacharjee2024clipformer}
+\BKM@entry{id=19,open,dest={73756273656374696F6E2E342E33},srcline={60}}{5C3337365C3337375C303030505C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C3030305C3034305C303030735C303030635C303030615C3030306C5C303030695C3030306E5C303030675C3030305C3034305C3030306C5C303030615C303030775C30303073}
+\citation{hizzani2026precision}
+\BKM@entry{id=20,open,dest={73756273656374696F6E2E342E34},srcline={90}}{5C3337365C3337375C303030415C303030725C303030635C303030685C303030695C303030745C303030655C303030635C303030745C303030755C303030725C303030655C3030302D5C3030306C5C303030655C303030765C303030655C3030306C5C3030305C3034305C303030635C3030306F5C3030306D5C303030705C303030615C303030725C303030695C303030735C3030306F5C3030306E}
+\BKM@entry{id=21,open,dest={73656374696F6E2E35},srcline={112}}{5C3337365C3337375C303030415C303030725C303030725C303030615C303030795C3030302D5C303030505C303030685C303030795C303030735C303030695C303030635C303030735C3030305C3034305C303030415C3030306E5C303030615C3030306C5C303030795C303030735C303030695C303030735C3030305C3034305C3030306F5C3030306E5C3030305C3034305C303030745C303030685C303030655C3030305C3034305C303030465C303030755C3030306C5C3030306C5C3030305C3034305C303030545C303030655C303030735C303030745C3030305C3034305C303030535C303030655C30303074}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Training and evaluation protocol.}}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:train}{{4}{7}{Training and evaluation protocol}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Tier-1 Device Sweep and Cost per Image}{7}{section.4}\protected@file@percent }
+\newlabel{sec:sweep}{{4}{7}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}The ADC dominates accuracy and cost}{7}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Cell precision, on/off ratio, and variation}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Parameter scaling laws}{7}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:scaling}{{4.3}{7}{}{subsection.4.3}{}}
+\newlabel{eq:scale-adc-acc}{{6}{7}{}{equation.4.6}{}}
+\newlabel{eq:scale-var}{{7}{7}{}{equation.4.7}{}}
+\newlabel{eq:scale-ir}{{8}{7}{}{equation.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Architecture-level comparison}{7}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Array-Physics Analysis on the Full Test Set}{7}{section.5}\protected@file@percent }
+\newlabel{sec:fast}{{5}{7}{}{section.5}{}}
+\BKM@entry{id=22,open,dest={73756273656374696F6E2E352E31},srcline={134}}{5C3337365C3337375C303030495C303030525C3030302D5C303030645C303030725C3030306F5C30303070}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Tier-1 sweep (nominal point in bold). Accuracy on all $10{,}000$ test images, with the Wilson $95\%$ confidence interval for deterministic points and the mean $\pm $ SD over five seeds for variation. Area, energy, and latency are per image from the token-aware DNN$+$NeuroSim model in inference mode; TOPS/W is the sustained efficiency including leakage.}}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:tier1}{{5}{8}{Tier-1 sweep (nominal point in bold). Accuracy on all $10{,}000$ test images, with the Wilson $95\%$ confidence interval for deterministic points and the mean $\pm $ SD over five seeds for variation. Area, energy, and latency are per image from the token-aware DNN$+$NeuroSim model in inference mode; TOPS/W is the sustained efficiency including leakage}{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Tier-1 device sweep with per-image cost.} (a)~Accuracy versus ADC precision with Wilson $95\%$ intervals. (b)~Energy and latency per image versus ADC precision. (c)~Area breakdown versus ADC precision. (d)~Energy breakdown at the $5$-bit nominal point; starred rows are the separate estimates of Table~\ref {tab:energy}. (e)~Accuracy versus conductance variation $\sigma $, mean $\pm $ SD over four seeds. (f)~Accuracy and energy for $1$- and $2$-bit cells and for on/off ratios $2$, $10$, and $100$. Cost from the token-aware DNN$+$NeuroSim model in inference mode.}}{8}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:sweep}{{3}{8}{\textbf {Tier-1 device sweep with per-image cost.} (a)~Accuracy versus ADC precision with Wilson $95\%$ intervals. (b)~Energy and latency per image versus ADC precision. (c)~Area breakdown versus ADC precision. (d)~Energy breakdown at the $5$-bit nominal point; starred rows are the separate estimates of Table~\ref {tab:energy}. (e)~Accuracy versus conductance variation $\sigma $, mean $\pm $ SD over four seeds. (f)~Accuracy and energy for $1$- and $2$-bit cells and for on/off ratios $2$, $10$, and $100$. Cost from the token-aware DNN$+$NeuroSim model in inference mode}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}IR-drop}{8}{subsection.5.1}\protected@file@percent }
+\BKM@entry{id=23,open,dest={73756273656374696F6E2E352E32},srcline={142}}{5C3337365C3337375C303030565C303030615C303030725C303030695C303030615C303030745C303030695C3030306F5C3030306E5C3030302C5C3030305C3034305C303030665C303030615C303030755C3030306C5C303030745C303030735C3030302C5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030635C3030306F5C3030306E5C303030765C303030655C303030725C303030745C303030655C303030725C3030305C3034305C303030705C303030725C303030655C303030635C303030695C303030735C303030695C3030306F5C3030306E}
+\citation{chen2015rramdefect}
+\BKM@entry{id=24,open,dest={73756273656374696F6E2E352E33},srcline={152}}{5C3337365C3337375C303030525C303030655C303030745C303030655C3030306E5C303030745C303030695C3030306F5C3030306E5C3030303A5C3030305C3034305C303030645C303030655C303030745C303030655C303030725C3030306D5C303030695C3030306E5C303030695C303030735C303030745C303030695C303030635C3030305C3034305C3030306D5C303030655C303030615C3030306E5C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030735C303030745C3030306F5C303030635C303030685C303030615C303030735C303030745C303030695C303030635C3030305C3034305C303030645C303030695C303030735C303030705C303030655C303030725C303030735C303030695C3030306F5C3030306E}
+\citation{perez2019retention,jiang2016tachannel}
+\citation{perez2019retention,jiang2016tachannel}
+\BKM@entry{id=25,open,dest={73756273656374696F6E2E352E34},srcline={184}}{5C3337365C3337375C303030535C303030655C3030306E5C303030735C303030695C303030745C303030695C303030765C303030695C303030745C303030795C3030305C3034305C303030745C3030306F5C3030305C3034305C303030745C303030685C303030655C3030305C3034305C303030645C303030655C303030765C303030695C303030635C303030655C3030305C3034305C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C30303073}
+\citation{jiang2016tachannel}
+\citation{yao2020mcnn}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Cascaded datapath comparison, scheduled from the token-aware NeuroSim per-layer primitives.} (a)~Per-stage and overall speed-up normalized to the Baseline schedule. The cascaded datapath (ReCAT) reaches 1.43$\times $ against ReBERT 1.04$\times $ and ReTransformer 0.84$\times $. (b)~Energy normalized to the cascaded datapath. (c)~Technique ablation: ADC sharing, cascaded arrays, and both. (d)~Signed mapping: PRIME, ISAAC, and offset-binary.}}{9}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:recat}{{4}{9}{\textbf {Cascaded datapath comparison, scheduled from the token-aware NeuroSim per-layer primitives.} (a)~Per-stage and overall speed-up normalized to the Baseline schedule. The cascaded datapath (ReCAT) reaches \res {recat.speedup}$\times $ against ReBERT \res {recat.rebert}$\times $ and ReTransformer \res {recat.retrans}$\times $. (b)~Energy normalized to the cascaded datapath. (c)~Technique ablation: ADC sharing, cascaded arrays, and both. (d)~Signed mapping: PRIME, ISAAC, and offset-binary}{figure.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Energy per image at the $5$-bit nominal point and with the deployed $8$-bit ADC. NS, token-aware DNN$+$NeuroSim (inference mode); Est., estimate with $45$~nm operation energies~\cite  {horowitz2014energy}. The forward read energy includes the crossbar reads, converters, accumulation, buffers, interconnect, and off-chip traffic of all $50$ layers; the rows below it are added to obtain the total.}}{9}{table.caption.8}\protected@file@percent }
+\newlabel{tab:energy}{{6}{9}{Energy per image at the $5$-bit nominal point and with the deployed $8$-bit ADC. NS, token-aware DNN$+$NeuroSim (inference mode); Est., estimate with $45$~nm operation energies~\cite {horowitz2014energy}. The forward read energy includes the crossbar reads, converters, accumulation, buffers, interconnect, and off-chip traffic of all $50$ layers; the rows below it are added to obtain the total}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Variation, faults, and converter precision}{9}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Retention: deterministic mean and stochastic dispersion}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:retention}{{5.3}{9}{}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Sensitivity to the device parameters}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:sens}{{5.4}{9}{}{subsection.5.4}{}}
+\BKM@entry{id=26,open,dest={73656374696F6E2E36},srcline={209}}{5C3337365C3337375C3030304D5C303030695C303030745C303030695C303030675C303030615C303030745C303030655C303030645C3030305C3034305C303030445C303030655C303030735C303030695C303030675C3030306E5C3030305C3034305C303030505C303030695C303030705C303030655C3030306C5C303030695C3030306E5C30303065}
+\citation{li2024efficient}
+\BKM@entry{id=27,open,dest={73756273656374696F6E2E362E31},srcline={231}}{5C3337365C3337375C303030495C3030306D5C303030705C3030306C5C303030655C3030306D5C303030655C3030306E5C303030745C303030655C303030645C3030305C3034305C303030635C3030306F5C303030755C3030306E5C303030745C303030655C303030725C3030306D5C303030655C303030615C303030735C303030755C303030725C303030655C303030735C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030745C303030685C303030655C303030695C303030725C3030305C3034305C303030695C303030645C303030655C303030615C3030306C5C303030695C3030307A5C303030615C303030745C303030695C3030306F5C3030306E5C30303073}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Array-physics analysis on all $10{,}000$ test images.} (a)~Top-electrode voltage map of a $64\times 64$ crossbar at $R_{\mathrm  {line}}=2\,\Omega $ (MNA). (b)~Normalized cell voltage versus line resistance for on/off ratios of $5$ to $100$, mean $\pm $ SD over the cells of random arrays. (c)~Relaxation of $16$ conductance levels at $85\,^{\circ }$C (Equation~\eqref  {eq:ret}). (d)~Accuracy versus line resistance, baseline and mitigated. (e)~Accuracy versus on/off ratio under IR-drop. (f)~Accuracy versus retention time at $85$ and $125\,^{\circ }$C. (g)~Uniform and spatially random D2D variation. (h)~Stuck-at faults. (i)~Accuracy over weight and AD/DA precision. Error bars: Wilson $95\%$ intervals (deterministic points) or SD over five chip instances (stochastic points); some are smaller than the markers.}}{10}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:fast}{{5}{10}{\textbf {Array-physics analysis on all $10{,}000$ test images.} (a)~Top-electrode voltage map of a $64\times 64$ crossbar at $R_{\mathrm {line}}=2\,\Omega $ (MNA). (b)~Normalized cell voltage versus line resistance for on/off ratios of $5$ to $100$, mean $\pm $ SD over the cells of random arrays. (c)~Relaxation of $16$ conductance levels at $85\,^{\circ }$C (Equation~\eqref {eq:ret}). (d)~Accuracy versus line resistance, baseline and mitigated. (e)~Accuracy versus on/off ratio under IR-drop. (f)~Accuracy versus retention time at $85$ and $125\,^{\circ }$C. (g)~Uniform and spatially random D2D variation. (h)~Stuck-at faults. (i)~Accuracy over weight and AD/DA precision. Error bars: Wilson $95\%$ intervals (deterministic points) or SD over five chip instances (stochastic points); some are smaller than the markers}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Mitigated Design Pipeline}{10}{section.6}\protected@file@percent }
+\newlabel{sec:mitig}{{6}{10}{}{section.6}{}}
+\citation{ham2019compensating,truong2021hybridneuron}
+\citation{ye2023afm,jiang2025fast}
+\citation{chaudhuri2019xchangr}
+\citation{liu2020faulttolerance}
+\citation{lin2022drift}
+\citation{chen2020sparsify,xia2019saf}
+\citation{liu2020faulttolerance}
+\citation{kim2022extreme,jiang2025fast}
+\citation{xu2024recat}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \textbf  {Stochastic retention and sensitivity to the device parameters.} (a)~Accuracy versus time at $85\,^{\circ }$C for activation-energy dispersions $\sigma _{E_a}=0$, $0.03$, $0.05$, and $0.10$~eV, baseline (open) and with time-aware scaling (filled), mean $\pm $ SD over three chips. (b)~Accuracy after $10^5$ and $10^6$~s at $85\,^{\circ }$C versus $E_a$; the measured values of $1.09$ and $1.55$~eV~\cite  {perez2019retention,jiang2016tachannel} are marked. (c)~Accuracy after one year versus temperature. (d)~Accuracy under IR-drop for three conductance windows. (e)~Accuracy under IR-drop for $32\times 32$, $64\times 64$, and $128\times 128$ crossbars.}}{11}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:stochret}{{6}{11}{\textbf {Stochastic retention and sensitivity to the device parameters.} (a)~Accuracy versus time at $85\,^{\circ }$C for activation-energy dispersions $\sigma _{E_a}=0$, $0.03$, $0.05$, and $0.10$~eV, baseline (open) and with time-aware scaling (filled), mean $\pm $ SD over three chips. (b)~Accuracy after $10^5$ and $10^6$~s at $85\,^{\circ }$C versus $E_a$; the measured values of $1.09$ and $1.55$~eV~\cite {perez2019retention,jiang2016tachannel} are marked. (c)~Accuracy after one year versus temperature. (d)~Accuracy under IR-drop for three conductance windows. (e)~Accuracy under IR-drop for $32\times 32$, $64\times 64$, and $128\times 128$ crossbars}{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \textbf  {Mitigation strategies as implemented in the simulation.} (a)~$R$-replica redundancy, whose replica currents are summed before one shared ADC read, and assignment of known SA1 cells to zero or wrong-polarity weights. (b)~Rows sorted by descending weight norm toward the drivers, and a per-tile digital gain $c$ obtained from an all-$V_{\mathrm  {ref}}$ probe. (c)~Division of the static-array outputs by the predicted mean decay. SA0, stuck at $G_{\mathrm  {min}}$; SA1, stuck at $G_{\mathrm  {max}}$.}}{11}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:mitillus}{{7}{11}{\textbf {Mitigation strategies as implemented in the simulation.} (a)~$R$-replica redundancy, whose replica currents are summed before one shared ADC read, and assignment of known SA1 cells to zero or wrong-polarity weights. (b)~Rows sorted by descending weight norm toward the drivers, and a per-tile digital gain $c$ obtained from an all-$V_{\mathrm {ref}}$ probe. (c)~Division of the static-array outputs by the predicted mean decay. SA0, stuck at $\Gmin $; SA1, stuck at $\Gmax $}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Implemented countermeasures and their idealizations}{11}{subsection.6.1}\protected@file@percent }
+\newlabel{eq:ircal}{{9}{11}{}{equation.6.9}{}}
+\BKM@entry{id=28,open,dest={73756273656374696F6E2E362E32},srcline={262}}{5C3337365C3337375C303030415C303030725C303030655C303030615C3030305C3034305C303030615C3030306E5C303030645C3030305C3034305C303030655C3030306E5C303030655C303030725C303030675C303030795C3030305C3034305C303030635C3030306F5C303030735C303030745C3030305C3034305C3030306F5C303030665C3030305C3034305C303030745C303030685C303030655C3030305C3034305C3030306D5C303030695C303030745C303030695C303030675C303030615C303030745C303030695C3030306F5C3030306E5C30303073}
+\BKM@entry{id=29,open,dest={73656374696F6E2E37},srcline={293}}{5C3337365C3337375C303030525C303030655C303030735C303030755C3030306C5C303030745C303030735C3030303A5C3030305C3034305C303030425C303030615C303030735C303030655C3030306C5C303030695C3030306E5C303030655C3030305C3034305C303030765C303030655C303030725C303030735C303030755C303030735C3030305C3034305C3030304D5C303030695C303030745C303030695C303030675C303030615C303030745C303030655C30303064}
+\citation{chen2015rramdefect}
+\BKM@entry{id=30,open,dest={73656374696F6E2E38},srcline={324}}{5C3337365C3337375C303030495C3030306E5C303030745C303030655C303030725C303030615C303030635C303030745C303030695C3030306F5C3030306E5C303030735C3030305C3034305C303030625C303030655C303030745C303030775C303030655C303030655C3030306E5C3030305C3034305C3030304E5C3030306F5C3030306E5C3030302D5C303030495C303030645C303030655C303030615C3030306C5C303030695C303030745C303030695C303030655C30303073}
+\BKM@entry{id=31,open,dest={73656374696F6E2E39},srcline={2}}{5C3337365C3337375C303030435C3030306F5C3030306E5C303030745C303030655C303030785C303030745C303030755C303030615C3030306C5C3030305C3034305C303030435C3030306F5C3030306D5C303030705C303030615C303030725C303030695C303030735C3030306F5C3030306E5C3030305C3034305C303030775C303030695C303030745C303030685C3030305C3034305C303030505C303030755C303030625C3030306C5C303030695C303030735C303030685C303030655C303030645C3030305C3034305C303030545C303030725C303030615C3030306E5C303030735C303030665C3030306F5C303030725C3030306D5C303030655C303030725C3030305C3034305C303030485C303030615C303030725C303030645C303030775C303030615C303030725C30303065}
+\citation{tu2023trancim}
+\citation{zhan2025perovskite}
+\citation{wang2021retransformer,zhou2022rebert,sridharan2023xformer,xu2024recat}
+\citation{spoon2021transformer}
+\citation{li2024efficient}
+\citation{zhan2025perovskite}
+\citation{leroux2025gaincell}
+\citation{zhan2025perovskite,spoon2021transformer}
+\citation{tu2023trancim}
+\citation{leroux2025gaincell}
+\citation{wolters2024memory}
+\citation{tu2023trancim}
+\citation{zhan2025perovskite}
+\citation{leroux2025gaincell}
+\citation{bettayeb2024}
+\citation{wang2021retransformer}
+\citation{zhou2022rebert}
+\citation{sridharan2023xformer}
+\citation{xu2024recat}
+\citation{spoon2021transformer}
+\citation{li2024efficient}
+\BKM@entry{id=32,open,dest={73656374696F6E2E3130},srcline={38}}{5C3337365C3337375C303030485C303030615C303030725C303030645C303030775C303030615C303030725C303030655C3030305C3034305C303030445C303030655C303030735C303030695C303030675C3030306E5C3030305C3034305C303030505C303030725C303030695C3030306E5C303030635C303030695C303030705C3030306C5C303030655C30303073}
+\citation{xu2024recat,kim2022extreme,zhan2025perovskite,zhao2024lightcim}
+\citation{milo2021programverify}
+\citation{liu2020faulttolerance,joksas2025nonideality}
+\citation{bhattacharjee2024clipformer}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Area and energy cost of the mitigations}{12}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:mitcost}{{6.2}{12}{}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Results: Baseline versus Mitigated}{12}{section.7}\protected@file@percent }
+\newlabel{sec:results}{{7}{12}{}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Interactions between Non-Idealities}{12}{section.8}\protected@file@percent }
+\newlabel{sec:interact}{{8}{12}{}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Contextual Comparison with Published Transformer Hardware}{12}{section.9}\protected@file@percent }
+\newlabel{sec:compare}{{9}{12}{}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Hardware Design Principles}{12}{section.10}\protected@file@percent }
+\newlabel{sec:principles}{{10}{12}{}{section.10}{}}
+\citation{ham2019compensating,chaudhuri2019xchangr}
+\citation{lin2022drift,esmanhotto2022multilevel}
+\citation{chen2020sparsify,xia2019saf}
+\citation{chen2015rramdefect}
+\citation{lee2011taox,leroux2025gaincell,tu2023trancim}
+\citation{jiang2025fast}
+\BKM@entry{id=33,open,dest={73656374696F6E2E3131},srcline={86}}{5C3337365C3337375C3030304C5C303030695C3030306D5C303030695C303030745C303030615C303030745C303030695C3030306F5C3030306E5C30303073}
+\citation{xu2024recat}
+\citation{wolters2024memory}
+\citation{joksas2025nonideality}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Implemented mitigation strategies, the level at which each acts, and the prior work it is adopted from.}}{13}{table.caption.14}\protected@file@percent }
+\newlabel{tab:mitmap}{{7}{13}{Implemented mitigation strategies, the level at which each acts, and the prior work it is adopted from}{table.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces \textbf  {Accuracy--cost trade-off of redundancy (all $10{,}000$ test images, mean $\pm $ SD over five chips).} (a)~D2D variation $\gamma =0.3$: accuracy versus the number of replicas $R$, with the area and energy increase of the macro-model at $R=3$, interpolated linearly for the other $R$. (b)~SA1 $2\%$: zero-weight mapping alone, then with $R$ replicas.}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:mittradeoff}{{8}{13}{\textbf {Accuracy--cost trade-off of redundancy (all $10{,}000$ test images, mean $\pm $ SD over five chips).} (a)~D2D variation $\gamma =0.3$: accuracy versus the number of replicas $R$, with the area and energy increase of the macro-model at $R=3$, interpolated linearly for the other $R$. (b)~SA1 $2\%$: zero-weight mapping alone, then with $R$ replicas}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Limitations}{13}{section.11}\protected@file@percent }
+\newlabel{sec:future}{{11}{13}{}{section.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces \textbf  {Baseline (red) versus mitigated (green) accuracy on all $10{,}000$ test images;} the shaded region is the recovered accuracy and the bars are Wilson $95\%$ intervals or SD over chips. (a)~IR-drop versus line resistance. (b)~Uniform D2D variation with $R=3$. (c)~Spatially random variation. (d)~Retention at $85\,^{\circ }$C with time-aware scaling. (e)~Stuck-at faults, SA0 and SA1. (f)~On/off ratio under IR-drop at $R_{\mathrm  {line}}=3\,\Omega $.}}{14}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:mit}{{9}{14}{\textbf {Baseline (red) versus mitigated (green) accuracy on all $10{,}000$ test images;} the shaded region is the recovered accuracy and the bars are Wilson $95\%$ intervals or SD over chips. (a)~IR-drop versus line resistance. (b)~Uniform D2D variation with $R=3$. (c)~Spatially random variation. (d)~Retention at $85\,^{\circ }$C with time-aware scaling. (e)~Stuck-at faults, SA0 and SA1. (f)~On/off ratio under IR-drop at $R_{\mathrm {line}}=3\,\Omega $}{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces \textbf  {Factorial interaction study ($2^5$ design, $2{,}000$ test images per run).} (a)~Main effects, baseline and mitigated. (b)~Two-factor interactions, baseline (upper triangle) and mitigated (lower triangle). (c)~Leave-one-out accuracy at the stress corner ($R_{\mathrm  {line}}=5\,\Omega $, $\gamma =0.1$, $10^5$~s at $85\,^{\circ }$C, SA1 $0.2\%$) with every countermeasure on and with one removed, mean $\pm $ SD over three chips; dashed line, baseline.}}{14}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:fact}{{10}{14}{\textbf {Factorial interaction study ($2^5$ design, $2{,}000$ test images per run).} (a)~Main effects, baseline and mitigated. (b)~Two-factor interactions, baseline (upper triangle) and mitigated (lower triangle). (c)~Leave-one-out accuracy at the stress corner ($R_{\mathrm {line}}=5\,\Omega $, $\gamma =0.1$, $10^5$~s at $85\,^{\circ }$C, SA1 $0.2\%$) with every countermeasure on and with one removed, mean $\pm $ SD over three chips; dashed line, baseline}{figure.caption.19}{}}
+\BKM@entry{id=34,open,dest={73656374696F6E2E3132},srcline={127}}{5C3337365C3337375C303030435C3030306F5C3030306E5C303030635C3030306C5C303030755C303030735C303030695C3030306F5C3030306E}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Baseline versus mitigated accuracy (\%) on all $10{,}000$ test images. Stochastic points give the mean $\pm $ SD over five chip instances; the Wilson $95\%$ interval of a single point is about $\pm 0.8$ points. Mitigated: $R=3$, all countermeasures on. Ideal arrays with 8-bit AD/DA: 83.2\%.}}{15}{table.caption.16}\protected@file@percent }
+\newlabel{tab:mit}{{8}{15}{Baseline versus mitigated accuracy (\%) on all $10{,}000$ test images. Stochastic points give the mean $\pm $ SD over five chip instances; the Wilson $95\%$ interval of a single point is about $\pm 0.8$ points. Mitigated: $R=3$, all countermeasures on. Ideal arrays with 8-bit AD/DA: 83.2\%}{table.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Effects of the five non-idealities in the $2^5$ factorial experiment (accuracy points). A main effect is the mean accuracy at the high level minus that at the low level, averaged over the other factors; a two-factor interaction is half the difference between the effect of one factor at the high and low levels of the other. $2{,}000$ test images per run, three chip seeds for stochastic runs.}}{15}{table.caption.18}\protected@file@percent }
+\newlabel{tab:fact}{{9}{15}{Effects of the five non-idealities in the $2^5$ factorial experiment (accuracy points). A main effect is the mean accuracy at the high level minus that at the low level, averaged over the other factors; a two-factor interaction is half the difference between the effect of one factor at the high and low levels of the other. $2{,}000$ test images per run, three chip seeds for stochastic runs}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Conclusion}{15}{section.12}\protected@file@percent }
+\newlabel{sec:conclusion}{{12}{15}{}{section.12}{}}
+\bibdata{refs_revised}
+\bibcite{vaswani2017}{{1}{Vaswani et~al.}{{Vaswani, Shazeer, Parmar, et~al.}}{{}}}
+\bibcite{bettayeb2024}{{2}{Bettayeb et~al.}{{Bettayeb, Halawani, Khan, Saleh, and Mohammad}}{{}}}
+\bibcite{xu2024recat}{{3}{Xu et~al.}{{Xu, Liu, Peng, Duan, Liao, and Jin}}{{}}}
+\bibcite{huang2024memristor}{{4}{Huang et~al.}{{Huang, Ando, Sebastian, Chang, Yang, and Xia}}{{}}}
+\bibcite{sun2026datainsitu}{{5}{Sun et~al.}{{Sun, Tong, Shen, et~al.}}{{}}}
+\bibcite{du2025mixedmode}{{6}{Du et~al.}{{Du, Polian, Bengel, et~al.}}{{}}}
+\bibcite{chiappalone2026twins}{{7}{Chiappalone and Levi}{{Chiappalone and Levi}}{{}}}
+\bibcite{wang2021retransformer}{{8}{Yang et~al.}{{Yang, Yan, Li, and Chen}}{{}}}
+\bibcite{zhou2022rebert}{{9}{Kang et~al.}{{Kang, Shin, and Kim}}{{}}}
+\bibcite{sridharan2023xformer}{{10}{Sridharan et~al.}{{Sridharan, Stevens, Roy, and Raghunathan}}{{}}}
+\bibcite{tu2023trancim}{{11}{Tu et~al.}{{Tu, Wu, Wang, et~al.}}{{}}}
+\bibcite{leroux2025gaincell}{{12}{Leroux et~al.}{{Leroux, Manea, Sudarshan, et~al.}}{{}}}
+\bibcite{spoon2021transformer}{{13}{Spoon et~al.}{{Spoon, Tsai, Chen, et~al.}}{{}}}
+\bibcite{li2024efficient}{{14}{Li et~al.}{{Li, Lammie, Le~Gallo, and Rajendran}}{{}}}
+\bibcite{shafiee2016isaac}{{15}{Shafiee et~al.}{{Shafiee, Nag, Muralimanohar, et~al.}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Transformer-specific in-memory computing work, grouped by the evidence behind the reported numbers. Fab., fabricated hardware; Circ., circuit-level simulation; Arch., architecture-level simulation; SW, software-only analysis. Figures are quoted as reported by each work and are not normalized to a common technology node or workload; n.r., not reported.}}{16}{table.caption.20}\protected@file@percent }
+\newlabel{tab:compare}{{10}{16}{Transformer-specific in-memory computing work, grouped by the evidence behind the reported numbers. Fab., fabricated hardware; Circ., circuit-level simulation; Arch., architecture-level simulation; SW, software-only analysis. Figures are quoted as reported by each work and are not normalized to a common technology node or workload; n.r., not reported}{table.caption.20}{}}
+\bibcite{chi2016prime}{{16}{Chi et~al.}{{Chi, Li, Xu, et~al.}}{{}}}
+\bibcite{yao2020mcnn}{{17}{Yao et~al.}{{Yao, Wu, Gao, et~al.}}{{}}}
+\bibcite{zhao2024lightcim}{{18}{Zhao et~al.}{{Zhao et~al.}}{{}}}
+\bibcite{xu2026perturbation}{{19}{Xu et~al.}{{Xu, Lu, Wu, et~al.}}{{}}}
+\bibcite{chen2018neurosim}{{20}{Chen et~al.}{{Chen, Peng, and Yu}}{{}}}
+\bibcite{peng2019dnnneurosim}{{21}{Peng et~al.}{{Peng, Huang, Luo, Sun, and Yu}}{{}}}
+\bibcite{zhan2025perovskite}{{22}{Zhan et~al.}{{Zhan, Gao, Liao, Xie, Liu, and Wang}}{{}}}
+\bibcite{kim2023ionmigration}{{23}{Kim et~al.}{{Kim, Park, Iyer, et~al.}}{{}}}
+\bibcite{hua2026pdneuram}{{24}{Hua et~al.}{{Hua, Spyrou, Ahmadi, et~al.}}{{}}}
+\bibcite{li2026oxygenreservoir}{{25}{Li et~al.}{{Li, Niu, Wan, et~al.}}{{}}}
+\bibcite{jiang2025fast}{{26}{Jiang et~al.}{{Jiang, Song, Huang, et~al.}}{{}}}
+\bibcite{ye2023afm}{{27}{Song et~al.}{{Song, Yang, Wang, Jiang, Miao, and Wang}}{{}}}
+\bibcite{ham2019compensating}{{28}{Ham et~al.}{{Ham, Mo, and Min}}{{}}}
+\bibcite{truong2021hybridneuron}{{29}{Truong}{{Truong}}{{}}}
+\bibcite{chaudhuri2019xchangr}{{30}{Agrawal et~al.}{{Agrawal, Lee, and Roy}}{{}}}
+\bibcite{liu2020faulttolerance}{{31}{Liu et~al.}{{Liu, Hu, Strachan, and Li}}{{}}}
+\bibcite{xia2019saf}{{32}{Xia et~al.}{{Xia, Liu, Ning, Chakrabarty, and Wang}}{{}}}
+\bibcite{chen2020sparsify}{{33}{Chen and Chakrabarty}{{Chen and Chakrabarty}}{{}}}
+\bibcite{lin2022drift}{{34}{Lin et~al.}{{Lin, Wu, Gao, et~al.}}{{}}}
+\bibcite{esmanhotto2022multilevel}{{35}{Esmanhotto et~al.}{{Esmanhotto, Hraziia, Bricalli, et~al.}}{{}}}
+\bibcite{kim2022extreme}{{36}{Kim et~al.}{{Kim, Kim, Hong, and Kim}}{{}}}
+\bibcite{vo2026meliso}{{37}{Vo et~al.}{{Vo, Chowdhury, Ramanan, Yildirim, and Tutuncuoglu}}{{}}}
+\bibcite{joksas2022nonideality}{{38}{Joksas et~al.}{{Joksas, Wang, Barmpatsalos, et~al.}}{{}}}
+\bibcite{joksas2025nonideality}{{39}{Joksas et~al.}{{Joksas, Mu{\~n}oz-Gonz{\'a}lez, Lupu, and Mehonic}}{{}}}
+\bibcite{zhou2020noisymachines}{{40}{Zhou et~al.}{{Zhou, Kadambi, Mattina, and Whatmough}}{{}}}
+\bibcite{rasch2023aihwkit}{{41}{Rasch et~al.}{{Rasch, Mackin, Le~Gallo, et~al.}}{{}}}
+\bibcite{chou2019cascade}{{42}{Chou et~al.}{{Chou, Tang, Botimer, and Zhang}}{{}}}
+\bibcite{chen2012hfoendurance}{{43}{Chen et~al.}{{Chen, Govoreanu, Goux, et~al.}}{{}}}
+\bibcite{lee2011taox}{{44}{Lee et~al.}{{Lee, Lee, Lee, et~al.}}{{}}}
+\bibcite{mercedgrafals2016}{{45}{Merced-Grafals et~al.}{{Merced-Grafals, D{\'a}vila, Ge, et~al.}}{{}}}
+\bibcite{perez2019retention}{{46}{Perez et~al.}{{Perez, Mahadevaiah, Zambelli, et~al.}}{{}}}
+\bibcite{jiang2016tachannel}{{47}{Jiang et~al.}{{Jiang, Han, Lin, et~al.}}{{}}}
+\bibcite{maldonado2025drift}{{48}{Maldonado et~al.}{{Maldonado, Acal, Ortiz, et~al.}}{{}}}
+\bibcite{milo2021programverify}{{49}{Milo et~al.}{{Milo, Glukhov, P{\'e}rez, et~al.}}{{}}}
+\bibcite{chen2015rramdefect}{{50}{Chen et~al.}{{Chen, Shih, Wu, et~al.}}{{}}}
+\bibcite{horowitz2014energy}{{51}{Horowitz}{{Horowitz}}{{}}}
+\bibcite{milano2025ou}{{52}{Milano et~al.}{{Milano et~al.}}{{}}}
+\bibcite{bhattacharjee2024clipformer}{{53}{Bhattacharjee et~al.}{{Bhattacharjee, Moitra, and Panda}}{{}}}
+\bibcite{hizzani2026precision}{{54}{Hizzani et~al.}{{Hizzani, Yang, Heittmann, Hutchinson, Strukov, and Strachan}}{{}}}
+\bibcite{wolters2024memory}{{55}{Wolters et~al.}{{Wolters, Yang, Schlichtmann, and Suzumura}}{{}}}
+\FirstPg{1}\LastPg{18}
+\gdef \@abspage@last{18}

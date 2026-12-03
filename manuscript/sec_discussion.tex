@@ -1,0 +1,144 @@
+%============================ 9. COMPARISON ============================
+\section{Contextual Comparison with Published Transformer Hardware}
+\label{sec:compare}
+Table~\ref{tab:compare} places this work among transformer-specific in-memory
+computing studies and separates them by the evidence behind their numbers. Only
+TranCIM~\cite{tu2023trancim} reports a fabricated chip running a full transformer, and
+it is digital. The perovskite engine of Zhan et al.~\cite{zhan2025perovskite} combines
+fabricated device arrays with a hardware-calibrated emulation of the network. The
+ReRAM transformer accelerators~\cite{wang2021retransformer,zhou2022rebert,sridharan2023xformer,xu2024recat}
+are evaluated at the architecture level and report no reliability study, and the
+analog studies of Spoon et al.~\cite{spoon2021transformer} and Li et
+al.~\cite{li2024efficient} analyze accuracy in software. Our results are circuit-level
+macro-model and array-physics simulations; no hardware is fabricated, and the
+comparison below is contextual rather than an experimental validation of the proposed
+TaOx/HfOx accelerator.
+
+Within that limit, three observations are consistent with the published hardware.
+First, the converter is the cost center in every ADC-based design, and the largest
+efficiency claims come from designs that remove it, the perovskite engine at $1.7\%$
+of the energy of a graphics processing unit (GPU) per transformer
+block~\cite{zhan2025perovskite} and the gain-cell attention
+engine~\cite{leroux2025gaincell}; our datapath keeps an ADC boundary and a digital
+softmax and cannot claim that efficiency class. Second, analog transformer accuracy is
+recovered in hardware by fine-tuning or noise-aware
+training~\cite{zhan2025perovskite,spoon2021transformer}, which is the trained
+counterpart of the post-hoc countermeasures evaluated here. Third, the dynamic
+attention operands are the part that maps worst onto non-volatile memory: TranCIM
+keeps them in SRAM~\cite{tu2023trancim} and the gain-cell engine in capacitive
+cells~\cite{leroux2025gaincell}, in line with the endurance limit of
+Section~\ref{sec:dynamic}. Our energy figures are macro-model estimates, our task is
+smaller than the workloads of these engines~\cite{wolters2024memory}, and the
+technology nodes differ, so the numbers in Table~\ref{tab:compare} are not normalized
+and should not be read as a ranking.
+
+\input{tab_compare}
+
+%============================ 10. PRINCIPLES ============================
+\section{Hardware Design Principles}
+\label{sec:principles}
+\noindent\textbf{P1: Budget the ADC first.} The ADC is the dominant accuracy lever and
+the largest share of area (\res{ns.adcApct}\%) and read energy (\res{ns.adcEpct}\%) at
+$5$ bits. Operate at the accuracy knee and reclaim cost through ADC sharing,
+partial-sum quantization, or ADC-free
+datapaths~\cite{xu2024recat,kim2022extreme,zhan2025perovskite,zhao2024lightcim}.
+
+\noindent\textbf{P2: Treat programming variation as the sharpest device risk.}
+Variation collapses accuracy at no hardware cost, per-cell heterogeneity is worse than
+a uniform spread, and it interacts with the other effects. Provision redundancy,
+write-verify~\cite{milo2021programverify}, or nonideality-aware
+training~\cite{liu2020faulttolerance,joksas2025nonideality}, with a specific defense
+for the $K^{\mathsf T}/V$ buffers~\cite{bhattacharjee2024clipformer}.
+
+\noindent\textbf{P3: Compensate IR-drop, do not merely tolerate it.} Its mean
+attenuation is deterministic, so a per-tile gain with norm-ordered rows recovers it
+almost completely at negligible
+cost~\cite{ham2019compensating,chaudhuri2019xchangr}; prefer high-resistance cells and
+small tiles where $R_{\mathrm{line}}/R_{\mathrm{on}}$ is large.
+
+\noindent\textbf{P4: Correct the mean drift and budget for its spread.} Time-aware
+scaling removes the predictable mean retention
+loss~\cite{lin2022drift,esmanhotto2022multilevel}, but the cell-to-cell dispersion
+remains and sets the refresh interval, and the scaling amplifies the error of stuck cells,
+so it must be paired with fault screening; stacks with $E_a\gtrsim1.4$~eV are needed for
+long unrefreshed operation at $85\,^{\circ}$C.
+
+\noindent\textbf{P5: Screen stuck-at faults rather than absorbing them.} SA1 cells are
+far more harmful than SA0 cells; zero-weight mapping with redundancy helps at
+percent-level densities~\cite{chen2020sparsify,xia2019saf}, but at measured defect
+rates~\cite{chen2015rramdefect} accuracy is not recovered without screening or
+retraining.
+
+\noindent\textbf{P6: Co-optimize the conductance window with the array size.} A higher
+on/off ratio and a lower absolute conductance reduce IR-drop; choose them jointly with
+tile size, line resistance, and the variation budget.
+
+\noindent\textbf{P7: Budget write energy and endurance for dynamic attention arrays.}
+Buffers that are rewritten for every input add up to \res{wr.Epct}\% to the read energy
+in the macro-model and need $10^{10}$--$10^{12}$-cycle endurance, wear leveling, or a
+volatile technology~\cite{lee2011taox,leroux2025gaincell,tu2023trancim}.
+
+\noindent\textbf{P8: Keep the analysis and mitigation paths separate.} An unmodified
+analysis engine and a separate mitigated pipeline make every recovered point
+attributable and auditable~\cite{jiang2025fast}.
+
+%============================ 11. LIMITATIONS ============================
+\section{Limitations}
+\label{sec:future}
+The study is simulation-based, and its limits follow from that.
+\emph{No experimental array.} No TaOx/HfOx array was fabricated or measured in this
+work. Device parameters come from the cited measurements where available and are
+otherwise assumed and swept (Table~\ref{tab:params}), so the absolute accuracy at a
+given operating point is a model prediction, and the sensitivity analysis of
+Section~\ref{sec:sens} shows how strongly it depends on, for example, the retention
+activation energy. \emph{No hardware-in-the-loop validation.} The countermeasures have
+not been verified on silicon; the SA1 mapping assumes a known fault map and free
+relocation, and the retention scaling assumes known time and temperature, so the
+mitigated accuracies are upper bounds. \emph{Peripheral-circuit uncertainty.} Area,
+latency, and energy are DNN$+$NeuroSim macro-model estimates at 32~nm with
+current-mode sense amplifiers; control logic is not modeled; the digital non-linear
+units are estimated from published operation energies; the array-physics engine is a
+DC resistive network without capacitance, transients, or non-linear $I$--$V$; and the
+redundancy summation is assumed ideal. Different converter or interconnect models can
+shift the absolute numbers by tens of percent, although the dominance of the converter
+is consistent with the published designs. \emph{Dynamic crossbar writing.} The buffer
+writes follow the NeuroSim weight-update model and the row-write timing of
+ReCAT~\cite{xu2024recat}; programming non-linearity, write-verify loops, and the write
+disturb of neighboring cells are not modeled, and the per-write noise is assumed to
+equal the static variation level. \emph{Thermal behavior.} Temperature enters only
+through the retention time constant; self-heating, temperature dependence of the
+conductances and the periphery, and thermal gradients across the chip are not modeled.
+\emph{Endurance.} Wear-out under repeated attention updates is treated as a lifetime
+bound (Section~\ref{sec:dynamic}); conductance degradation before failure and its
+effect on accuracy are not modeled. \emph{Model and task scale.} The network is a
+$1.8$\,M-weight ViT on CIFAR-10. Larger models have deeper stacks, wider matrices, and
+longer sequences, which increase the number of converter reads, IR-drop over larger
+arrays, and buffer writes per input, so the accuracy and lifetime margins found here
+are not expected to transfer to ImageNet-scale ViTs, language models, or large
+language models without re-evaluation~\cite{wolters2024memory}; our contribution is
+the methodology and the design principles rather than an accuracy claim at scale.
+\emph{Training.} The reference checkpoint was selected on the test set
+(Section~\ref{sec:quant}), and the non-idealities are not trained in; stacking
+nonideality-aware training~\cite{joksas2025nonideality} on the post-hoc pipeline is
+the natural next step, together with a per-layer analysis that keeps the most
+sensitive layers digital.
+
+%============================ 12. CONCLUSION ============================
+\section{Conclusion}
+\label{sec:conclusion}
+We presented \textbf{Reliableformer}, a device-to-system simulation framework for
+memristor-crossbar transformer accelerators. A six-block, multi-head ViT trained with an
+8-bit datapath is mapped token by token onto the cascaded crossbar attention datapath
+in DNN$+$NeuroSim V2.1, which gives \res{ns.E}~$\mu$J and \res{ns.L}~ms per image at the
+$5$-bit converter knee, dominated by the converters and the interconnect, plus up to
+\res{wr.EuJ}~$\mu$J for rewriting the attention buffers, whose endurance bounds the
+lifetime. An array-physics engine with
+exact IR-drop evaluates the trained network on the full test set over independent chip
+instances and separates static variation from stochastic retention. IR-drop and the
+mean retention loss are recovered almost completely by nearly free countermeasures,
+variation only partly and at a first-order area cost, and stuck-at faults at measured
+densities not at all. The non-idealities interact rather than add, most strongly
+retention and faults, because drift compensation amplifies stuck cells. The eight
+resulting design principles, the parameter tables, and the released code are intended
+to let others repeat and extend the analysis for other devices and transformer
+models.

@@ -1,0 +1,14 @@
+TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes Tu
+Analog in-memory computing attention mechanism for fast and energy-efficient large language models Leroux
+Data retention investigation in Al:HfO2-based resistive random access memory arrays by using high-temperature accelerated tests
+Sub-10 nm Ta Channel Responsible for Superior Performance of a HfO2 Memristor Jiang
+RRAM Defect Modeling and Failure Analysis Based on March Test and a Novel Squeeze-Search Scheme Chen
+Repeatable, accurate, and high speed multi-level programming of memristor 1T1R arrays for power efficient analog computing applications Merced-Grafals
+A fast, high-endurance and scalable non-volatile memory device made from asymmetric Ta2O5-x/TaO2-x bilayer structures Lee
+Balancing SET/RESET Pulse for >10^10 Endurance in HfO2/Hf 1T1R Bipolar RRAM Chen
+Computing's energy problem (and what we can do about it) Horowitz
+CASCADE: Connecting RRAMs to Extend Analog Dataflow In An End-To-End In-Memory Processing Paradigm Chou
+Accurate Program/Verify Schemes of Resistive Switching Memory (RRAM) for In-Memory Neural Network Circuits Milo
+Toward Software-Equivalent Accuracy on Transformer-Based Deep Neural Networks With Analog Memory Devices Spoon
+X-Former: In-Memory Acceleration of Transformers Sridharan
+Fully hardware-implemented memristor convolutional neural network Yao

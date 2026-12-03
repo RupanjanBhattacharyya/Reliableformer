@@ -1,0 +1,239 @@
+%============================ 3. METHODOLOGY ============================
+\section{Simulation Methodology and Reproducibility}
+\label{sec:method}
+
+\subsection{Toolchain, simulator version, and modifications}
+\label{sec:toolchain}
+The circuit estimates use DNN$+$NeuroSim V2.1~\cite{peng2019dnnneurosim} from the public
+repository \url{https://github.com/neurosim/DNN_NeuroSim_V2.1}, \texttt{master} branch,
+commit \texttt{18289cb} (20 February 2024), in its \texttt{Training\_pytorch} variant. The C++ core is
+compiled with g++ 13.3 (\texttt{-O3 -fopenmp}). All hardware numbers in this article
+are obtained in inference mode (\texttt{trainingEstimation = false}), so latency and
+energy refer to one image. The operating mode is conventional parallel read
+(\texttt{operationmode = 2}) of an RRAM 1T1R array (\texttt{memcelltype = 2},
+\texttt{accesstype = 1}) with conventional weight mapping (\texttt{novelMapping =
+false}), current-mode multi-level sense amplifiers as ADCs (\texttt{SARADC = false}),
+layer-by-layer execution (\texttt{pipeline = false}), and the 32~nm low-standby-power
+technology node. The settings that differ from the repository defaults are listed in
+Table~S1 (Supporting Information) together with every value we did not change.
+
+We separate what NeuroSim provides from what we added. NeuroSim supplies the circuit
+macro-models of the arrays, ADCs, accumulation, buffers, interconnect, and the
+chip floorplan for a list of convolutional or fully connected layers, and it estimates
+area, latency, and dynamic and leakage energy from the weight values and the bit-level
+activity of real input traces. It has no notion of tokens, attention heads, or arrays
+that are rewritten during inference. Our modifications are confined to the input
+description and to one guard in the C++ core. On the C++ side,
+\texttt{WeightGradientUnit.cpp} receives a guard against a zero sub-array count
+(active only in training mode), and \texttt{Chip.cpp} and \texttt{Tile.cpp} differ
+from the repository only in whitespace. On the Python side we replaced the network
+models by the ViT (\texttt{models/ViT\_CIFAR.py},
+\texttt{models/quantized\_attention.py}), added the attention hooks
+(\texttt{utee/hook\_transformer.py}) and the token-aware layer writer
+(\texttt{neurosim\_token\_aware.py}), and changed the quantizers
+(\texttt{utee/wage\_quantizer.py}, \texttt{utee/wage\_initializer.py},
+Section~\ref{sec:quant}) and the data loader (\texttt{cifar/dataset.py}). The
+complete diff against commit \texttt{18289cb} is part of the code release.
+
+\subsection{Mapping the transformer onto the macro-model}
+\label{sec:mapping}
+The network is a ViT for $32\times32\times3$ CIFAR-10 images. Non-overlapping
+$4\times4$ patches give $n=64$ tokens, embedded to $d_{\mathrm{model}}=192$; the
+encoder stacks $L=6$ pre-normalization blocks with $h=6$ heads ($d_k=32$) and a
+Gaussian error linear unit (GELU) FFN of width $d_{\mathrm{ff}}=384$, followed by mean
+pooling and a linear head. Figure~\ref{fig:mapping} shows how every operation of a block
+is assigned to hardware, and Table~\ref{tab:ops} states for each operation whether it
+is computed in an analog crossbar, at a mixed-signal interface, or in digital logic,
+and whether its cost and its non-idealities are modeled.
+
+NeuroSim computes the number of input vectors of a layer as
+$(H_{\mathrm{in}}-K+1)(W_{\mathrm{in}}-K+1)/s^{2}$ for an input map
+$H_{\mathrm{in}}\times W_{\mathrm{in}}$, kernel $K$, and stride $s$. A transformer
+linear layer acts on all $n=64$ tokens of an image, so we describe it as a
+$1\times1$ convolution over an $8\times8$ token grid, which gives $64$ input vectors and
+counts $2\times64\,d_{\mathrm{in}}d_{\mathrm{out}}$ operations. The two attention
+MatMuls of a block are described as one layer each on the head-0 buffer array with
+$6\times64=384$ input vectors, one per query (or attention row) and head, and the
+classifier receives the single pooled vector. The input traces are the 8-bit bit planes
+of the actual activations of a test image, and the weights are the deployed 8-bit
+codes. Table~\ref{tab:layers} lists the resulting $50$ layers. Every operand is a dense
+matrix, so the convolution-oriented \emph{novel} mapping of NeuroSim, which fails when
+the input width is not a multiple of its tile size (the $384\rightarrow192$ FFN layer),
+is disabled. Of the $1.233\times10^{8}$ multiply--accumulate operations of a forward
+pass, $98.7\%$ execute in the crossbars; the residue is element-wise (normalization,
+GELU, softmax, residual additions) and is estimated separately
+(Section~\ref{sec:sweep}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_mapping.pdf}
+\caption{\textbf{Operation-level mapping of the ViT onto the cascaded crossbar
+datapath.} Each block shows the operation, the array that executes it, the matrix
+size, and the number of $64\times64$ tiles. Colors give the implementation class of
+Table~\ref{tab:ops}. Residual skip paths are digital and are not drawn. XB-A,
+read-through arrays; XB-T, transform arrays; XB-B, buffer arrays rewritten for every
+input; TIA, transimpedance amplifier; APU, attention-processing unit; LUT, look-up
+table.}
+\label{fig:mapping}
+\end{figure*}
+
+\input{tab_ops}
+\input{tab_layers}
+
+\subsection{Dynamic attention arrays}
+\label{sec:dynamic}
+For every input, the transform arrays produce $K=XW_k$ and $V=XW_v$ as column currents,
+and the TIAs convert them into write voltages that program the buffer arrays (XB-B)
+without an ADC step~\cite{xu2024recat}. Each head stores $K^{\mathsf T}$ in a
+$d_k\times n=32\times64$ array and $V$ in a $64\times32$ array, each 8-bit value
+occupying four 2-bit cells. The stored matrices are then read by the $64$ query
+vectors (for $Q\!\cdot\!K^{\mathsf T}$) and by the $64$ attention rows (for
+$A\!\cdot\!V$) through the shared ADCs, and are overwritten by the next input. They are
+never refreshed, because they live for one inference only. Per image, the six blocks
+therefore rewrite \res{wr.cellsM}~million 2-bit cells
+($6\times6\times2\times2048$ weights), a number independent of the device technology.
+
+We obtain the write cost from the NeuroSim weight-update model rather than from an
+assumed per-cell energy. A separate NeuroSim run in training-estimation mode programs
+the buffer arrays from the contents produced by one test image to those produced by
+the next, which counts the write pulses of every cell from its old and new levels and
+charges the row-by-row write periphery. This gives \res{wr.EuJ}~$\mu$J and
+\res{wr.Lus}~$\mu$s per image for the six heads of all blocks, equal to
+\res{wr.Epct}\% of the inference read energy and \res{wr.Lpct}\% of the inference
+latency of Section~\ref{sec:sweep} (Table~\ref{tab:energy}, Table~S3). The energy is
+dominated by the write periphery; the cell pulses themselves, $V_w^2Gt_w$ summed over
+the rewritten cells, account for only about \res{wr.EanalyticnJ}~nJ, and with the
+$25$~ns row writes assumed by ReCAT~\cite{xu2024recat,chou2019cascade} the write time
+would be \res{wr.Lrecat}~$\mu$s and largely hidden behind the ADC conversions of $Q$.
+The macro-model figure is therefore an upper estimate, but it shows that rewriting the
+buffers is a first-order cost of the cascaded datapath. Endurance is the second
+constraint. A cell that is rewritten once per inference reaches $10^{10}$ cycles, the
+endurance reported for HfO$_2$ 1T1R cells~\cite{chen2012hfoendurance}, after
+\res{wr.life1e10}~days at $1000$ inferences per second, and $10^{12}$ cycles, reported
+for TaOx bilayers~\cite{lee2011taox}, after \res{wr.life1e12}~years
+(Table~S4). Dynamic ReRAM buffers are thus viable only with high-endurance stacks, low
+inference rates, or wear leveling across spare arrays, which is why gain-cell or SRAM
+buffers are attractive for this role~\cite{leroux2025gaincell,tu2023trancim}.
+
+\subsection{Device and circuit parameters}
+\label{sec:params}
+Table~\ref{tab:params} lists every device, circuit, and simulation parameter, its value
+or swept range, and whether it is taken from measurements, taken from a simulator or
+architecture reference, or assumed. Two parameter sets coexist by design. The circuit
+macro-model uses the NeuroSim RRAM cell ($R_{\mathrm{on}}=100\,\mathrm{k}\Omega$, on/off
+$10$), and the array-physics engine uses the conductance window of the simulator it
+reproduces ($20$--$100\,\mu$S)~\cite{jiang2025fast}; Section~\ref{sec:sens} shows how
+the conclusions change across $1$--$10$, $2$--$20$ (measured TaOx/HfOx
+arrays~\cite{yao2020mcnn}), and $20$--$100\,\mu$S. Assumed parameters are swept over
+the ranges reported in the literature cited in Table~\ref{tab:params}.
+
+\input{tab_params}
+
+\subsection{Array-physics engine}
+\label{sec:engine}
+Every crossbar VMM of the trained network is evaluated by an engine that reproduces the
+arithmetic of the array-physics simulator~\cite{jiang2025fast} for each tile. The input
+is scaled by its maximum, quantized by the DAC, and applied as voltages
+($V_{\mathrm{ref}}=0.3$~V); weights map to a differential pair $G^{+}/G^{-}$ with
+$2^{8}$ zero-aligned levels; the column currents pass a range-adaptive ADC; and the
+partial sums of the tiles are added digitally. LayerNorm, softmax, GELU, and the
+residual additions are computed in floating point.
+
+\emph{Exact IR-drop.} The crossbar is a linear resistive network of cell conductances
+and line segments $R_{\mathrm{line}}$, driven at the row ends and grounded at the
+column ends, so its MNA solution is linear in the input voltages, $I=T(G)^{\mathsf
+T}V$. We obtain the transfer matrix $T$ of each $64\times64$ array by one sparse
+LU factorization with $64$ unit right-hand sides and then evaluate every token by a
+single matrix product. The result equals the per-token MNA solve to a relative error
+of $10^{-15}$ for both the baseline and the mitigated arrays (Supporting Information,
+Section~S3), so IR-drop is evaluated on all $10{,}000$ test images.
+
+\emph{Chip instances and dynamic arrays.} D2D variation
+($G\leftarrow G+\mathcal N(0,(\gamma\Gmin)^2)$), the per-cell variation severity, and
+the SAF map of the static arrays are drawn once per chip seed and kept fixed for all
+test images. The buffer arrays receive fresh programming noise at every write, while
+their SAF map and per-cell severity are properties of the physical array and stay
+fixed. Retention drift is applied only to the static arrays, because the buffers are
+rewritten for every input. When variation and retention act together, the programming
+deviation is drawn at write time and then relaxes with the cell; the reference
+simulator adds it after the drift instead, which would let the drift compensation of
+Section~\ref{sec:mitig} amplify it.
+
+\emph{Retention as a stochastic channel.} The conductance of a static cell relaxes
+toward $\Gmin$ by a thermally activated stretched exponential,
+\begin{equation}
+G(t)=\Gmin+(G_0-\Gmin)\,e^{-(t/\tau)^{\beta}},
+\quad \tau=\tau_0\,e^{E_a/\kB T},
+\label{eq:ret}
+\end{equation}
+with $E_a=1.2$~eV, $\tau_0=10^{-12}$~s, and $\beta=0.5$. In the deterministic form all
+cells share $E_a$, which describes the ensemble mean. In the stochastic form each cell
+draws its own activation energy $E_{a,ij}\sim\mathcal N(E_a,\sigma_{E_a}^2)$, fixed
+per chip, so cells of equal programmed state drift at different rates and the spread
+grows with time~\cite{maldonado2025drift,milano2025ou}. This dispersion is a separate
+physical channel from static D2D variation, because it is zero at programming time and
+depends on time and temperature, whereas D2D variation is present from the first
+read. We therefore no longer use D2D sweeps as a proxy for retention dispersion.
+
+\subsection{Training, inference, and statistics}
+\label{sec:quant}
+The network is trained from scratch in PyTorch with quantization-aware training at
+8 bits for weights, activations, gradients, and errors (Table~\ref{tab:train}). The
+fixed-grid weight quantizer of the WAGE (weight, activation, gradient, and error)
+formulation resolves correctly initialized weights to only about five effective bits,
+so we quantize onto a grid matched to the tensor,
+\begin{equation}
+\Delta=\frac{\max_{ij}|W_{ij}|}{2^{\,b-1}-1},\quad
+\widehat W=\Delta\,\mathrm{clip}\!\left(\Big\lfloor \frac{W}{\Delta}\Big\rceil,
+-2^{\,b-1},2^{\,b-1}-1\right),
+\label{eq:scaleaware}
+\end{equation}
+where $\Delta$ is a digital constant folded into the output rescaling. The WAGE error
+quantizer divides each error tensor by a power of two of its magnitude and never
+restores it; over the $38$ error tensors of the network this compounds to a scale error
+of ${\sim}10^{24}$, although the error direction is preserved (cosine similarity
+$0.9995$). We therefore model the backward read with a per-row full scale and
+stochastic rounding,
+\begin{equation}
+\Delta_e=\frac{\max_j |e_{ij}|}{2^{\,b-1}-1},\quad
+\widehat e_{ij}=\Delta_e\,\mathrm{clip}\!\left(
+\Big\lfloor \frac{e_{ij}}{\Delta_e}+u_{ij}\Big\rfloor,
+-2^{\,b-1},2^{\,b-1}-1\right),
+\label{eq:errquant}
+\end{equation}
+with $u_{ij}\sim\mathcal U[0,1)$, so that $\mathbb{E}[\widehat e]=e$ and the datapath
+stays at $8$ bits in both directions. IR-drop, variation, retention, and SAF are not
+trained in but handled by the post-hoc pipeline of Section~\ref{sec:mitig}, which keeps
+every recovered point attributable to one countermeasure; nonideality-aware
+training~\cite{joksas2022nonideality,joksas2025nonideality} is complementary.
+
+The reference checkpoint (seed $117$) reaches $85.39\%$ at epoch $190$ and $85.20\%$
+at the final epoch $200$. Because CIFAR-10 has no separate validation split in our
+protocol, the epoch-$190$ checkpoint was selected on the test set; the difference to
+the final epoch is within the $95\%$ confidence interval of
+$\pm0.7$~points. Two further seeds were trained with the identical recipe
+(\res{seeds.text}). Every accuracy in this article is measured on all $10{,}000$ test
+images. For deterministic configurations we report the Wilson $95\%$ confidence
+interval over test images; for stochastic configurations we report the mean and
+standard deviation (SD) over five independent chip instances and the
+$t$-distribution $95\%$ confidence interval of the mean. No calibration data are
+used, since the IR-drop gain is set by an electrical probe and the retention scaling by the
+known time and temperature.
+
+\input{tab_train}
+
+\subsection{Reproducibility}
+\label{sec:repro}
+All results were produced on Ubuntu 24.04 (Windows Subsystem for Linux 2) with
+Python 3.12.3, PyTorch 2.12.0 with CUDA 13.0, NumPy 2.4.6, SciPy 1.17.1, and g++ 13.3,
+on an AMD Ryzen 7 7445HS CPU (12 threads, 8~GB memory) and an NVIDIA GeForce RTX 4050
+Laptop GPU (6~GB). One training run takes about $6$~h; a NeuroSim estimate of the
+$50$-layer network takes about $4$~min and less than $100$~MB of memory; the array-physics engine
+evaluates the $10{,}000$ test images in about $1$~min per chip instance, plus about
+$20$~s to compute the transfer matrices of the $876$ weight arrays when IR-drop is
+enabled, and needs $2$~GB of GPU memory. The code, parameter files, random seeds,
+processed outputs, and the scripts that regenerate every figure and table are available
+at \res{repo.url} and as an archive in the Supporting Information. The
+\texttt{README} lists the commands that reproduce a representative baseline, a
+non-ideality sweep, a retention simulation, and a mitigation case, with expected
+outputs and run times.
