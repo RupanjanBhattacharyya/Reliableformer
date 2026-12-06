@@ -38,7 +38,7 @@ cp $REV/figures/*.tex "$R/figures/"
 # published figures that compose_fullset_figures.py and plot_fullset_remaining.py paste the
 # full-test-set panels into
 mkdir -p "$R/figures/published"
-cp $REV/manuscript_updated/images/{fast_combined_fullset_aligned,mit_combined_fullset_aligned,mit_tradeoff}.png "$R/figures/published/"
+cp $REV/manuscript_updated/images/{fast_combined_fullset_aligned,mit_combined_fullset_aligned,mit_tradeoff,sweep_combined}.png "$R/figures/published/"
 cp $REV/train_seeds/run_seeds.sh "$R/train_seeds/"
 cp $REV/results/campaign.jsonl $REV/results/fullset_36img_panels.jsonl $REV/results/fullset_remaining.jsonl $REV/results/tier1_accuracy.jsonl "$R/results/" 2>/dev/null || true
 for d in $REV/results/neurosim_token_aware/*/; do
