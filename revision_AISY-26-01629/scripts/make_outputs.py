@@ -455,7 +455,10 @@ def all_points_table():
     # reproducibility checks are already listed under their campaign labels
     FS = {k: v for k, v in load_jsonl(os.path.join(RES, "fullset_36img_panels.jsonl")).items()
           if v.get("source") == "run" and not k.startswith("check/")}
-    ALL = dict(C); ALL.update(FS)
+    # full-test-set re-runs of the remaining small-sample panels (fullset_remaining.py)
+    FR = {k: v for k, v in load_jsonl(os.path.join(RES, "fullset_remaining.jsonl")).items()
+          if v.get("source") == "run"}
+    ALL = dict(C); ALL.update(FS); ALL.update(FR)
     for lab in sorted(ALL):
         r = ALL[lab]
         ci_seed = (f"[{r['ci_seed_lo']:.2f}, {r['ci_seed_hi']:.2f}]" if "ci_seed_lo" in r else "--")
@@ -466,8 +469,9 @@ def all_points_table():
 instance; SD over chips; Wilson: $95\%$ interval over the pooled images; $t$: $95\%$
 interval of the chip mean. Labels \texttt{gain/base/R$x$/B$b$}: fixed current gain $B=b$ at
 $\Rline=x\,\Omega$; \texttt{onoff/base} and \texttt{onoff/mit/R$x$/r$r$}: on/off ratio $r$
-with $\Gmax=100\,\mu$S at $\Rline=x\,\Omega$ (replaced main-text panels 5d, 6b, 6c, 11a,
-and 11f).}\label{tab:S_all}\\
+with $\Gmax=100\,\mu$S at $\Rline=x\,\Omega$; \texttt{mitref/clean}: mitigated pipeline
+without non-idealities; \texttt{d2drand/base/fixed0.05-0.25}: random variation drawn uniformly
+in $[0.05,0.25]$.}\label{tab:S_all}\\
 \toprule
 Label & Seeds & $n$ & Mean (\%) & SD & Wilson & $t$ interval\\
 \midrule

@@ -24,9 +24,9 @@ Everything here is simulation. No hardware was fabricated.
 | `rf_engine.py` | GPU engine used for every array-physics and mitigation accuracy in the revised article: exact IR-drop by transfer matrices, chip instances, stochastic retention, mitigations |
 | `revision_campaign.py` | All array-physics experiments of the revised article (resumable) |
 | `recat_arch_model.py`, `plot_recat.py` | Architecture-level schedule of the cascaded datapath |
-| `revision_AISY-26-01629/scripts/` | Validation (`test_engine.py`), tables and figures (`make_outputs.py`, `make_figures.py`), full-test-set re-runs of the replaced 36-image panels (`afm_fullset.py`, `plot_fullset_panels.py`), NeuroSim run scripts, release builder |
-| `revision_AISY-26-01629/results/` | Processed outputs: `campaign.jsonl`, `fullset_36img_panels.jsonl` (full-test-set re-runs of the five panels of the initial submission that used 36 images), `tier1_accuracy.jsonl`, NeuroSim `result.json` and `stdout.txt` per run, ReCAT schedule |
-| `revision_AISY-26-01629/figures/` | TikZ sources of the schematic figures; `fullset_panels/` holds the full-test-set replacement panels and their values (`fullset_panel_values.csv`) |
+| `revision_AISY-26-01629/scripts/` | Validation (`test_engine.py`), tables and figures (`make_outputs.py`, `make_figures.py`), full-test-set re-runs of the replaced 36-image panels (`afm_fullset.py`, `plot_fullset_panels.py`) and of the other subset-evaluated panels (`fullset_remaining.py`, `plot_fullset_remaining.py`, `compose_fullset_figures.py`), NeuroSim run scripts, release builder |
+| `revision_AISY-26-01629/results/` | Processed outputs: `campaign.jsonl`, `fullset_36img_panels.jsonl` (full-test-set re-runs of the five panels of the initial submission that used 36 images), `fullset_remaining.jsonl` (full-test-set re-runs of the panels that used 150 to 500 images), `tier1_accuracy.jsonl`, NeuroSim `result.json` and `stdout.txt` per run, ReCAT schedule |
+| `revision_AISY-26-01629/figures/` | TikZ sources of the schematic figures; `fullset_panels/` holds the full-test-set replacement panels, one file per panel, and their values (`fullset_panel_values.csv`); `published/` holds the published multi-panel figures the panels are pasted into |
 | `log/transformer_cifar10/error_quant=hw_row/best-190.pth` | Trained checkpoint (seed 117, epoch 190, 85.39 % test accuracy) |
 | `sweep_results_CIFAR/results.csv` | Original full-test-set Tier-1 accuracies |
 
@@ -63,6 +63,7 @@ All commands run from the repository root. Times are for the machine above.
 | Tier-1 accuracy, variation seeds | `python tier1_accuracy.py` | 2 h | `tier1_accuracy.jsonl` |
 | Training (one seed) | `bash launch_stageD.sh` (seed 117); seeds 118 and 119 use the same command with `--seed`, see `revision_AISY-26-01629/train_seeds/run_seeds.sh` | 5.4 h | about 85.2-85.4 % test accuracy |
 | Replaced 36-image panels (Figures 5d, 6b, 6c, 11a, 11f) | `python revision_AISY-26-01629/scripts/afm_fullset.py`, then `python revision_AISY-26-01629/scripts/plot_fullset_panels.py` | 40 min | `fullset_36img_panels.jsonl`, e.g. `gain/base/R5.0/B1.5` 69.94 %; panels in `revision_AISY-26-01629/figures/fullset_panels/` |
+| Replaced 150- to 500-image panels (Figures 5f-i, 6a, 10, 11b-e, 12) | `python revision_AISY-26-01629/scripts/fullset_remaining.py`, then `python revision_AISY-26-01629/scripts/plot_fullset_remaining.py` and `python revision_AISY-26-01629/scripts/compose_fullset_figures.py` | 75 min (reuses the campaign points) | `fullset_remaining.jsonl`, e.g. `tradeoff/sa1_0.02/R5` 35.5 %; individual panels and the composite figures in `revision_AISY-26-01629/figures/fullset_panels/` |
 | Tables and figures | `python revision_AISY-26-01629/scripts/make_outputs.py --figs` | 1 min | `revision_AISY-26-01629/manuscript/generated/*.tex`, `revision_AISY-26-01629/manuscript/images/fig_*.pdf` |
 
 Memory: the GPU engine needs about 2 GB of GPU memory and 2 GB of RAM; a NeuroSim run needs

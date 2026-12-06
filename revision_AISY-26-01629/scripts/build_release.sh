@@ -35,8 +35,12 @@ R="$OUT/revision_AISY-26-01629"
 mkdir -p "$R/scripts" "$R/figures" "$R/results/neurosim_token_aware" "$R/train_seeds"
 cp $REV/scripts/*.py $REV/scripts/*.sh "$R/scripts/"; rm -f "$R/scripts/build_release_v2.sh"; mkdir -p "$R/figures/fullset_panels"; cp $REV/figures/fullset_panels/*.png $REV/figures/fullset_panels/*.csv "$R/figures/fullset_panels/" 2>/dev/null || true
 cp $REV/figures/*.tex "$R/figures/"
+# published figures that compose_fullset_figures.py and plot_fullset_remaining.py paste the
+# full-test-set panels into
+mkdir -p "$R/figures/published"
+cp $REV/manuscript_updated/images/{fast_combined_fullset_aligned,mit_combined_fullset_aligned,mit_tradeoff}.png "$R/figures/published/"
 cp $REV/train_seeds/run_seeds.sh "$R/train_seeds/"
-cp $REV/results/campaign.jsonl $REV/results/fullset_36img_panels.jsonl $REV/results/tier1_accuracy.jsonl "$R/results/" 2>/dev/null || true
+cp $REV/results/campaign.jsonl $REV/results/fullset_36img_panels.jsonl $REV/results/fullset_remaining.jsonl $REV/results/tier1_accuracy.jsonl "$R/results/" 2>/dev/null || true
 for d in $REV/results/neurosim_token_aware/*/; do
   n=$(basename $d); [ -f $d/result.json ] || continue
   mkdir -p "$R/results/neurosim_token_aware/$n"; cp $d/result.json $d/stdout.txt "$R/results/neurosim_token_aware/$n/"

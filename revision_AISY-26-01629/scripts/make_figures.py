@@ -201,15 +201,23 @@ def fig_fast(d, IMG, ROOT):
         eb(ax, rs, d, [f"onoff/base/R{R_}/r{r}" for r in rs], color=col, marker="o", label=f"{R_:g} $\\Omega$")
         eb(ax, rs, d, [f"onoff/mit/R{R_}/r{r}" for r in rs], color=col, marker="s", ls="--")
     ax.set_xscale("log"); ax.set_xlabel("On/off ratio ($G_{\\max}/G_{\\min}$)"); ax.set_ylabel("Accuracy (%)")
-    ax.legend(title="solid: baseline, dashed: mitigated", title_fontsize=5.5)
+    ax.set_ylim(40, 90)
+    from matplotlib.lines import Line2D
+    h, _ = ax.get_legend_handles_labels()
+    h += [Line2D([], [], color="0.3", lw=1.0), Line2D([], [], color="0.3", lw=1.0, ls="--")]
+    ax.legend(h, ["1 $\\Omega$", "3 $\\Omega$", "5 $\\Omega$", "baseline", "mitigated"],
+              loc="lower right", fontsize=5.5, handlelength=1.6, labelspacing=0.25,
+              borderaxespad=0.2)
     panel(ax, "e")
     ax = axs[1, 2]
     ts = [1e2, 1e3, 1e4, 1e5, 1e6, 1e7]
     for tag, col in (("85C", RED), ("125C", PURPLE)):
         eb(ax, ts, d, [f"ret/base/{tag}/t{t:.0e}" for t in ts], color=col, marker="o", label=f"{tag[:-1]} °C base")
         eb(ax, ts, d, [f"ret/mit/{tag}/t{t:.0e}" for t in ts], color=col, marker="s", ls="--", label=f"{tag[:-1]} °C mit.")
-    ax.set_xscale("log"); ax.set_xlabel("Retention time (s)"); ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 90)
-    ax.legend()
+    ax.set_xscale("log"); ax.set_xlabel("Retention time (s)"); ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 118)
+    ax.set_yticks([0, 20, 40, 60, 80])
+    ax.legend(loc="upper center", ncol=2, fontsize=5.5, handlelength=1.6, columnspacing=0.8,
+              labelspacing=0.25, borderaxespad=0.1)
     panel(ax, "f")
     ax = axs[2, 0]
     g = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.8]
@@ -217,7 +225,10 @@ def fig_fast(d, IMG, ROOT):
     gb = [0.1, 0.15, 0.2, 0.3]
     eb(ax, gb, d, [f"d2drand/base/g{x}" for x in gb], color=ORANGE, marker="^", label="random, mean $\\bar\\gamma$")
     eb(ax, g, d, [f"d2d/mit/g{x}" for x in g], color=GREEN, marker="s", ls="--", label="uniform, $R=3$")
-    ax.set_xlabel("Variation $\\gamma$"); ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 90); ax.legend()
+    ax.set_xlabel("Variation $\\gamma$"); ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 118)
+    ax.set_yticks([0, 20, 40, 60, 80])
+    ax.legend(loc="upper right", fontsize=5.5, handlelength=1.6, labelspacing=0.25,
+              borderaxespad=0.1)
     panel(ax, "g")
     ax = axs[2, 1]
     p = [0.005, 0.01, 0.02, 0.04, 0.09]
