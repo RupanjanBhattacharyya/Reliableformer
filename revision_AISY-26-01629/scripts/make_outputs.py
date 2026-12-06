@@ -404,7 +404,7 @@ MIT_ROWS = [
     ("Stochastic retention", "$\\sigma_{E_a}=0.05$\\,eV, $10^5$\\,s", "stochret/base/s0.05/t1e+05", "stochret/mit/s0.05/t1e+05"),
     ("Stuck-at faults", "SA1 $1\\%$", "saf/base/sa1/0.01", "saf/mit/sa1/0.01"),
     ("", "SA1 $2\\%$", "saf/base/sa1/0.02", "saf/mit/sa1/0.02"),
-    ("", "SA0 $5\\%$", "saf/base/sa0/0.04", "saf/mit/sa0/0.04"),
+    ("", "SA0 $4\\%$", "saf/base/sa0/0.04", "saf/mit/sa0/0.04"),
     ("", "measured$^{\\mathrm{a)}}$", "saf/base/measured", "saf/mit/measured"),
 ]
 
@@ -520,7 +520,8 @@ def factorial():
     def lab(n):
         if "x" in n:
             a, b = n.split("x")
-            return f"{a} $\\times$ {b}"
+            short = {"NB": "ADC"}          # the converter factor, as in the main-effect row
+            return f"{short.get(a, a)} $\\times$ {short.get(b, b)}"
         return labels[n]
     body = []
     for n in names:
@@ -672,7 +673,9 @@ def si_tables():
         tex = (r"""\begin{longtable}{@{}rlrrrrrrrr@{}}
 \caption{Per-layer cost at the $5$-bit nominal point (token-aware NeuroSim, inference mode, one
 image). Latency in $\mu$s, energies in $\mu$J. ADC, sense amplifiers; Acc., accumulation;
-Array, synaptic arrays with drivers and multiplexers; Buf., buffers; IC, interconnect.}\label{tab:S_layers}\\
+Array, synaptic arrays with drivers and multiplexers; Buf., buffers; IC, interconnect. Tiles,
+NeuroSim tiles of $512\times512$ cells, each holding up to $64$ sub-arrays of $64\times64$ cells;
+Figure~2 of the main text counts the $64\times64$ weight blocks of each matrix instead.}\label{tab:S_layers}\\
 \toprule
 \# & Layer & Tiles & Latency & Energy & ADC & Acc. & Array & Buf. & IC\\
 \midrule

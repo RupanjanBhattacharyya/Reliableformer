@@ -66,6 +66,11 @@ def points(groups):
              "d2drand/mit/g0.3", "saf/base/sa1/0.01", "saf/mit/sa1/0.01", "saf/base/sa1/0.02",
              "saf/mit/sa1/0.02", "saf/base/sa0/0.04", "saf/mit/sa0/0.04", "saf/base/measured",
              "saf/mit/measured"}
+    # the redundancy curve of Figure 10 passes through two of these points (R = 3), and the
+    # stochastic-retention row of the table is also an operating point: five chips as well
+    TABLE |= {f"tradeoff/{p}/R{R}" for p in ("d2d_g0.3", "sa1_0.02") for R in (1, 2, 3, 4, 5)}
+    TABLE |= {"tradeoff/sa1_0.02/R1_nozeromap", "stochret/base/s0.05/t1e+05",
+              "stochret/mit/s0.05/t1e+05"}
 
     def add(group, label, cfg, n=N_FULL, seeds=None):
         if group in groups or "all" in groups:
@@ -133,8 +138,8 @@ def points(groups):
     for sEa in (0.03, 0.05, 0.10):
         for t in (1e3, 1e4, 1e5, 1e6):
             b = clean(ret_t=t, ret_T=T85, ret_sigma_Ea=sEa)
-            add("stochret", f"stochret/base/s{sEa}/t{t:.0e}", b, seeds=SEEDS3)
-            add("stochret", f"stochret/mit/s{sEa}/t{t:.0e}", mit(b, redundancy=1), seeds=SEEDS3)
+            add("stochret", f"stochret/base/s{sEa}/t{t:.0e}", b)
+            add("stochret", f"stochret/mit/s{sEa}/t{t:.0e}", mit(b, redundancy=1))
     # static D2D at the same per-cell spread for contrast (no retention)
     # ---------------------------------------------------------- sensitivity (R1)
     for Ea in (1.0, 1.1, 1.2, 1.4, 1.55):

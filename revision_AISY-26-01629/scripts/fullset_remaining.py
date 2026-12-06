@@ -85,7 +85,17 @@ if os.path.exists(CAMP):
         r = json.loads(l); camp[r["label"]] = r
 done = set()
 if os.path.exists(OUT):
-    done = {json.loads(l)["label"] for l in open(OUT)}
+    # entries copied from the campaign are refreshed, so that points extended there (for
+    # example to five chips) are picked up
+    old = [json.loads(l) for l in open(OUT) if l.strip()]
+    for r in old:
+        src = r.get("source", "")
+        if src.startswith("campaign:") and src[9:] in camp:
+            lab = r["label"]; r.update(camp[src[9:]]); r["label"] = lab; r["source"] = src
+    with open(OUT, "w") as f:
+        for r in old:
+            f.write(json.dumps(r) + "\n")
+    done = {r["label"] for r in old}
 todo = []
 for label, cfg in pts:
     if label in done:
