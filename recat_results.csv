@@ -1,0 +1,73 @@
+group,config,latency_s,energy_J
+architecture,Baseline,5.442181e-01,1.230514e-01
+architecture:stage,Baseline|QKV_proj,2.470628e-01,4.575066e-02
+architecture:stage,Baseline|Q·Kᵀ,1.388815e-02,1.889326e-03
+architecture:stage,Baseline|A·V,4.192467e-03,5.956481e-04
+architecture:stage,Baseline|Out_proj,6.880266e-02,1.417771e-02
+architecture:stage,Baseline|FFN,2.102720e-01,6.063808e-02
+architecture,ReBert,5.238907e-01,1.219908e-01
+architecture:stage,ReBert|QKV_proj,2.267354e-01,4.469001e-02
+architecture:stage,ReBert|Q·Kᵀ,1.388815e-02,1.889326e-03
+architecture:stage,ReBert|A·V,4.192467e-03,5.956481e-04
+architecture:stage,ReBert|Out_proj,6.880266e-02,1.417771e-02
+architecture:stage,ReBert|FFN,2.102720e-01,6.063808e-02
+architecture,ReTransformer,6.465721e-01,1.283921e-01
+architecture:stage,ReTransformer|QKV_proj,2.532423e-01,4.607310e-02
+architecture:stage,ReTransformer|Q·Kᵀ,1.826621e-02,2.117767e-03
+architecture:stage,ReTransformer|A·V,4.192467e-03,5.956481e-04
+architecture:stage,ReTransformer|Out_proj,6.880266e-02,1.417771e-02
+architecture:stage,ReTransformer|FFN,2.102720e-01,6.063808e-02
+architecture,ReCAT,3.637505e-01,9.488367e-02
+architecture:stage,ReCAT|QKV_proj,9.342828e-02,1.898301e-02
+architecture:stage,ReCAT|Q·Kᵀ,1.106365e-02,1.741949e-03
+architecture:stage,ReCAT|A·V,2.779781e-03,5.219362e-04
+architecture:stage,ReCAT|Out_proj,4.620672e-02,1.299869e-02
+architecture:stage,ReCAT|FFN,2.102720e-01,6.063808e-02
+technique,Baseline,5.442181e-01,1.230514e-01
+technique:stage,Baseline|QKV_proj,2.470628e-01,4.575066e-02
+technique:stage,Baseline|Q·Kᵀ,1.388815e-02,1.889326e-03
+technique:stage,Baseline|A·V,4.192467e-03,5.956481e-04
+technique:stage,Baseline|Out_proj,6.880266e-02,1.417771e-02
+technique:stage,Baseline|FFN,2.102720e-01,6.063808e-02
+technique,ADC sharing,4.495971e-01,1.181142e-01
+technique:stage,ADC sharing|QKV_proj,1.792750e-01,4.221360e-02
+technique:stage,ADC sharing|Q·Kᵀ,1.106365e-02,1.741949e-03
+technique:stage,ADC sharing|A·V,2.779781e-03,5.219362e-04
+technique:stage,ADC sharing|Out_proj,4.620672e-02,1.299869e-02
+technique:stage,ADC sharing|FFN,2.102720e-01,6.063808e-02
+technique,Cascaded arrays,4.131795e-01,9.746280e-02
+technique:stage,Cascaded arrays|QKV_proj,1.160242e-01,2.016204e-02
+technique:stage,Cascaded arrays|Q·Kᵀ,1.388815e-02,1.889326e-03
+technique:stage,Cascaded arrays|A·V,4.192467e-03,5.956481e-04
+technique:stage,Cascaded arrays|Out_proj,6.880266e-02,1.417771e-02
+technique:stage,Cascaded arrays|FFN,2.102720e-01,6.063808e-02
+technique,ReCAT,3.637505e-01,9.488367e-02
+technique:stage,ReCAT|QKV_proj,9.342828e-02,1.898301e-02
+technique:stage,ReCAT|Q·Kᵀ,1.106365e-02,1.741949e-03
+technique:stage,ReCAT|A·V,2.779781e-03,5.219362e-04
+technique:stage,ReCAT|Out_proj,4.620672e-02,1.299869e-02
+technique:stage,ReCAT|FFN,2.102720e-01,6.063808e-02
+mapping,Baseline,5.442181e-01,1.230514e-01
+mapping:stage,Baseline|QKV_proj,2.470628e-01,4.575066e-02
+mapping:stage,Baseline|Q·Kᵀ,1.388815e-02,1.889326e-03
+mapping:stage,Baseline|A·V,4.192467e-03,5.956481e-04
+mapping:stage,Baseline|Out_proj,6.880266e-02,1.417771e-02
+mapping:stage,Baseline|FFN,2.102720e-01,6.063808e-02
+mapping,ReCAT_w/PRIME,7.826966e-01,1.742762e-01
+mapping:stage,ReCAT_w/PRIME|QKV_proj,4.177642e-01,8.273589e-02
+mapping:stage,ReCAT_w/PRIME|Q·Kᵀ,2.109070e-02,3.295346e-03
+mapping:stage,ReCAT_w/PRIME|A·V,7.866629e-03,1.097021e-03
+mapping:stage,ReCAT_w/PRIME|Out_proj,1.257031e-01,2.650990e-02
+mapping:stage,ReCAT_w/PRIME|FFN,2.102720e-01,6.063808e-02
+mapping,ReCAT_w/ISAAC,3.722248e-01,9.661267e-02
+mapping:stage,ReCAT_w/ISAAC|QKV_proj,9.342828e-02,1.898301e-02
+mapping:stage,ReCAT_w/ISAAC|Q·Kᵀ,1.671264e-02,3.030830e-03
+mapping:stage,ReCAT_w/ISAAC|A·V,2.779781e-03,8.146327e-04
+mapping:stage,ReCAT_w/ISAAC|Out_proj,4.620672e-02,1.299869e-02
+mapping:stage,ReCAT_w/ISAAC|FFN,2.102720e-01,6.063808e-02
+mapping,ReCAT,3.637505e-01,9.488367e-02
+mapping:stage,ReCAT|QKV_proj,9.342828e-02,1.898301e-02
+mapping:stage,ReCAT|Q·Kᵀ,1.106365e-02,1.741949e-03
+mapping:stage,ReCAT|A·V,2.779781e-03,5.219362e-04
+mapping:stage,ReCAT|Out_proj,4.620672e-02,1.299869e-02
+mapping:stage,ReCAT|FFN,2.102720e-01,6.063808e-02

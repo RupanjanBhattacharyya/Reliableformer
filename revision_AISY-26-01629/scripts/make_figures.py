@@ -337,13 +337,11 @@ def fig_stochret(d, IMG):
     ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "e")
     
-    # Panel f: leave empty
-    ax = axs[5]
-    ax.axis("off")
-    panel(ax, "f")
+    # sixth grid slot: unused (no panel letter)
+    axs[5].axis("off")
     
     fig.tight_layout(w_pad=0.6, h_pad=0.8)
-    save(fig, IMG, "fig_stochret")
+    save(fig, IMG, "fig_stochret_v2")
 
 
 # ───────────────────────────────────────────────────────────── Figure: redundancy trade-off
