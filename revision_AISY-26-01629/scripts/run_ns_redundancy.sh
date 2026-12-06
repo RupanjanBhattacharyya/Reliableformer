@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NeuroSim cost of R=3 row-replica redundancy (5-bit ADC), token-aware, inference mode.
-cd /home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch
+cd "$(dirname "$0")/../.."; mkdir -p revision_AISY-26-01629/logs
 O=revision_AISY-26-01629/results/neurosim_token_aware
 env RF_NO_POOL=1 ./.venv/bin/python -u -c "
 import neurosim_token_aware as N

@@ -248,51 +248,90 @@ def fig_fast(d, IMG, ROOT):
 
 # ───────────────────────────────────────────────────────────── Figure: stochastic retention + sensitivity
 def fig_stochret(d, IMG):
-    fig, axs = plt.subplots(1, 5, figsize=(W2 * 1.02, 1.95))
+    fig, axs = plt.subplots(2, 3, figsize=(W2, 3.5), gridspec_kw=dict(hspace=0.45, wspace=0.25))
+    axs = axs.flatten()
+    
+    # Reduce tick label sizes for all axes
+    for ax in axs:
+        ax.tick_params(labelsize=5.5)
+        ax.xaxis.label.set_size(6.5)
+        ax.yaxis.label.set_size(6.5)
+    
+    # Panel a: Stochastic retention vs time at 85°C
     ax = axs[0]
     ts = [1e3, 1e4, 1e5, 1e6]
-    eb(ax, ts, d, [f"ret/base/85C/t{t:.0e}" for t in ts], color=GREY, marker="o", mfc="white", label="$\\sigma_{E_a}=0$")
-    eb(ax, ts, d, [f"ret/mit/85C/t{t:.0e}" for t in ts], color=GREY, marker="o")
-    for s_, col in ((0.03, BLUE), (0.05, ORANGE), (0.1, RED)):
-        eb(ax, ts, d, [f"stochret/base/s{s_}/t{t:.0e}" for t in ts], color=col, marker="o", mfc="white",
-           label=f"{s_:g} eV")
-        eb(ax, ts, d, [f"stochret/mit/s{s_}/t{t:.0e}" for t in ts], color=col, marker="o")
+    # Deterministic (sigma_Ea=0): base and mit
+    eb(ax, ts, d, [f"ret/base/85C/t{t:.0e}" for t in ts], color=GREY, marker="o", mfc="white", mew=0.8, ms=3,
+       label=r"$\sigma_{E_a}=0$ base", ls="-", lw=0.8)
+    eb(ax, ts, d, [f"ret/mit/85C/t{t:.0e}" for t in ts], color=GREY, marker="o", mfc="grey", mew=0.8, ms=3,
+       label=r"$\sigma_{E_a}=0$ mit.", ls="--", lw=0.8)
+    # Stochastic: base (open markers) and mit (filled markers)
+    markers_base = ["o", "s", "^"]
+    markers_mit = ["o", "s", "^"]
+    for idx, (s_, col) in enumerate(((0.03, BLUE), (0.05, ORANGE), (0.1, RED))):
+        eb(ax, ts, d, [f"stochret/base/s{s_}/t{t:.0e}" for t in ts], color=col, 
+           marker=markers_base[idx], mfc="white", mew=0.8, ms=3,
+           label=f"{s_:g} eV base", ls="-", lw=0.8)
+        eb(ax, ts, d, [f"stochret/mit/s{s_}/t{t:.0e}" for t in ts], color=col, 
+           marker=markers_mit[idx], mfc=col, mew=0.8, ms=3,
+           label=f"{s_:g} eV mit.", ls="--", lw=0.8)
     ax.set_xscale("log"); ax.set_xlabel("Time at 85 °C (s)"); ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 90)
-    ax.legend(fontsize=5.3, loc="lower left")
+    ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "a")
+    
+    # Panel b: Sensitivity to Ea at 1e5 and 1e6 s
     ax = axs[1]
     Ea = [1.0, 1.1, 1.2, 1.4, 1.55]
-    for t, col in ((1e5, BLUE), (1e6, RED)):
-        eb(ax, Ea, d, [f"sensEa/base/Ea{e}/t{t:.0e}" for e in Ea], color=col, marker="o", mfc="white",
-           label=f"{t:.0e} s base".replace("e+0", "e"))
-        eb(ax, Ea, d, [f"sensEa/mit/Ea{e}/t{t:.0e}" for e in Ea], color=col, marker="s",
-           label=f"{t:.0e} s mit.".replace("e+0", "e"))
+    for t_idx, (t, col) in enumerate(((1e5, BLUE), (1e6, RED))):
+        eb(ax, Ea, d, [f"sensEa/base/Ea{e}/t{t:.0e}" for e in Ea], color=col, marker="o", mfc="white", mew=0.8, ms=3,
+           label=f"{t:.0e} s base".replace("e+0", "e"), ls="-", lw=0.8)
+        eb(ax, Ea, d, [f"sensEa/mit/Ea{e}/t{t:.0e}" for e in Ea], color=col, marker="s", mfc=col, mew=0.8, ms=3,
+           label=f"{t:.0e} s mit.".replace("e+0", "e"), ls="--", lw=0.8)
     for e_ in (1.09, 1.55):
-        ax.axvline(e_, color=GREY, ls=":", lw=0.8)
-    ax.set_xlabel("$E_a$ (eV)"); ax.set_ylim(0, 90); ax.legend(fontsize=5.3)
+        ax.axvline(e_, color=GREY, ls=":", lw=0.6)
+    ax.set_xlabel("$E_a$ (eV)"); ax.set_ylim(0, 90); ax.set_ylabel("Accuracy (%)")
+    ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "b")
+    
+    # Panel c: Sensitivity to temperature (1 year retention)
     ax = axs[2]
     T = [27, 57, 85, 125]
-    eb(ax, T, d, [f"sensT/base/T{t}C/1yr" for t in T], color=RED, marker="o", label="baseline")
-    eb(ax, T, d, [f"sensT/mit/T{t}C/1yr" for t in T], color=GREEN, marker="s", label="mitigated")
-    ax.set_xlabel("Temperature (°C), 1 year"); ax.set_ylim(0, 90); ax.legend(fontsize=5.5)
+    eb(ax, T, d, [f"sensT/base/T{t}C/1yr" for t in T], color=RED, marker="o", mfc="white", mew=0.8, ms=3,
+       label="baseline", ls="-", lw=0.8)
+    eb(ax, T, d, [f"sensT/mit/T{t}C/1yr" for t in T], color=GREEN, marker="s", mfc=GREEN, mew=0.8, ms=3,
+       label="mitigated", ls="--", lw=0.8)
+    ax.set_xlabel("Temperature (°C), 1 year"); ax.set_ylim(0, 90); ax.set_ylabel("Accuracy (%)")
+    ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "c")
+    
+    # Panel d: Conductance window sensitivity under IR-drop
     ax = axs[3]
     tags = ["1-10uS", "2-20uS", "20-100uS"]
     x = np.arange(3)
     for k, (rl, col) in enumerate(((1.0, BLUE), (5.0, RED))):
         y, e = d.series([f"sensG/base/{t}/R{rl}" for t in tags])
-        ax.bar(x + (k - 0.5) * 0.36, y, 0.36, color=col, label=f"{rl:g} $\\Omega$", yerr=e, capsize=1.5)
+        ax.bar(x + (k - 0.5) * 0.3, y, 0.3, color=col, label=f"{rl:g} $\\Omega$", yerr=e, capsize=1.5, edgecolor="white", linewidth=0.2)
     ax.set_xticks(x); ax.set_xticklabels(["1–10", "2–20", "20–100"]); ax.set_xlabel("Window ($\\mu$S)")
-    ax.set_ylim(0, 90); ax.legend(fontsize=5.5)
+    ax.set_ylim(0, 90); ax.set_ylabel("Accuracy (%)")
+    ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "d")
+    
+    # Panel e: Crossbar size sensitivity under IR-drop
     ax = axs[4]
     for C_, col in ((32, BLUE), (64, ORANGE), (128, RED)):
         rl = [1.0, 3.0, 5.0]
-        eb(ax, rl, d, [f"sensC/base/C{C_}/R{r}" for r in rl], color=col, marker="o", label=f"{C_}$\\times${C_}")
-    ax.set_xlabel("Line resistance ($\\Omega$)"); ax.set_ylim(0, 90); ax.legend(fontsize=5.5)
+        eb(ax, rl, d, [f"sensC/base/C{C_}/R{r}" for r in rl], color=col, marker="o", mfc="white", mew=0.8, ms=3,
+           label=f"{C_}$\\times${C_}", ls="-", lw=0.8)
+    ax.set_xlabel("Line resistance ($\\Omega$)"); ax.set_ylim(0, 90); ax.set_ylabel("Accuracy (%)")
+    ax.legend(fontsize=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, columnspacing=0.5, handletextpad=0.2, handlelength=1.2, frameon=False)
     panel(ax, "e")
-    fig.tight_layout(w_pad=0.6)
+    
+    # Panel f: leave empty
+    ax = axs[5]
+    ax.axis("off")
+    panel(ax, "f")
+    
+    fig.tight_layout(w_pad=0.6, h_pad=0.8)
     save(fig, IMG, "fig_stochret")
 
 
@@ -391,7 +430,7 @@ def fig_fact(d, IMG, fact):
         for i in range(5):
             for j in range(5):
                 if i != j:
-                    ax.text(j, i, f"{M[i, j]:.1f}", ha="center", va="center", fontsize=5.5)
+                    ax.text(j, i, f"{(round(float(M[i, j]), 1) + 0.0):.1f}", ha="center", va="center", fontsize=5.5)
         ax.set_xticks(range(5)); ax.set_xticklabels(pretty, rotation=45, ha="right", fontsize=6)
         ax.set_yticks(range(5)); ax.set_yticklabels(pretty, fontsize=6)
         ax.text(1.0, 1.02, "upper: baseline, lower: mitigated", transform=ax.transAxes, ha="right", fontsize=5.5)
@@ -405,7 +444,8 @@ def fig_fact(d, IMG, fact):
     ax.barh(range(len(offs)), y, xerr=e, color=[GREEN] + [GREY] * 5, capsize=2)
     if base:
         ax.axvline(base["mean"], color=RED, ls="--", lw=0.9, label="no mitigation")
-        ax.legend(fontsize=5.5, loc="lower right")
+        ax.legend(fontsize=5.5, loc="center right", bbox_to_anchor=(0.98, 0.3),
+                  handlelength=2.0, handletextpad=0.8, borderpad=0.6, labelspacing=0.8)
     ax.set_yticks(range(len(offs))); ax.set_yticklabels(pretty2, fontsize=6); ax.invert_yaxis()
     ax.set_xlabel("Accuracy, stress corner (%)"); ax.set_xlim(0, 45)
     panel(ax, "c")

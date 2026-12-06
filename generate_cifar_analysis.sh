@@ -15,7 +15,7 @@
 # grids; LU for N<=96 and MINRES (tol 1e-8) for N>96.  This is a long run
 # (~12-18 h) but resumable — re-run this script to resume.
 set -u
-cd /home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch
+cd "$(dirname "$0")"
 PY=./.venv/bin/python
 # Full device-sweep accuracy eval (no subset cap); hardware metrics are from the
 # C++ per-layer trace regardless.

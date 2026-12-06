@@ -1,0 +1,70 @@
+figure,series,x,accuracy_%,wilson95_lo,wilson95_hi,source
+5d,Rline=1 Ohm,ratio 2,82.57,81.8,83.3,campaign:onoff/base/R1.0/r2
+5d,Rline=1 Ohm,ratio 5,83.29,82.5,84.0,campaign:onoff/base/R1.0/r5
+5d,Rline=1 Ohm,ratio 10,83.34,82.6,84.1,campaign:onoff/base/R1.0/r10
+5d,Rline=1 Ohm,ratio 20,83.26,82.5,84.0,run
+5d,Rline=1 Ohm,ratio 50,83.35,82.6,84.1,run
+5d,Rline=1 Ohm,ratio 100,83.32,82.6,84.0,campaign:onoff/base/R1.0/r100
+5d,Rline=1 Ohm,ratio 200,83.40,82.7,84.1,run
+5d,Rline=3 Ohm,ratio 2,70.65,69.7,71.5,campaign:onoff/base/R3.0/r2
+5d,Rline=3 Ohm,ratio 5,81.72,81.0,82.5,campaign:onoff/base/R3.0/r5
+5d,Rline=3 Ohm,ratio 10,83.17,82.4,83.9,campaign:onoff/base/R3.0/r10
+5d,Rline=3 Ohm,ratio 20,83.37,82.6,84.1,run
+5d,Rline=3 Ohm,ratio 50,83.54,82.8,84.3,run
+5d,Rline=3 Ohm,ratio 100,83.55,82.8,84.3,campaign:onoff/base/R3.0/r100
+5d,Rline=3 Ohm,ratio 200,83.56,82.8,84.3,run
+5d,Rline=5 Ohm,ratio 2,43.81,42.8,44.8,campaign:onoff/base/R5.0/r2
+5d,Rline=5 Ohm,ratio 5,75.81,75.0,76.6,campaign:onoff/base/R5.0/r5
+5d,Rline=5 Ohm,ratio 10,81.38,80.6,82.1,campaign:onoff/base/R5.0/r10
+5d,Rline=5 Ohm,ratio 20,82.54,81.8,83.3,run
+5d,Rline=5 Ohm,ratio 50,83.03,82.3,83.8,run
+5d,Rline=5 Ohm,ratio 100,83.29,82.5,84.0,campaign:onoff/base/R5.0/r100
+5d,Rline=5 Ohm,ratio 200,83.38,82.6,84.1,run
+6b,w/o AFM,64 rows (Rline 1),83.29,82.5,84.0,campaign:ir/base/R1.0
+6b,w/ AFM,64 rows (Rline 1),82.23,81.5,83.0,run
+6b,w/o AFM,96 rows (Rline 1.5),83.01,82.3,83.7,run
+6b,w/ AFM,96 rows (Rline 1.5),81.63,80.9,82.4,run
+6b,w/o AFM,128 rows (Rline 2),82.86,82.1,83.6,campaign:ir/base/R2.0
+6b,w/ AFM,128 rows (Rline 2),80.46,79.7,81.2,run
+6b,w/o AFM,160 rows (Rline 2.5),82.37,81.6,83.1,run
+6b,w/ AFM,160 rows (Rline 2.5),79.24,78.4,80.0,run
+6b,w/o AFM,208 rows (Rline 3.25),81.25,80.5,82.0,run
+6b,w/ AFM,208 rows (Rline 3.25),76.94,76.1,77.8,run
+6b,w/o AFM,256 rows (Rline 4),79.26,78.5,80.0,run
+6b,w/ AFM,256 rows (Rline 4),73.72,72.8,74.6,run
+6c,w/o CAFM,Rline 0.1,83.18,82.4,83.9,campaign:ir/base/R0.1
+6c,w/ CAFM,Rline 0.1,83.22,82.5,83.9,run
+11a,Baseline,Rline 0.1,83.18,82.4,83.9,campaign:ir/base/R0.1
+11a,Mitigated,Rline 0.1,83.28,82.5,84.0,campaign:ir/mit/R0.1
+6c,w/o CAFM,Rline 1,83.29,82.5,84.0,campaign:ir/base/R1.0
+6c,w/ CAFM,Rline 1,82.23,81.5,83.0,run
+11a,Baseline,Rline 1,83.29,82.5,84.0,campaign:ir/base/R1.0
+11a,Mitigated,Rline 1,82.92,82.2,83.6,campaign:ir/mit/R1.0
+6c,w/o CAFM,Rline 2,82.86,82.1,83.6,campaign:ir/base/R2.0
+6c,w/ CAFM,Rline 2,80.46,79.7,81.2,run
+11a,Baseline,Rline 2,82.86,82.1,83.6,campaign:ir/base/R2.0
+11a,Mitigated,Rline 2,82.83,82.1,83.6,campaign:ir/mit/R2.0
+6c,w/o CAFM,Rline 3,81.72,81.0,82.5,campaign:ir/base/R3.0
+6c,w/ CAFM,Rline 3,77.58,76.8,78.4,run
+11a,Baseline,Rline 3,81.72,81.0,82.5,campaign:ir/base/R3.0
+11a,Mitigated,Rline 3,82.81,82.1,83.5,campaign:ir/mit/R3.0
+6c,w/o CAFM,Rline 5,75.81,75.0,76.6,campaign:ir/base/R5.0
+6c,w/ CAFM,Rline 5,69.94,69.0,70.8,run
+11a,Baseline,Rline 5,75.81,75.0,76.6,campaign:ir/base/R5.0
+11a,Mitigated,Rline 5,81.32,80.5,82.1,campaign:ir/mit/R5.0
+6c,w/o CAFM,Rline 8,57.76,56.8,58.7,campaign:ir/base/R8.0
+6c,w/ CAFM,Rline 8,56.61,55.6,57.6,run
+11a,Baseline,Rline 8,57.76,56.8,58.7,campaign:ir/base/R8.0
+11a,Mitigated,Rline 8,78.60,77.8,79.4,campaign:ir/mit/R8.0
+11f,Baseline,ratio 2,70.65,69.7,71.5,campaign:onoff/base/R3.0/r2
+11f,Mitigated,ratio 2,80.25,79.5,81.0,campaign:onoff/mit/R3.0/r2
+11f,Baseline,ratio 5,81.72,81.0,82.5,campaign:onoff/base/R3.0/r5
+11f,Mitigated,ratio 5,82.81,82.1,83.5,campaign:onoff/mit/R3.0/r5
+11f,Baseline,ratio 10,83.17,82.4,83.9,campaign:onoff/base/R3.0/r10
+11f,Mitigated,ratio 10,83.22,82.5,83.9,campaign:onoff/mit/R3.0/r10
+11f,Baseline,ratio 20,83.37,82.6,84.1,run
+11f,Mitigated,ratio 20,83.42,82.7,84.1,run
+11f,Baseline,ratio 50,83.54,82.8,84.3,run
+11f,Mitigated,ratio 50,83.47,82.7,84.2,run
+11f,Baseline,ratio 100,83.55,82.8,84.3,campaign:onoff/base/R3.0/r100
+11f,Mitigated,ratio 100,83.60,82.9,84.3,campaign:onoff/mit/R3.0/r100

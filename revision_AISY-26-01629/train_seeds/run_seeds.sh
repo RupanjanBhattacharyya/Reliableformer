@@ -4,8 +4,8 @@
 # (seed 117); NeuroSim is not invoked during training (--neurosim_every 0),
 # so the runs are isolated from the analysis CSVs in the main folder.
 set -u
-R=/home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch/revision_AISY-26-01629/train_seeds
-PY=/home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch/.venv/bin/python
+R="$(cd "$(dirname "$0")" && pwd)"   # each seedNNN/ is a copy of the repository root
+PY="${PY:-python}"
 for s in 118 119; do
   cd $R/seed$s
   nice -n 5 $PY -u train_transformer.py --ablate --wl_weight 8 --wl_grad 8 --wl_activate 8 \

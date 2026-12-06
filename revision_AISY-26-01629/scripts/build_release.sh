@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Assemble the GitHub-ready code release and the Supporting Information archive.
-# Output: code_release/Reliableformer/ (ready to be pushed to GitHub) and
-#         code_release/Reliableformer_code_SI.zip
+# Output: code_release_v2/Reliableformer/ (staging copy, synced into the GitHub working tree
+#         with rsync --delete --exclude .git) and code_release_v2/Reliableformer_code_SI.zip
 # The layout mirrors Training_pytorch/ so every script runs unchanged from the
 # repository root.
 set -eu
 TP=/home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch
-REV=$TP/revision_AISY-26-01629
-OUT=$REV/code_release/Reliableformer
+REV=$TP/revision_AISY-26-01629_updated
+OUT=$REV/code_release_v2/Reliableformer
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp_clean() { rsync -a --exclude '__pycache__' --exclude '*Zone.Identifier' --exclude '*.o' "$@"; }
@@ -33,10 +33,10 @@ done
 # Revision scripts, figure sources, processed results
 R="$OUT/revision_AISY-26-01629"
 mkdir -p "$R/scripts" "$R/figures" "$R/results/neurosim_token_aware" "$R/train_seeds"
-cp $REV/scripts/*.py $REV/scripts/*.sh "$R/scripts/"
+cp $REV/scripts/*.py $REV/scripts/*.sh "$R/scripts/"; rm -f "$R/scripts/build_release_v2.sh"; mkdir -p "$R/figures/fullset_panels"; cp $REV/figures/fullset_panels/*.png $REV/figures/fullset_panels/*.csv "$R/figures/fullset_panels/" 2>/dev/null || true
 cp $REV/figures/*.tex "$R/figures/"
 cp $REV/train_seeds/run_seeds.sh "$R/train_seeds/"
-cp $REV/results/campaign.jsonl $REV/results/tier1_accuracy.jsonl "$R/results/" 2>/dev/null || true
+cp $REV/results/campaign.jsonl $REV/results/fullset_36img_panels.jsonl $REV/results/tier1_accuracy.jsonl "$R/results/" 2>/dev/null || true
 for d in $REV/results/neurosim_token_aware/*/; do
   n=$(basename $d); [ -f $d/result.json ] || continue
   mkdir -p "$R/results/neurosim_token_aware/$n"; cp $d/result.json $d/stdout.txt "$R/results/neurosim_token_aware/$n/"
@@ -55,7 +55,7 @@ CK=$(find $TP/log -path "*error_quant=hw_row*" -name "best-190.pth" | head -1)
 mkdir -p "$OUT/log/transformer_cifar10/error_quant=hw_row"
 cp "$CK" "$OUT/log/transformer_cifar10/error_quant=hw_row/best-190.pth"
 
-cp $REV/manuscript/README_release.md "$OUT/README.md"
+cp $REV/manuscript_updated/README_release.md "$OUT/README.md"
 cat > "$OUT/requirements.txt" <<'EOF2'
 torch==2.12.0
 torchvision==0.27.0
@@ -73,9 +73,19 @@ cat > "$OUT/LICENSE.md" <<'EOF2'
   DNN+NeuroSim V2.1 (https://github.com/neurosim/DNN_NeuroSim_V2.1, Prof. Shimeng Yu's group,
   Georgia Institute of Technology) and remain under the Creative Commons
   Attribution-NonCommercial 4.0 International Public License required by that project.
-* All other files were written by the authors of this work. LICENSE CHOICE PENDING: the
-  authors must state the license of these files before the repository is made public.
+* All other files were written by the authors of this work. No license is granted for
+  these author-owned files. All rights are reserved by their authors.
 EOF2
+
+# Make the shell drivers location-independent (they cd to the repository root)
+ROOTCD='cd "$(dirname "$0")"'
+sed -i "s#^cd /home/[^ ]*/Training_pytorch\$#$ROOTCD#" "$OUT/launch_stageD.sh" "$OUT/generate_cifar_analysis.sh"
+sed -i "s#^cd /home/[^ ]*/Training_pytorch\$#cd \"\$(dirname \"\$0\")/../..\"; mkdir -p revision_AISY-26-01629/logs#" \
+    "$R/scripts/run_neurosim_sweep.sh" "$R/scripts/run_ns_redundancy.sh"
+sed -i -e 's#^R=/home/[^ ]*/train_seeds$#R="$(cd "$(dirname "$0")" \&\& pwd)"   \# each seedNNN/ is a copy of the repository root#' \
+       -e 's#^PY=/home/[^ ]*/python$#PY="${PY:-python}"#' "$R/train_seeds/run_seeds.sh"
+if grep -rl "/home/" --include=*.py --include=*.sh "$OUT" | grep -v build_release; then
+  echo "absolute paths remain"; exit 1; fi
 
 cd "$OUT/.."
 rm -f Reliableformer_code_SI.zip

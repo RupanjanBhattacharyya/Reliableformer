@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Token-aware NeuroSim hardware points (inference mode, per image) for the
 # Tier-1 sweep table and the write-cost run.  Three runs in parallel.
-cd /home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch
+cd "$(dirname "$0")/../.."; mkdir -p revision_AISY-26-01629/logs
 O=revision_AISY-26-01629/results/neurosim_token_aware
 PY="env RF_NO_POOL=1 ./.venv/bin/python -u"
 run() { $PY neurosim_token_aware.py --out $O/adc$1_cell$2_onoff$3 --adc $1 --cell $2 --onoff $3 > revision_AISY-26-01629/logs/ns_adc$1_cell$2_onoff$3.log 2>&1; }

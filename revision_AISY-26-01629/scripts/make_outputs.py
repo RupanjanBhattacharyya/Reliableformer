@@ -87,6 +87,8 @@ def training():
     finals = {117: 85.20}
     for s in (118, 119):
         lg = os.path.join(REV, "train_seeds", f"seed{s}", f"train_seed{s}.log")
+        if not os.path.exists(lg):                     # location in the code release
+            lg = os.path.join(RES, f"train_seed{s}.log")
         if not os.path.exists(lg):
             continue
         txt = open(lg, errors="ignore").read()
@@ -448,15 +450,24 @@ Non-ideality & Point & Baseline & Mitigated & $\Delta$\\
 def all_points_table():
     """Supporting Information: every campaign point."""
     rows = []
-    for lab in sorted(C):
-        r = C[lab]
+    # full-test-set re-runs of the panels that the initial submission evaluated on 36
+    # images (scripts/afm_fullset.py); points reused from the campaign and the two
+    # reproducibility checks are already listed under their campaign labels
+    FS = {k: v for k, v in load_jsonl(os.path.join(RES, "fullset_36img_panels.jsonl")).items()
+          if v.get("source") == "run" and not k.startswith("check/")}
+    ALL = dict(C); ALL.update(FS)
+    for lab in sorted(ALL):
+        r = ALL[lab]
         ci_seed = (f"[{r['ci_seed_lo']:.2f}, {r['ci_seed_hi']:.2f}]" if "ci_seed_lo" in r else "--")
         rows.append(f"\\texttt{{{lab.replace('_', chr(92) + '_')}}} & {len(r['seeds'])} & {r['n']} & {r['mean']:.2f} & "
                     f"{r['std']:.2f} & [{r['wilson_lo']:.2f}, {r['wilson_hi']:.2f}] & {ci_seed}\\\\")
     tex = (r"""\begin{longtable}{@{}lrrrrll@{}}
 \caption{All array-physics results. Seeds: chip instances; $n$: test images per
 instance; SD over chips; Wilson: $95\%$ interval over the pooled images; $t$: $95\%$
-interval of the chip mean.}\label{tab:S_all}\\
+interval of the chip mean. Labels \texttt{gain/base/R$x$/B$b$}: fixed current gain $B=b$ at
+$\Rline=x\,\Omega$; \texttt{onoff/base} and \texttt{onoff/mit/R$x$/r$r$}: on/off ratio $r$
+with $\Gmax=100\,\mu$S at $\Rline=x\,\Omega$ (replaced main-text panels 5d, 6b, 6c, 11a,
+and 11f).}\label{tab:S_all}\\
 \toprule
 Label & Seeds & $n$ & Mean (\%) & SD & Wilson & $t$ interval\\
 \midrule
@@ -732,10 +743,22 @@ Buffer & Latency ($\mu$s) & Energy, 1 head (nJ) & Energy, 6 heads (nJ)\\
 _main_orig = main
 
 
+def _no_negative_zero():
+    """Print a rounded value of zero as 0.0, not -0.0, in every generated file."""
+    import re
+    pat = re.compile(r"(?<![\d.])-(0\.0+)(?![\d])")
+    for f in glob.glob(os.path.join(GEN, "*.tex")):
+        t = open(f).read()
+        t2 = pat.sub(r"\1", t)
+        if t2 != t:
+            open(f, "w").write(t2)
+
+
 def main():
     _main_orig()
     si_tables()
     write_numbers()
+    _no_negative_zero()
 
 
 if __name__ == "__main__":

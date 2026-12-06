@@ -23,7 +23,7 @@
 # Verified at 10 epochs (seed 117): FP ceiling 49.21 | hw_row 48.98 (backward
 # QUANTISED) | wl_error=-1 48.63 | original WAGE QE 37.80.
 set -eu
-cd /home/rupanjan/projects/DNN_NeuroSim_V2.1/Training_pytorch
+cd "$(dirname "$0")"
 
 # Match only real python interpreters (never this script or a shell wrapper,
 # whose command line would otherwise contain this pattern and self-match).

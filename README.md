@@ -21,12 +21,12 @@ Everything here is simulation. No hardware was fabricated.
 | `neurosim_token_aware.py` | Token-aware NeuroSim layer description and runs (inference mode, per image; write-cost and redundancy runs) |
 | `fast_simulator.py`, `inference_fast.py` | NumPy re-implementation of the array-physics simulator (MNA IR-drop, variation, retention, SAF, AD/DA) |
 | `mitigated_simulator.py`, `inference_mitigated.py` | Separate mitigated pipeline |
-| `rf_engine.py` | GPU engine used for every accuracy in the revised article: exact IR-drop by transfer matrices, chip instances, stochastic retention, mitigations |
+| `rf_engine.py` | GPU engine used for every array-physics and mitigation accuracy in the revised article: exact IR-drop by transfer matrices, chip instances, stochastic retention, mitigations |
 | `revision_campaign.py` | All array-physics experiments of the revised article (resumable) |
 | `recat_arch_model.py`, `plot_recat.py` | Architecture-level schedule of the cascaded datapath |
-| `revision_AISY-26-01629/scripts/` | Validation (`test_engine.py`), tables and figures (`make_outputs.py`, `make_figures.py`), release builder |
-| `revision_AISY-26-01629/results/` | Processed outputs: `campaign.jsonl`, `tier1_accuracy.jsonl`, NeuroSim `result.json` and `stdout.txt` per run, ReCAT schedule |
-| `revision_AISY-26-01629/figures/` | TikZ sources of the schematic figures |
+| `revision_AISY-26-01629/scripts/` | Validation (`test_engine.py`), tables and figures (`make_outputs.py`, `make_figures.py`), full-test-set re-runs of the replaced 36-image panels (`afm_fullset.py`, `plot_fullset_panels.py`), NeuroSim run scripts, release builder |
+| `revision_AISY-26-01629/results/` | Processed outputs: `campaign.jsonl`, `fullset_36img_panels.jsonl` (full-test-set re-runs of the five panels of the initial submission that used 36 images), `tier1_accuracy.jsonl`, NeuroSim `result.json` and `stdout.txt` per run, ReCAT schedule |
+| `revision_AISY-26-01629/figures/` | TikZ sources of the schematic figures; `fullset_panels/` holds the full-test-set replacement panels and their values (`fullset_panel_values.csv`) |
 | `log/transformer_cifar10/error_quant=hw_row/best-190.pth` | Trained checkpoint (seed 117, epoch 190, 85.39 % test accuracy) |
 | `sweep_results_CIFAR/results.csv` | Original full-test-set Tier-1 accuracies |
 
@@ -61,8 +61,9 @@ All commands run from the repository root. Times are for the machine above.
 | Full campaign | `python revision_campaign.py --groups all` | about 10 h | `revision_AISY-26-01629/results/campaign.jsonl` |
 | NeuroSim per-image cost | `python neurosim_token_aware.py --out runs/adc5 --adc 5 --cell 2 --onoff 10` | 4 min | about 28.2 uJ, 3.0 ms, 64 mm^2 per image |
 | Tier-1 accuracy, variation seeds | `python tier1_accuracy.py` | 2 h | `tier1_accuracy.jsonl` |
-| Training (one seed) | `bash launch_stageD.sh` or the command in `revision_AISY-26-01629/train_seeds/run_seeds.sh` | 5.4 h | about 85.2-85.4 % test accuracy |
-| Tables and figures | `python revision_AISY-26-01629/scripts/make_outputs.py --figs` | 1 min | `manuscript/generated/*.tex`, `manuscript/images/fig_*.pdf` |
+| Training (one seed) | `bash launch_stageD.sh` (seed 117); seeds 118 and 119 use the same command with `--seed`, see `revision_AISY-26-01629/train_seeds/run_seeds.sh` | 5.4 h | about 85.2-85.4 % test accuracy |
+| Replaced 36-image panels (Figures 5d, 6b, 6c, 11a, 11f) | `python revision_AISY-26-01629/scripts/afm_fullset.py`, then `python revision_AISY-26-01629/scripts/plot_fullset_panels.py` | 40 min | `fullset_36img_panels.jsonl`, e.g. `gain/base/R5.0/B1.5` 69.94 %; panels in `revision_AISY-26-01629/figures/fullset_panels/` |
+| Tables and figures | `python revision_AISY-26-01629/scripts/make_outputs.py --figs` | 1 min | `revision_AISY-26-01629/manuscript/generated/*.tex`, `revision_AISY-26-01629/manuscript/images/fig_*.pdf` |
 
 Memory: the GPU engine needs about 2 GB of GPU memory and 2 GB of RAM; a NeuroSim run needs
 about 40 MB; training needs about 3 GB of GPU memory.
@@ -73,8 +74,12 @@ already present, so delete or rename that file to recompute from scratch.
 ## Random seeds
 
 * Training: 117 (reference checkpoint), 118, 119.
-* Array physics: chip seeds 0-4 (five instances) for stochastic points, 0-2 for the stochastic
-  retention and factorial runs. Static-array variation and fault maps are drawn once per chip
+* Array physics: chip seeds 0-4 (five instances) at the mitigation operating points of
+  main-text Table 10, and 0-2 (three instances) for all other stochastic points (variation and
+  fault sweeps, redundancy trade-off, stochastic retention, factorial, and leave-one-out runs).
+  Deterministic points use one instance (seed 0).
+* Test images per run: all 10,000, except the sensitivity sweeps (`sens*`, 5,000) and the
+  factorial and leave-one-out runs (`fact`, `loo`, `loo2`, 2,000). Static-array variation and fault maps are drawn once per chip
   seed; buffer-array write noise comes from a second generator seeded with
   `seed * 1000003 + 17`.
 * NeuroSim: the C++ core seeds its generator with 0.
